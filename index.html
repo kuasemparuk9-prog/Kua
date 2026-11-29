@@ -1032,18 +1032,117 @@
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
-      /* Khusus area sebelum .table-wrapper (Judul & Subjudul Agenda) */
+ <style>
+  /* 1. Memunculkan Judul & Subjudul Agenda Kegiatan */
+  section:has(.table-wrapper) h2,
+  section:has(.table-wrapper) h3,
+  section:has(.table-wrapper) p,
   div:has(> .table-wrapper) h2,
   div:has(> .table-wrapper) h3,
-  div:has(> .table-wrapper) p,
-  section:has(.table-wrapper) > h2,
-  section:has(.table-wrapper) > p,
-  section:has(.table-wrapper) > div > h2,
-  section:has(.table-wrapper) > div > p {
+  div:has(> .table-wrapper) p {
     color: #1f2937 !important;
     -webkit-text-fill-color: #1f2937 !important;
     opacity: 1 !important;
   }
+
+  /* 2. Memunculkan Seluruh Isi Tabel Agenda */
+  .table-wrapper table tbody tr td,
+  .table-wrapper table tbody tr td * {
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 3. Memunculkan 19 Kelengkapan Berkas Persyaratan Nikah */
+  .syarat-accordion,
+  .syarat-accordion summary,
+  .syarat-accordion .syarat-grid li,
+  .syarat-accordion .syarat-grid li * {
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 4. Memunculkan Semua Isi Kartu Ketentuan BP4, Jam Operasional, & Biaya */
+  h4 + p, h4 + p *, h4 + ul li, h4 + ul li * {
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 5. Memunculkan Link "Baca Selengkapnya →" di Menu News */
+  a[href*="berita"],
+  a[href*="news"],
+  article a {
+    color: #047857 !important;
+    -webkit-text-fill-color: #047857 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 600 !important;
+  }
+
+  /* Pengecualian agar Header Tabel & Badge tetap sesuai warna aslinya */
+  .table-wrapper thead th {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .badge-rakor { color: #3730a3 !important; -webkit-text-fill-color: #3730a3 !important; }
+  .badge-akad { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
+  .badge-bp4 { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+</style>
+
+<script>
+  function rapikanPortalKUA() {
+    // A. Arahkan menu "Daftar Nikah" langsung ke SIMKAH Gen 4 (buka di tab baru)
+    document.querySelectorAll('a').forEach(link => {
+      const teks = link.textContent.trim().toLowerCase();
+      if (teks === 'daftar nikah') {
+        link.href = 'https://simkah4.kemenag.go.id/';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+
+      // B. Munculkan link "Baca Selengkapnya" di bagian News
+      if (teks.includes('selengkapnya')) {
+        link.style.setProperty('color', '#047857', 'important');
+        link.style.setProperty('-webkit-text-fill-color', '#047857', 'important');
+        link.style.setProperty('opacity', '1', 'important');
+        link.style.setProperty('visibility', 'visible', 'important');
+      }
+    });
+
+    // C. Pastikan seluruh teks di dalam kartu putih (BP4, Jam Operasional, Biaya) & Syarat terlihat jelas
+    document.querySelectorAll('h4').forEach(judulKartu => {
+      const kartu = judulKartu.parentElement;
+      if (kartu) {
+        kartu.querySelectorAll('p, li, strong, span').forEach(isi => {
+          isi.style.setProperty('color', '#1f2937', 'important');
+          isi.style.setProperty('-webkit-text-fill-color', '#1f2937', 'important');
+          isi.style.setProperty('opacity', '1', 'important');
+          isi.style.setProperty('visibility', 'visible', 'important');
+        });
+      }
+    });
+
+    // D. Pastikan Judul & Subjudul di atas Tabel Agenda terlihat
+    const tabelWrapper = document.querySelector('.table-wrapper');
+    if (tabelWrapper && tabelWrapper.parentElement) {
+      tabelWrapper.parentElement.querySelectorAll('h2, h3, p').forEach(teksAgenda => {
+        if (!tabelWrapper.contains(teksAgenda)) {
+          teksAgenda.style.setProperty('color', '#1f2937', 'important');
+          teksAgenda.style.setProperty('-webkit-text-fill-color', '#1f2937', 'important');
+          teksAgenda.style.setProperty('opacity', '1', 'important');
+        }
+      });
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', rapikanPortalKUA);
+  setTimeout(rapikanPortalKUA, 500);
+</script>
 </style>
 <body>
 
