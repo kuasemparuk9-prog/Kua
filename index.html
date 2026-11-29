@@ -978,42 +978,36 @@
       }
     }
  <style>
-  /* Memaksa semua isi di dalam tabel menjadi gelap */
-  table tbody td,
-  table tbody td * {
-    color: #1f2937 !important;
-    opacity: 1 !important;
-  }
-
-  /* Memaksa semua teks di dalam kotak putih (syarat & ketentuan) menjadi gelap */
-  section div[style*="background"],
-  section div[class*="bg-white"],
-  section div[class*="card"],
-  section div[class*="box"],
-  main div {
+    <style>
+  /* 1. Memunculkan teks di Tabel Agenda Kegiatan */
+  .table-wrapper table tbody tr td {
     color: #1f2937 !important;
   }
 
-  /* Menargetkan semua paragraf, span, dan list secara umum */
-  p, span, li, td, div {
-    --tw-text-opacity: 1 !important;
+  /* 2. Memunculkan teks di 19 Kelengkapan Berkas */
+  .syarat-accordion .syarat-grid li,
+  .syarat-accordion .syarat-grid li strong {
+    color: #1f2937 !important;
   }
 
-  /* Mengamankan teks yang memang harus putih (header tabel hijau, tombol hijau, dll) */
-  thead th,
-  thead th *,
-  button,
-  button *,
-  a[class*="btn"],
-  a[class*="btn"] *,
-  [class*="bg-green"],
-  [class*="bg-green"] *,
-  [class*="bg-emerald"],
-  [class*="bg-emerald"] * {
+  /* 3. Memunculkan teks di Kartu Ketentuan BP4, Jam Operasional, & Biaya */
+  .info-grid p,
+  .info-grid li,
+  .info-card p,
+  .info-card li,
+  .card p,
+  .card li,
+  section p,
+  section li {
+    color: #1f2937 !important;
+  }
+
+  /* Pengecualian agar subjudul di bawah "Agenda Kegiatan" & tombol tetap rapi */
+  .table-wrapper thead th {
     color: #ffffff !important;
   }
 </style>
-</head>
+ </head>
 <body>
 
   <!-- TOP HEADER BAR (HIJAU SERASI DENGAN LOGO BERPUTAR, PENCARIAN, & PUSAKA) -->
