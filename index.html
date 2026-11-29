@@ -978,36 +978,61 @@
       }
     }
  <style>
-    <style>
-  /* 1. Memunculkan teks di Tabel Agenda Kegiatan */
-  .table-wrapper table tbody tr td {
+   <style>
+  /* 1. Memunculkan teks di Tabel Agenda Kegiatan (mengatasi color, opacity, visibility, & font-size) */
+  .table-wrapper table tbody tr td,
+  .table-wrapper table tbody tr td * {
     color: #1f2937 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    -webkit-text-fill-color: #1f2937 !important;
   }
 
   /* 2. Memunculkan teks di 19 Kelengkapan Berkas */
   .syarat-accordion .syarat-grid li,
-  .syarat-accordion .syarat-grid li strong {
+  .syarat-accordion .syarat-grid li * {
     color: #1f2937 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    -webkit-text-fill-color: #1f2937 !important;
   }
 
-  /* 3. Memunculkan teks di Kartu Ketentuan BP4, Jam Operasional, & Biaya */
-  .info-grid p,
-  .info-grid li,
-  .info-card p,
-  .info-card li,
-  .card p,
-  .card li,
-  section p,
-  section li {
+  /* 3. Memunculkan 1 kalimat yang masih putih di Kartu Ketentuan BP4 ("Perhatian Catin...") */
+  section h4,
+  section h5,
+  section h6,
+  section span,
+  section small,
+  section div p,
+  div[class*="card"] *,
+  div[class*="grid"] div p,
+  div[class*="grid"] div span {
     color: #1f2937 !important;
+    opacity: 1 !important;
   }
 
-  /* Pengecualian agar subjudul di bawah "Agenda Kegiatan" & tombol tetap rapi */
+  /* Pengecualian agar Judul Kartu (hijau), Header Tabel (putih), Badge, & Tombol tetap sesuai aslinya */
   .table-wrapper thead th {
     color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .badge-rakor {
+    color: #3730a3 !important;
+    -webkit-text-fill-color: #3730a3 !important;
+  }
+  .badge-akad {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
+  .badge-bp4 {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+  button, a[class*="btn"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 </style>
- </head>
 <body>
 
   <!-- TOP HEADER BAR (HIJAU SERASI DENGAN LOGO BERPUTAR, PENCARIAN, & PUSAKA) -->
