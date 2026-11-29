@@ -977,37 +977,39 @@
         border-left: 3px solid var(--primary);
       }
     }
-  </style>
-  /* 1. Memperjelas teks di Tabel Agenda Kegiatan */
-  table td, 
-  table tbody tr td {
-    color: #1f2937 !important; /* Warna abu-abu gelap/hitam */
-    opacity: 1 !important;
-  }
-
-  /* 2. Memperjelas teks di Daftar 19 Kelengkapan Berkas */
-  /* Menargetkan kotak-kotak persyaratan yang warnanya nyaru */
-  div[class*="grid"] div, 
-  div[class*="syarat"] div,
-  ul li,
-  .card p, 
-  .card span, 
-  .card li {
+ <style>
+  /* Memaksa semua isi di dalam tabel menjadi gelap */
+  table tbody td,
+  table tbody td * {
     color: #1f2937 !important;
     opacity: 1 !important;
   }
 
-  /* Khusus teks yang mungkin kena class text-white atau opacity rendah */
-  .text-white {
+  /* Memaksa semua teks di dalam kotak putih (syarat & ketentuan) menjadi gelap */
+  section div[style*="background"],
+  section div[class*="bg-white"],
+  section div[class*="card"],
+  section div[class*="box"],
+  main div {
     color: #1f2937 !important;
   }
-  
-  /* Pengecualian agar header tabel hijau & tombol tetap putih teksnya */
-  table thead th, 
-  button, 
-  a[class*="btn"], 
-  .bg-green-800, 
-  .bg-emerald-800 {
+
+  /* Menargetkan semua paragraf, span, dan list secara umum */
+  p, span, li, td, div {
+    --tw-text-opacity: 1 !important;
+  }
+
+  /* Mengamankan teks yang memang harus putih (header tabel hijau, tombol hijau, dll) */
+  thead th,
+  thead th *,
+  button,
+  button *,
+  a[class*="btn"],
+  a[class*="btn"] *,
+  [class*="bg-green"],
+  [class*="bg-green"] *,
+  [class*="bg-emerald"],
+  [class*="bg-emerald"] * {
     color: #ffffff !important;
   }
 </style>
