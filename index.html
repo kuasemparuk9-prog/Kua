@@ -978,6 +978,40 @@
       }
     }
   </style>
+  <style>
+  /* 1. Memperjelas teks di Tabel Agenda Kegiatan */
+  table td, 
+  table tbody tr td {
+    color: #1f2937 !important; /* Warna abu-abu gelap/hitam */
+    opacity: 1 !important;
+  }
+
+  /* 2. Memperjelas teks di Daftar 19 Kelengkapan Berkas */
+  /* Menargetkan kotak-kotak persyaratan yang warnanya nyaru */
+  div[class*="grid"] div, 
+  div[class*="syarat"] div,
+  ul li,
+  .card p, 
+  .card span, 
+  .card li {
+    color: #1f2937 !important;
+    opacity: 1 !important;
+  }
+
+  /* Khusus teks yang mungkin kena class text-white atau opacity rendah */
+  .text-white {
+    color: #1f2937 !important;
+  }
+  
+  /* Pengecualian agar header tabel hijau & tombol tetap putih teksnya */
+  table thead th, 
+  button, 
+  a[class*="btn"], 
+  .bg-green-800, 
+  .bg-emerald-800 {
+    color: #ffffff !important;
+  }
+</style>
 </head>
 <body>
 
