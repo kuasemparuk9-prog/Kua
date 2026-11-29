@@ -1362,7 +1362,7 @@
       </div>
     </div>
   </section>
-<!-- BAGIAN NEWS / BERITA KEGIATAN KUA SEMPARUK -->
+<!-- BAGIAN NEWS / BERITA KEGIATAN KUA SEMPARUK (DENGAN POPUP BACA LENGKAP) -->
 <section id="news" style="padding: 60px 20px; background-color: #ffffff; font-family: sans-serif;">
   <div style="max-width: 1100px; margin: 0 auto;">
     
@@ -1373,7 +1373,7 @@
       <p style="color: #475569; font-size: 15px;">Informasi pelayanan, bimbingan perkawinan, dan kegiatan keagamaan di Kecamatan Semparuk.</p>
     </div>
 
-    <!-- CSS Kartu Berita -->
+    <!-- CSS Kartu Berita & Popup -->
     <style>
       .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
       .news-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s; }
@@ -1383,8 +1383,14 @@
       .news-date { font-size: 12px; color: #16a34a; font-weight: bold; margin-bottom: 6px; display: block; }
       .news-title { font-size: 18px; color: #0f172a; margin: 0 0 10px; line-height: 1.4; }
       .news-desc { font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 16px; }
-      .news-link { font-size: 14px; color: #064e3b; font-weight: bold; text-decoration: none; }
+      .news-link { font-size: 14px; color: #064e3b; font-weight: bold; text-decoration: none; cursor: pointer; background: none; border: none; padding: 0; }
       .news-link:hover { text-decoration: underline; }
+      
+      /* Gaya Jendela Popup */
+      .news-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+      .news-modal-box { background: #fff; max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; border-radius: 12px; padding: 28px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+      .news-close { position: absolute; top: 15px; right: 20px; font-size: 26px; font-weight: bold; color: #64748b; cursor: pointer; border: none; background: none; }
+      .news-close:hover { color: #0f172a; }
     </style>
 
     <!-- Daftar Kartu Berita -->
@@ -1397,7 +1403,7 @@
           <span class="news-date">25 November 2026 • Bimbingan Catin</span>
           <h3 class="news-title">Pelaksanaan Bimbingan Perkawinan (Bimwin) Bagi Calon Pengantin</h3>
           <p class="news-desc">KUA Kecamatan Semparuk menggelar Bimbingan Perkawinan mandiri guna mewujudkan keluarga sakinah, mawaddah, warahmah...</p>
-          <a href="#news" class="news-link">Baca Selengkapnya →</a>
+          <button onclick="bukaBerita('berita1')" class="news-link">Baca Selengkapnya →</button>
         </div>
       </div>
 
@@ -1408,7 +1414,7 @@
           <span class="news-date">18 November 2026 • Layanan Masyarakat</span>
           <h3 class="news-title">Koordinasi Pelayanan Administrasi Nikah Bersama Perangkat Desa</h3>
           <p class="news-desc">Guna mempercepat verifikasi berkas N1–N4, KUA Semparuk bersinergi dengan 5 desa di wilayah Kecamatan Semparuk...</p>
-          <a href="#news" class="news-link">Baca Selengkapnya →</a>
+          <button onclick="bukaBerita('berita2')" class="news-link">Baca Selengkapnya →</button>
         </div>
       </div>
 
@@ -1419,12 +1425,62 @@
           <span class="news-date">10 November 2026 • Penyuluhan</span>
           <h3 class="news-title">Pembinaan Majelis Taklim & Konsultasi Wakaf di Desa Seburing</h3>
           <p class="news-desc">Penyuluh Agama Islam KUA Semparuk melaksanakan pendampingan sertifikasi tanah wakaf dan pembinaan majelis taklim...</p>
-          <a href="#news" class="news-link">Baca Selengkapnya →</a>
+          <button onclick="bukaBerita('berita3')" class="news-link">Baca Selengkapnya →</button>
         </div>
       </div>
 
     </div>
   </div>
+
+  <!-- JENDELA POPUP ISI BERITA LENGKAP -->
+  <div id="popupBerita" class="news-modal" onclick="tutupBerita(event)">
+    <div class="news-modal-box">
+      <button class="news-close" onclick="document.getElementById('popupBerita').style.display='none'">&times;</button>
+      <img id="modalImg" src="" alt="Foto Berita" style="width:100%; max-height:280px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+      <span id="modalDate" class="news-date"></span>
+      <h2 id="modalTitle" style="color:#064e3b; margin: 6px 0 15px; font-size:22px; line-height:1.4;"></h2>
+      <div id="modalText" style="color:#334155; font-size:15px; line-height:1.8; white-space: pre-line;"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPT PENGATUR POPUP BERITA -->
+  <script>
+    const dataBerita = {
+      berita1: {
+        img: "gambar/berita1.jpg",
+        date: "25 November 2026 • Bimbingan Catin",
+        title: "Pelaksanaan Bimbingan Perkawinan (Bimwin) Bagi Calon Pengantin",
+        text: "SEMPARUK – Kantor Urusan Agama (KUA) Kecamatan Semparuk kembali melaksanakan kegiatan Bimbingan Perkawinan (Bimwin) bagi para calon pengantin di Aula Balai Nikah KUA Semparuk.\n\nKegiatan ini bertujuan membekali calon pasangan suami istri mengenai pengelolaan dinamika rumah tangga, kesehatan reproduksi, serta pemenuhan hak dan kewajiban dalam keluarga demi mewujudkan keluarga sakinah, mawaddah, dan warahmah."
+      },
+      berita2: {
+        img: "gambar/berita2.jpg",
+        date: "18 November 2026 • Layanan Masyarakat",
+        title: "Koordinasi Pelayanan Administrasi Nikah Bersama Perangkat Desa",
+        text: "SEMPARUK – Dalam rangka meningkatkan kualitas dan kecepatan pelayanan pencatatan nikah, jajaran KUA Kecamatan Semparuk menggelar rapat koordinasi bersama perangkat desa se-Kecamatan Semparuk (Desa Semparuk, Seburing, Singaraya, Sepadu, dan Sepinggan).\n\nMelalui sinergi ini, diharapkan verifikasi berkas pengantar nikah (Model N1–N4) dapat berjalan lebih tertib, akurat, dan memudahkan masyarakat."
+      },
+      berita3: {
+        img: "gambar/berita3.jpg",
+        date: "10 November 2026 • Penyuluhan",
+        title: "Pembinaan Majelis Taklim & Konsultasi Wakaf di Desa Seburing",
+        text: "SEMPARUK – Penyuluh Agama Islam KUA Kecamatan Semparuk melaksanakan kegiatan pembinaan rutin majelis taklim sekaligus pelayanan konsultasi pendaftaran sertifikasi tanah wakaf di Desa Seburing.\n\nMasyarakat dan pengurus rumah ibadah diimbau segera berkonsultasi ke KUA Kecamatan Semparuk apabila memiliki aset tanah wakaf yang belum memiliki Akta Ikrar Wakaf (AIW)."
+      }
+    };
+
+    function bukaBerita(id) {
+      const item = dataBerita[id];
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalDate').innerText = item.date;
+      document.getElementById('modalTitle').innerText = item.title;
+      document.getElementById('modalText').innerText = item.text;
+      document.getElementById('popupBerita').style.display = 'flex';
+    }
+
+    function tutupBerita(e) {
+      if (e.target.id === 'popupBerita') {
+        document.getElementById('popupBerita').style.display = 'none';
+      }
+    }
+  </script>
 </section>
 
   <!-- LOKASI & HUBUNGI KAMI -->
