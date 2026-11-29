@@ -1032,6 +1032,18 @@
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
+      /* Khusus area sebelum .table-wrapper (Judul & Subjudul Agenda) */
+  div:has(> .table-wrapper) h2,
+  div:has(> .table-wrapper) h3,
+  div:has(> .table-wrapper) p,
+  section:has(.table-wrapper) > h2,
+  section:has(.table-wrapper) > p,
+  section:has(.table-wrapper) > div > h2,
+  section:has(.table-wrapper) > div > p {
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    opacity: 1 !important;
+  }
 </style>
 <body>
 
