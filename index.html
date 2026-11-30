@@ -394,10 +394,24 @@
       padding: 64px 20px;
     }
 
-    .bg-soft-green {
-      background-color: var(--primary-light);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+       .bg-soft-green, #agenda {
+      background: linear-gradient(180deg, #dcfce7 0%, #ecfdf5 100%) !important;
+      border-top: 1px solid #bbf7d0;
+      border-bottom: 1px solid #bbf7d0;
+    }
+
+    #agenda .table-wrapper {
+      background-color: #f8fafc !important;
+      border: 1px solid #bbf7d0 !important;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.06) !important;
+    }
+
+    #agenda tbody tr:nth-child(even) {
+      background-color: #f0fdf4 !important;
+    }
+
+    #agenda tbody tr:hover {
+      background-color: #dcfce7 !important;
     }
 
     .container {
