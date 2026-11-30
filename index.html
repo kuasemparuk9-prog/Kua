@@ -1257,11 +1257,64 @@
 </ul>
       </nav>
     </div>
-    <div class="ticker-wrap">
-      <div class="ticker-text">
-        Assalamu'alaikum Warahmatullahi Wabarakatuh • SELAMAT DATANG di Portal Layanan Digital Kantor Urusan Agama (KUA) Kecamatan Semparuk, Kabupaten Sambas • Melayani dengan Ikhlas, Cepat, Transparan, dan Tanpa Pungutan Liar (Nikah di Balai KUA pada Jam Kerja: Rp 0 / GRATIS) • Pastikan Berkas Nikah Lengkap Minimal 10 Hari Kerja Sebelum Akad.
-      </div>
+    <!-- MULAI KODE TEKS BERJALAN BARU -->
+<style>
+  .kua-ticker-bar {
+    background: linear-gradient(90deg, #0a3622, #0f5132);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 3px solid #d4af37;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 40px;
+    font-family: inherit;
+  }
+  .kua-ticker-label {
+    background-color: #d4af37;
+    color: #0a3622;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 2;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.2);
+  }
+  .kua-ticker-track {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .kua-ticker-content {
+    display: inline-block;
+    padding-left: 100%;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: kuaMarquee 28s linear infinite;
+  }
+  .kua-ticker-bar:hover .kua-ticker-content {
+    animation-play-state: paused;
+  }
+  @keyframes kuaMarquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+</style>
+
+<div class="kua-ticker-bar">
+  <div class="kua-ticker-label">📢 INFO LAYANAN</div>
+  <div class="kua-ticker-track">
+    <div class="kua-ticker-content">
+      Assalamu'alaikum Warahmatullahi Wabarakatuh • SELAMAT DATANG di Portal Layanan Digital Kantor Urusan Agama (KUA) Kecamatan Semparuk, Kabupaten Sambas • Melayani dengan Ikhlas, Cepat, Transparan, dan Tanpa Pungli • Nikah di Balai KUA pada Jam Kerja: <strong>Rp 0 (GRATIS)</strong>.
     </div>
+  </div>
+</div>
+<!-- AKHIR KODE TEKS BERJALAN BARU -->
   </header>
 
   <!-- HERO SECTION -->
