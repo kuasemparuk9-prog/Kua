@@ -389,9 +389,32 @@
       background-color: var(--primary-dark);
     }
 
-    /* GENERAL SECTION */
-    section {
-      padding: 64px 20px;
+      /* BACKGROUND WALLPAPER GEDUNG KUA SAMAR & ADEM (GANTI WARNA HIJAU POLOS) */
+    .bg-soft-green, #agenda {
+      background: linear-gradient(180deg, rgba(220, 252, 231, 0.88) 0%, rgba(187, 247, 208, 0.90) 100%),
+                  url('gedung-kua.jpg') center center / cover no-repeat !important;
+      border-top: 2px solid #16a34a;
+      border-bottom: 2px solid #16a34a;
+    }
+
+    #agenda .table-wrapper {
+      background-color: rgba(255, 255, 255, 0.95) !important; /* Kotak tabel putih bersih agak transparan */
+      border: 2px solid #15803d !important;
+      box-shadow: 0 6px 16px rgba(15, 81, 50, 0.12) !important;
+    }
+
+    /* GARIS PEMISAH SETIAP NOMOR (BARIS) DAN KOLOM TABEL */
+    #agenda th, #agenda td {
+      border: 1px solid #86efac !important; /* Garis pemisah antar kolom (vertikal) */
+      border-bottom: 2px solid #22c55e !important; /* Garis pemisah antar nomor (horizontal) lebih tegas */
+    }
+
+    #agenda tbody tr:nth-child(even) {
+      background-color: #f0fdf4 !important;
+    }
+
+    #agenda tbody tr:hover {
+      background-color: #dcfce7 !important;
     }
 
          .bg-soft-green, #agenda {
