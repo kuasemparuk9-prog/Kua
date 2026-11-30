@@ -1672,31 +1672,130 @@
 </script>
 <!-- AKHIR KODE BARU -->
 
-      <div class="info-grid">
-        <div class="info-box">
-          <h4>Ketentuan Peserta Bimbingan (BP4)</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Perhatian Catin Wajib Ikut BP4 & Berpakaian Rapi:</strong></p>
-          <ul>
-            <li><strong>Laki-laki:</strong> Sopan dan memakai songkok/peci.</li>
-            <li><strong>Perempuan:</strong> Memakai gamis warna gelap.</li>
-          </ul>
-        </div>
-        <div class="info-box">
-          <h4>Jam Operasional Kantor</h4>
-          <ul>
-            <li><strong>Senin – Kamis:</strong> 07.30 – 16.00 WIB (Istirahat 12.00 – 13.00)</li>
-            <li><strong>Jumat:</strong> 07.30 – 16.30 WIB (Istirahat 11.30 – 13.00)</li>
-            <li><strong>Sabtu – Minggu:</strong> Libur (Kecuali pelaksanaan akad nikah terjadwal)</li>
-          </ul>
-        </div>
-        <div class="info-box">
-          <h4>Biaya Pencatatan Nikah (PP No. 59/2018)</h4>
-          <ul>
-            <li><strong>Di Balai Nikah KUA (Jam Kerja):</strong> Rp 0 (Gratis)</li>
-            <li><strong>Di Luar KUA / Di Luar Jam Kerja:</strong> Rp 600.000 (Pembayaran melalui Generate Billing Nikah SIMKAH dan setor langsung ke Bank BNI, bukan ke petugas KUA).</li>
-          </ul>
-        </div>
-      </div>
+    <!-- MULAI KODE 3 KOTAK INFO & TOMBOL WA -->
+<style>
+  .kua-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+  }
+  .kua-info-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid #0f5132;
+    color: #1e293b;
+    transition: transform 0.2s ease;
+  }
+  .kua-info-card:hover {
+    transform: translateY(-4px);
+  }
+  .kua-info-card.gold-border {
+    border-top-color: #d4af37;
+    background: linear-gradient(to bottom, #fffdf5, #ffffff);
+  }
+  .kua-info-card h4 {
+    color: #0f5132;
+    font-size: 1.15rem;
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .kua-info-card ul {
+    padding-left: 18px;
+    margin: 0;
+  }
+  .kua-info-card li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .kua-badge-gratis {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  .kua-badge-bayar {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  /* Tombol WhatsApp Melayang */
+  .kua-wa-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background-color: #25d366;
+    color: #ffffff !important;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 9999;
+    transition: transform 0.2s ease;
+  }
+  .kua-wa-float:hover {
+    transform: scale(1.05);
+  }
+</style>
+
+<div class="kua-info-grid">
+  <div class="kua-info-card">
+    <h4>🕌 Ketentuan Peserta Bimbingan (BP4)</h4>
+    <p style="font-size:0.88rem; margin-bottom:10px; color:#475569;"><strong>Perhatian: Catin Wajib Ikut BP4 & Berpakaian Rapi:</strong></p>
+    <ul>
+      <li><strong>Laki-laki:</strong> Sopan dan memakai songkok/peci.</li>
+      <li><strong>Perempuan:</strong> Memakai gamis warna gelap.</li>
+    </ul>
+  </div>
+
+  <div class="kua-info-card">
+    <h4>⏰ Jam Operasional Kantor</h4>
+    <ul>
+      <li><strong>Senin – Kamis:</strong><br>07.30 – 16.00 WIB (Istirahat 12.00 – 13.00)</li>
+      <li><strong>Jumat:</strong><br>07.30 – 16.30 WIB (Istirahat 11.30 – 13.00)</li>
+      <li><strong>Sabtu – Minggu:</strong><br>Libur (Kecuali pelaksanaan akad nikah terjadwal)</li>
+    </ul>
+  </div>
+
+  <div class="kua-info-card gold-border">
+    <h4>💰 Biaya Pencatatan Nikah (PP No. 59/2018)</h4>
+    <ul>
+      <li>
+        <strong>Di Balai Nikah KUA (Jam Kerja):</strong><br>
+        <span class="kua-badge-gratis">Rp 0 (GRATIS)</span>
+      </li>
+      <li>
+        <strong>Di Luar KUA / Di Luar Jam Kerja:</strong><br>
+        <span class="kua-badge-bayar">Rp 600.000</span><br>
+        <span style="font-size:0.8rem; color:#64748b;">(Pembayaran melalui Generate Billing Nikah SIMKAH dan setor langsung ke Bank BNI, bukan ke petugas KUA).</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Ganti angka 6281234567890 di bawah ini dengan nomor WA Admin KUA Semparuk -->
+<a href="https://wa.me." target="_blank" class="kua-wa-float">
+  💬 Tanya Petugas KUA
+</a>
+<!-- AKHIR KODE 3 KOTAK INFO & TOMBOL WA -->
     </div>
   </section>
 
