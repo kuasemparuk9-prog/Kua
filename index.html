@@ -1505,33 +1505,172 @@
         <p>Pastikan dokumen sudah lengkap minimal 10 hari kerja sebelum akad nikah</p>
       </div>
 
-      <details class="syarat-accordion" open>
-        <summary>19 Kelengkapan Berkas Persyaratan Nikah</summary>
-        <ol class="syarat-grid">
-          <li>Surat Pengantar Nikah <strong>ASLI</strong> dari Desa.</li>
-          <li>Model N-4 / N-5 <strong>ASLI</strong> (bila catin di bawah usia 21 tahun).</li>
-          <li>Fotokopi KTP Calon Pengantin (Catin).</li>
-          <li>Fotokopi Kartu Keluarga (KK) Catin.</li>
-          <li>Fotokopi KTP / KK Orang Tua / Wali.</li>
-          <li>Fotokopi Akta Kelahiran Catin.</li>
-          <li>Pasfoto Catin latar belakang <strong>BIRU</strong>: ukuran 2x3 (4 lembar) & ukuran 4x6 (2 lembar), serta siapkan <strong>file soft copy JPG &lt; 200kb</strong>.</li>
-          <li>Surat Keterangan Imunisasi <strong>ASLI</strong> (untuk Catin Perempuan).</li>
-          <li>Surat Rekomendasi KUA <strong>ASLI</strong> (bagi Catin luar KUA).</li>
-          <li>Akta Cerai dari Pengadilan Agama <strong>ASLI</strong> (bagi Catin Duda/Janda cerai hidup).</li>
-          <li>Fotokopi Akta Kematian dari Capil (bagi Catin Duda/Janda cerai mati).</li>
-          <li>Surat Izin Atasan / Komandan <strong>ASLI</strong> (bagi Anggota TNI/POLRI).</li>
-          <li>Surat Izin dari Konsulat / Kedubes <strong>ASLI</strong> (bagi Catin WNA).</li>
-          <li>Fotokopi Buku Nikah atau Akta Cerai Orang Tua.</li>
-          <li>Fotokopi Ijazah Terakhir (bila S1 harap menyertakan Ijazah SMA & tuliskan jenjang pendidikan terakhir).</li>
-          <li>Materai Rp 10.000,- sebanyak 2 (dua) lembar.</li>
-          <li>Fotokopi Nota Pembelian Emas.</li>
-          <li>Fotokopi KTP 2 Saksi (jika saksi dari luar kecamatan).</li>
-          <li>Map Kertas 1 buah & Map L Plastik Bening 2 buah.</li>
-        </ol>
-        <div style="margin-top: 20px;">
-          <a href="Formulir-Pendaftaran-Nikah-KUA-Semparuk.pdf" download class="btn btn-primary">Unduh Blangko Formulir Pendaftaran (PDF)</a>
-        </div>
-      </details>
+     <!-- MULAI KODE BARU PERSYARATAN INTERAKTIF -->
+<style>
+  .kua-syarat-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    font-family: inherit;
+    color: #1e293b;
+  }
+  .kua-syarat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .kua-syarat-header h3 {
+    color: #0f5132;
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .kua-progress {
+    background: #e8f5e9;
+    color: #0f5132;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .kua-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .kua-tab-btn {
+    padding: 9px 16px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.2s;
+  }
+  .kua-tab-btn.active {
+    background: #0f5132;
+    border-color: #0f5132;
+    color: #fff;
+  }
+  .kua-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .kua-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.2s;
+  }
+  .kua-item:hover {
+    border-color: #0f5132;
+    background: #fff;
+  }
+  .kua-item.checked {
+    background: #e8f5e9;
+    border-color: #0f5132;
+  }
+  .kua-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: #0f5132;
+    margin-top: 3px;
+    cursor: pointer;
+  }
+  .kua-item-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+  }
+  .kua-item.checked .kua-item-title {
+    text-decoration: line-through;
+    color: #0f5132;
+  }
+  .kua-item-note {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+  }
+  .kua-hidden {
+    display: none !important;
+  }
+</style>
+
+<div class="kua-syarat-box">
+  <div class="kua-syarat-header">
+    <h3>📋 Ceklis 19 Kelengkapan Berkas Persyaratan Nikah</h3>
+    <span class="kua-progress" id="kua-progress-text">0 dari 19 Berkas Siap</span>
+  </div>
+
+  <div class="kua-tabs">
+    <button type="button" class="kua-tab-btn active" onclick="filterKuaDocs('all', this)">Semua Berkas (19)</button>
+    <button type="button" class="kua-tab-btn" onclick="filterKuaDocs('wajib', this)">⭐ Syarat Wajib Semua Catin</button>
+    <button type="button" class="kua-tab-btn" onclick="filterKuaDocs('khusus', this)">🛡️ Syarat Kondisi Khusus</button>
+  </div>
+
+  <div class="kua-grid">
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">1. Surat Pengantar Nikah ASLI</span><span class="kua-item-note">Diperoleh dari Desa setempat</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">2. Model N-4 / N-5 ASLI</span><span class="kua-item-note">Bila catin di bawah usia 21 tahun</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">3. Fotokopi KTP Calon Pengantin</span><span class="kua-item-note">KTP Catin Pria & Wanita</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">4. Fotokopi Kartu Keluarga (KK)</span><span class="kua-item-note">KK masing-masing Catin</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">5. Fotokopi KTP / KK Orang Tua</span><span class="kua-item-note">Atau identitas Wali Nikah</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">6. Fotokopi Akta Kelahiran Catin</span><span class="kua-item-note">Milik kedua calon pengantin</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">7. Pasfoto Latar Belakang BIRU</span><span class="kua-item-note">2x3 (4 lbr), 4x6 (2 lbr), + softcopy JPG &lt; 200kb</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">8. Surat Keterangan Imunisasi ASLI</span><span class="kua-item-note">Untuk Calon Pengantin Perempuan</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">9. Surat Rekomendasi KUA ASLI</span><span class="kua-item-note">Bagi Catin luar wilayah KUA</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">10. Akta Cerai Pengadilan Agama ASLI</span><span class="kua-item-note">Bagi Catin Duda/Janda cerai hidup</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">11. Fotokopi Akta Kematian Capil</span><span class="kua-item-note">Bagi Catin Duda/Janda cerai mati</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">12. Surat Izin Atasan / Komandan ASLI</span><span class="kua-item-note">Bagi Anggota TNI / POLRI</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">13. Surat Izin Konsulat / Kedubes ASLI</span><span class="kua-item-note">Bagi Catin Warga Negara Asing (WNA)</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">14. Fotokopi Buku Nikah / Akta Cerai Ortu</span><span class="kua-item-note">Dokumen pernikahan orang tua</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">15. Fotokopi Ijazah Terakhir</span><span class="kua-item-note">Bila S1 sertakan ijazah SMA & tulis jenjang</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">16. Materai Rp 10.000,-</span><span class="kua-item-note">Sebanyak 2 (dua) lembar</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">17. Fotokopi Nota Pembelian Emas</span><span class="kua-item-note">Untuk pencatatan mahar</span></div></label>
+    <label class="kua-item" data-cat="khusus"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">18. Fotokopi KTP 2 Orang Saksi</span><span class="kua-item-note">Jika saksi berasal dari luar kecamatan</span></div></label>
+    <label class="kua-item" data-cat="wajib"><input type="checkbox" onchange="updateKuaProgress(this)"><div><span class="kua-item-title">19. Map Kertas & Map L Plastik</span><span class="kua-item-note">Map kertas 1 buah & Map L bening 2 buah</span></div></label>
+  </div>
+
+  <div style="margin-top: 22px;">
+    <a href="Formulir-Pendaftaran-Nikah-KUA-Semparuk.pdf" download class="btn btn-primary">📄 Unduh Blangko Formulir Pendaftaran (PDF)</a>
+  </div>
+</div>
+
+<script>
+  function filterKuaDocs(cat, btn) {
+    document.querySelectorAll('.kua-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.kua-item').forEach(item => {
+      if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+        item.classList.remove('kua-hidden');
+      } else {
+        item.classList.add('kua-hidden');
+      }
+    });
+  }
+  function updateKuaProgress(cb) {
+    cb.closest('.kua-item').classList.toggle('checked', cb.checked);
+    const total = document.querySelectorAll('.kua-item input').length;
+    const checked = document.querySelectorAll('.kua-item input:checked').length;
+    document.getElementById('kua-progress-text').innerText = checked + ' dari ' + total + ' Berkas Siap';
+  }
+</script>
+<!-- AKHIR KODE BARU -->
 
       <div class="info-grid">
         <div class="info-box">
