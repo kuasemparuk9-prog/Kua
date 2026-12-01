@@ -2550,5 +2550,138 @@
   }
 </style>
 
+  <!-- CSS & SCRIPT BANNER KONDISIONAL KUA SEMPARUK -->
+<style>
+  /* Mengubah layout bersebelahan menjadi susunan atas-bawah (Opsi 1) */
+  .kua-split-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+  }
+
+  /* Desain Banner Horizontal Kondisional */
+  .kua-banner-box {
+    width: 100%;
+    min-height: 240px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .kua-banner-overlay {
+    background: linear-gradient(90deg, rgba(11, 61, 38, 0.90) 0%, rgba(11, 61, 38, 0.65) 100%);
+    width: 100%;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    padding: 32px 40px;
+    box-sizing: border-box;
+  }
+
+  .kua-banner-content {
+    max-width: 680px;
+    color: #ffffff;
+  }
+
+  .kua-banner-badge {
+    display: inline-block;
+    background-color: #eab308;
+    color: #0b3d26;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .kua-banner-content h3 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+
+  .kua-banner-content p {
+    font-size: 0.98rem;
+    margin: 0 0 18px 0;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .kua-banner-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #0b3d26;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .kua-banner-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .kua-banner-overlay { padding: 24px 20px; }
+    .kua-banner-content h3 { font-size: 1.35rem; }
+  }
+</style>
+
+<script>
+  const pengaturanBannerKUA = {
+    // SAKLAR KONDISIONAL:
+    // Ubah ke 'false' = Tampil Wallpaper Gedung KUA & Kutipan Keluarga Sakinah
+    // Ubah ke 'true'  = Tampil Foto Catin / Berita Terbaru & Tombol Baca Berita
+    adaBeritaBaru: false,
+
+    // KONDISI 1: DEFAULT (Wallpaper Gedung KUA yang sudah ada)
+    modeDefault: {
+      foto: "gambar/wallpaper-kua.jpg", // ⚠️ GANTI 'wallpaper-kua.jpg' dengan nama file foto gedung KUA Anda di folder gambar/
+      badge: "✨ Keluarga Sakinah",
+      judul: "“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”",
+      deskripsi: "Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.",
+      idBerita: null
+    },
+
+    // KONDISI 2: SAAT ADA BERITA / FOTO CATIN BARU
+    modeBeritaBaru: {
+      foto: "gambar/berita1.jpg", // Otomatis memakai foto berita1.jpg (bisa diganti foto catin baru)
+      badge: "📰 Berita & Kegiatan Terbaru",
+      judul: "Pelaksanaan Bimbingan Perkawinan (Bimwin) Bagi Calon Pengantin",
+      deskripsi: "KUA Kecamatan Semparuk menggelar Bimbingan Perkawinan mandiri guna mewujudkan keluarga tangguh dan berkualitas.",
+      idBerita: "berita1" // Otomatis membuka pop-up berita1 saat tombol diklik
+    }
+  };
+
+  // Eksekusi Otomatis
+  document.addEventListener("DOMContentLoaded", function() {
+    const aktif = pengaturanBannerKUA.adaBeritaBaru ? pengaturanBannerKUA.modeBeritaBaru : pengaturanBannerKUA.modeDefault;
+    
+    const bannerBox = document.getElementById("kua-banner-kondisional");
+    if (bannerBox) {
+      bannerBox.style.backgroundImage = `url('${aktif.foto}')`;
+      document.getElementById("kua-banner-badge").innerText = aktif.badge;
+      document.getElementById("kua-banner-title").innerText = aktif.judul;
+      document.getElementById("kua-banner-desc").innerText = aktif.deskripsi;
+
+      const tombol = document.getElementById("kua-banner-btn");
+      if (aktif.idBerita) {
+        tombol.style.display = "inline-block";
+        tombol.setAttribute("onclick", `bukaBerita('${aktif.idBerita}'); return false;`);
+      } else {
+        tombol.style.display = "none";
+      }
+    }
+  });
+</script>
+
 </body>
 </html>
