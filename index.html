@@ -2552,37 +2552,39 @@
 
   <!-- CSS & SCRIPT BANNER KONDISIONAL KUA SEMPARUK -->
 <style>
-  /* Mengubah layout bersebelahan menjadi susunan atas-bawah (Opsi 1) */
+  /* Mengubah layout utama menjadi susunan atas-bawah */
   .kua-split-layout {
     display: flex !important;
     flex-direction: column !important;
-    gap: 28px !important;
+    gap: 32px !important;
   }
 
-  /* Desain Banner Horizontal Kondisional */
+  /* Desain Banner Horizontal Kondisional (Area No. 1) */
   .kua-banner-box {
     width: 100%;
-    min-height: 240px;
+    min-height: 250px;
     border-radius: 16px;
+    background-color: #0b3d26; /* Warna cadangan jika foto belum termuat */
     background-size: cover;
     background-position: center;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   }
 
+  /* Overlay dibuat lebih terang di sisi kanan agar foto gedung/catin terlihat jelas! */
   .kua-banner-overlay {
-    background: linear-gradient(90deg, rgba(11, 61, 38, 0.90) 0%, rgba(11, 61, 38, 0.65) 100%);
+    background: linear-gradient(90deg, rgba(11, 61, 38, 0.92) 0%, rgba(11, 61, 38, 0.55) 55%, rgba(11, 61, 38, 0.15) 100%);
     width: 100%;
-    min-height: 240px;
+    min-height: 250px;
     display: flex;
     align-items: center;
-    padding: 32px 40px;
+    padding: 36px 44px;
     box-sizing: border-box;
   }
 
   .kua-banner-content {
-    max-width: 680px;
+    max-width: 580px;
     color: #ffffff;
   }
 
@@ -2599,7 +2601,7 @@
   }
 
   .kua-banner-content h3 {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     font-weight: 800;
     margin: 0 0 10px 0;
     line-height: 1.3;
@@ -2610,7 +2612,7 @@
     font-size: 0.98rem;
     margin: 0 0 18px 0;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .kua-banner-btn {
@@ -2629,9 +2631,31 @@
     transform: translateY(-2px);
   }
 
+  /* Merapikan Bagian Berita & Kegiatan di Bawah Banner agar Mengisi Ruang Kosong (2 Kolom) */
+  .kua-news-minimal {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: rgba(11, 61, 38, 0.45);
+    padding: 28px 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-sizing: border-box;
+  }
+
+  .kua-news-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* Membagi daftar berita jadi 2 kolom kiri-kanan */
+    gap: 18px 32px !important;
+    margin-top: 16px !important;
+  }
+
   @media (max-width: 768px) {
-    .kua-banner-overlay { padding: 24px 20px; }
+    .kua-banner-overlay { 
+      padding: 24px 20px; 
+      background: linear-gradient(180deg, rgba(11, 61, 38, 0.90) 0%, rgba(11, 61, 38, 0.75) 100%);
+    }
     .kua-banner-content h3 { font-size: 1.35rem; }
+    .kua-news-list { grid-template-columns: 1fr !important; } /* Kembali 1 kolom jika dibuka di HP */
   }
 </style>
 
@@ -2682,6 +2706,7 @@
     }
   });
 </script>
-
+    modeDefault: {
+      foto: "gambar/Ngedung-kua.jpg", // <--- Ganti sesuai nama asli di folder gambar/
 </body>
 </html>
