@@ -2775,6 +2775,35 @@
         tombol.style.display = "none";
       }
     }
+        // DAFTAR FOTO OTOMATIS (SLIDESHOW) KOTAK DOKUMENTASI KIRI
+    const daftarDokumentasi = [
+      {
+        foto: "gedung-kua.jpg",
+        kategori: "Balai Nikah & Manasik Haji",
+        judul: "Kantor Urusan Agama Kecamatan Semparuk"
+      },
+      {
+        foto: "kepala-kua.jpg",
+        kategori: "Pimpinan & Layanan",
+        judul: "Pelayanan Prima & Bimbingan Masyarakat Islam"
+      }
+    ];
+
+    let indeksFoto = 0;
+    const imgEl = document.getElementById("kua-auto-foto");
+    const katEl = document.getElementById("kua-auto-kategori");
+    const jdlEl = document.getElementById("kua-auto-judul");
+
+    if (imgEl) {
+      imgEl.onerror = function() { this.src = "gedung-kua.jpg"; };
+
+      setInterval(function() {
+        indeksFoto = (indeksFoto + 1) % daftarDokumentasi.length;
+        imgEl.src = daftarDokumentasi[indeksFoto].foto;
+        katEl.innerText = daftarDokumentasi[indeksFoto].kategori;
+        jdlEl.innerText = daftarDokumentasi[indeksFoto].judul;
+      }, 5000);
+    }
   });
 </script>
 </body>
