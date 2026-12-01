@@ -1526,6 +1526,25 @@
       </div>
 
       <!-- KOLOM KANAN: KABAR TERKINI MINIMALIS (TANPA KOTAK) -->
+
+            <!-- PEMBUNGKUS 2 KOLOM DI BAWAH BANNER -->
+      <div class="kua-bottom-grid">
+        
+        <!-- KOLOM KIRI: KARTU SOROTAN KEGIATAN / GALERI -->
+        <div class="kua-highlight-card">
+          <div>
+            <span class="kua-news-meta" style="color: #eab308; font-weight: 700;">📸 Sorotan Layanan & Kegiatan</span>
+            <h3 style="font-size: 1.65rem; font-weight: 800; margin: 6px 0 16px 0; color: #fff;">Dokumentasi KUA Semparuk</h3>
+          </div>
+          <div class="kua-highlight-box">
+            <img src="gambar/berita1.jpg" alt="Kegiatan KUA Semparuk">
+            <div class="kua-highlight-caption">
+              <span style="font-size: 0.78rem; color: #eab308; font-weight: 700;">Bimbingan Perkawinan</span>
+              <p style="margin: 6px 0 0; font-weight: 700; font-size: 0.95rem; line-height: 1.4; color: #fff;">“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”</p>
+            </div>
+          </div>
+        </div>
+
       <aside class="kua-news-minimal">
         <div class="kua-news-minimal-header">
                  <span style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5px;">📰 Kabar Terkini</span>
@@ -1558,6 +1577,7 @@
           </li>
         </ul>
       </aside>
+              </div> <!-- Penutup kua-bottom-grid -->
     </div> <!-- Penutup kua-split-layout -->
   </section>
 
@@ -2658,6 +2678,47 @@
     margin-top: 16px !important;
   }
 
+    /* Susunan 2 Kolom Bawah (Kiri: Sorotan Foto, Kanan: Daftar Berita) */
+  .kua-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .kua-highlight-card {
+    background: rgba(11, 61, 38, 0.45);
+    padding: 28px 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .kua-highlight-box {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .kua-highlight-box img {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Ubah daftar berita kanan kembali jadi 1 kolom agar pas berdampingan */
+  .kua-bottom-grid .kua-news-list {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
   @media (max-width: 768px) {
     .kua-banner-overlay { 
       padding: 24px 20px; 
@@ -2665,6 +2726,7 @@
     }
     .kua-banner-content h3 { font-size: 1.35rem; }
     .kua-news-list { grid-template-columns: 1fr !important; }
+        .kua-bottom-grid { grid-template-columns: 1fr !important; }
   }
 </style>
 
