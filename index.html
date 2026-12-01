@@ -2559,12 +2559,21 @@
     gap: 32px !important;
   }
 
-  /* Desain Banner Horizontal Kondisional (Area No. 1) */
+  <!-- CSS & SCRIPT BANNER KONDISIONAL KUA SEMPARUK (FINAL) -->
+<style>
+  /* Mengubah layout utama menjadi susunan atas-bawah */
+  .kua-split-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  /* Desain Banner Horizontal Kondisional */
   .kua-banner-box {
     width: 100%;
     min-height: 250px;
     border-radius: 16px;
-    background-color: #0b3d26; /* Warna cadangan jika foto belum termuat */
+    background-color: #0b3d26;
     background-size: cover;
     background-position: center;
     position: relative;
@@ -2572,7 +2581,7 @@
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   }
 
-  /* Overlay dibuat lebih terang di sisi kanan agar foto gedung/catin terlihat jelas! */
+  /* Gradasi: Kiri hijau pekat agar teks jelas, kanan bening agar foto gedung/catin terlihat jelas */
   .kua-banner-overlay {
     background: linear-gradient(90deg, rgba(11, 61, 38, 0.92) 0%, rgba(11, 61, 38, 0.55) 55%, rgba(11, 61, 38, 0.15) 100%);
     width: 100%;
@@ -2631,7 +2640,7 @@
     transform: translateY(-2px);
   }
 
-  /* Merapikan Bagian Berita & Kegiatan di Bawah Banner agar Mengisi Ruang Kosong (2 Kolom) */
+  /* Merapikan Bagian Berita & Kegiatan di Bawah Banner menjadi 2 Kolom */
   .kua-news-minimal {
     width: 100% !important;
     max-width: 100% !important;
@@ -2644,7 +2653,7 @@
 
   .kua-news-list {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important; /* Membagi daftar berita jadi 2 kolom kiri-kanan */
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 18px 32px !important;
     margin-top: 16px !important;
   }
@@ -2655,20 +2664,20 @@
       background: linear-gradient(180deg, rgba(11, 61, 38, 0.90) 0%, rgba(11, 61, 38, 0.75) 100%);
     }
     .kua-banner-content h3 { font-size: 1.35rem; }
-    .kua-news-list { grid-template-columns: 1fr !important; } /* Kembali 1 kolom jika dibuka di HP */
+    .kua-news-list { grid-template-columns: 1fr !important; }
   }
 </style>
 
 <script>
   const pengaturanBannerKUA = {
     // SAKLAR KONDISIONAL:
-    // Ubah ke 'false' = Tampil Wallpaper Gedung KUA & Kutipan Keluarga Sakinah
-    // Ubah ke 'true'  = Tampil Foto Catin / Berita Terbaru & Tombol Baca Berita
+    // 'false' = Tampil Foto Gedung KUA & Kutipan Keluarga Sakinah
+    // 'true'  = Tampil Foto Catin / Berita Terbaru & Tombol Baca Berita
     adaBeritaBaru: false,
 
-    // KONDISI 1: DEFAULT (Wallpaper Gedung KUA yang sudah ada)
+    // KONDISI 1: DEFAULT (Foto Gedung KUA Semparuk)
     modeDefault: {
-      foto: "gambar/wallpaper-kua.jpg", // ⚠️ GANTI 'wallpaper-kua.jpg' dengan nama file foto gedung KUA Anda di folder gambar/
+      foto: "gambar/gedung-kua.jpg", // Sudah disesuaikan dengan nama file Anda!
       badge: "✨ Keluarga Sakinah",
       judul: "“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”",
       deskripsi: "Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.",
@@ -2677,11 +2686,11 @@
 
     // KONDISI 2: SAAT ADA BERITA / FOTO CATIN BARU
     modeBeritaBaru: {
-      foto: "gambar/berita1.jpg", // Otomatis memakai foto berita1.jpg (bisa diganti foto catin baru)
+      foto: "gambar/berita1.jpg", // Nanti tinggal ganti dengan nama foto catin/kegiatan baru
       badge: "📰 Berita & Kegiatan Terbaru",
       judul: "Pelaksanaan Bimbingan Perkawinan (Bimwin) Bagi Calon Pengantin",
       deskripsi: "KUA Kecamatan Semparuk menggelar Bimbingan Perkawinan mandiri guna mewujudkan keluarga tangguh dan berkualitas.",
-      idBerita: "berita1" // Otomatis membuka pop-up berita1 saat tombol diklik
+      idBerita: "berita1"
     }
   };
 
@@ -2706,7 +2715,5 @@
     }
   });
 </script>
-    modeDefault: {
-      foto: "gambar/gedung-kua.jpg", // <--- Ganti sesuai nama asli di folder gambar/
 </body>
 </html>
