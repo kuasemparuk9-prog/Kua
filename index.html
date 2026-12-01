@@ -1427,7 +1427,7 @@
             <h4>Layanan Masuk Islam (Mualaf)</h4>
             <p>Pelayanan ikrar syahadat, penerbitan Piagam/Sertifikat Masuk Islam, serta bimbingan dasar keagamaan bagi mualaf.</p>
           </div>
-                   <a href="https://wa.me/6285247265466" target="_blank" class="card-link">Konsultasi Syarat Mualaf →</a>
+                   <button type="button" onclick="document.getElementById('modalMualafKua').style.display='flex'" class="card-link" style="background:none; border:none; padding:0; cursor:pointer; font-family:inherit;">Lihat Syarat & Prosedur Mualaf →</button>
         </div>
       </div>
     </div>
@@ -2299,6 +2299,43 @@
     <p style="margin: 8px 0;"><a href="https://www.google.com/maps/place/KANTOR+URUSAN+AGAMA+(KUA)+KEC.+SEMPARUK/@1.1821455,109.0857067,17z/data=!3m1!4b1!4m6!3m5!1s0x31e49d0057dad923:0x647813b256a8def!8m2!3d1.1821455!4d109.0857067!16s%2Fg%2F11wx9__vh6?hl=id&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" target="_blank">Lihat Peta Google Maps</a> • WhatsApp Layanan: +62 852-4726-5466</p>
     <p style="font-size: 0.8rem; margin-top: 12px; opacity: 0.8;">© 2026 Layanan Informasi Masyarakat KUA Kec. Semparuk</p>
   </footer>
+<!-- MULAI JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
+<div id="modalMualafKua" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; align-items:center; justify-content:center; padding:15px;">
+  <div style="background:#ffffff; max-width:650px; width:100%; max-height:88vh; overflow-y:auto; border-radius:16px; padding:26px; position:relative; box-shadow:0 15px 35px rgba(0,0,0,0.25); color:#1e293b; border-top:6px solid #0f5132;">
+    
+    <button type="button" onclick="document.getElementById('modalMualafKua').style.display='none'" style="position:absolute; top:16px; right:16px; background:#f1f5f9; border:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; font-weight:bold; cursor:pointer; color:#475569;">✕</button>
+
+    <span style="background:#dcfce7; color:#166534; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:6px;">PELAYANAN RESMI KUA • GRATIS (Rp 0)</span>
+    <h3 style="color:#0f5132; margin:10px 0 6px 0; font-size:1.35rem;">🕌 Prosedur Layanan Masuk Islam (Mualaf)</h3>
+    <p style="font-size:0.82rem; color:#64748b; margin-bottom:18px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+      <strong>Dasar Hukum:</strong> SE Dirjen Bimas Islam No. B-3011 Tahun 2022 tentang Pelayanan Pencatatan Pernyataan Masuk Islam & PMA No. 30 Tahun 2024.
+    </p>
+
+    <h4 style="color:#0f5132; font-size:1rem; margin-bottom:8px;">📋 1. Persyaratan Berkas Administrasi:</h4>
+    <ul style="font-size:0.88rem; padding-left:20px; margin-bottom:16px; line-height:1.6;">
+      <li><strong>Identitas Diri:</strong> Fotokopi KTP dan Kartu Keluarga (KK) yang masih berlaku (atau Paspor bagi WNA).</li>
+      <li><strong>Pasfoto Terbaru:</strong> Ukuran 3x4 sebanyak 2–3 lembar (latar belakang biru/merah).</li>
+      <li><strong>Formulir Permohonan:</strong> Mengisi blangko Permohonan Ikrar Masuk Islam & Surat Pernyataan tanpa paksaan (disediakan di KUA) bermaterai Rp 10.000,-.</li>
+      <li><strong>Saksi Muslim:</strong> 2 (dua) orang saksi beragama Islam beserta fotokopi KTP (apabila pemohon tidak membawa saksi, petugas KUA dapat membantu menyiapkan).</li>
+      <li><strong>Dokumen Tambahan (Opsional):</strong> Surat Pengantar dari Desa/Kelurahan setempat (untuk keperluan perubahan data agama di Disdukcapil) serta surat izin orang tua/wali apabila berusia di bawah 21 tahun.</li>
+    </ul>
+
+    <h4 style="color:#0f5132; font-size:1rem; margin-bottom:8px;">🔄 2. Tahapan Proses Resmi di KUA Semparuk:</h4>
+    <ol style="font-size:0.88rem; padding-left:20px; margin-bottom:18px; line-height:1.6;">
+      <li><strong>Pengajuan & Verifikasi Berkas:</strong> Pemohon datang ke Balai Nikah KUA Kecamatan Semparuk pada jam kerja dengan membawa berkas persyaratan.</li>
+      <li><strong>Konseling & Pemahaman Dasar:</strong> Penghulu atau Penyuluh Agama Islam memastikan niat tulus pemohon tanpa ada paksaan dari pihak mana pun serta menjelaskan makna dua kalimat syahadat.</li>
+      <li><strong>Prosesi Ikrar Syahadat:</strong> Pemohon dibimbing mengucapkan dua kalimat syahadat di hadapan Penghulu/Kepala KUA dan disaksikan oleh 2 orang saksi muslim.</li>
+      <li><strong>Penerbitan Dokumen Resmi:</strong> KUA mencatat ikrar ke dalam buku register dan menerbitkan <strong>Surat Keterangan Masuk Islam (SKMI) / Piagam Mualaf</strong> resmi.</li>
+      <li><strong>Tindak Lanjut Administrasi & Pembinaan:</strong> SKMI digunakan pemohon untuk memperbarui kolom agama pada KTP/KK di Disdukcapil maupun syarat pendaftaran nikah, dilanjutkan dengan pembinaan ibadah dasar oleh Penyuluh Agama KUA Semparuk.</li>
+    </ol>
+
+    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 15px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <span style="font-size:0.85rem; color:#334155;">Butuh konsultasi jadwal ikrar syahadat?</span>
+      <a href="https://wa.me" target="_blank" style="background:#25d366; color:#ffffff; text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:700; font-size:0.85rem;">💬 Hubungi Petugas KUA</a>
+    </div>
+  </div>
+</div>
+<!-- AKHIR JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
 
   <script>
     function kirimWhatsApp(e) {
