@@ -2300,10 +2300,11 @@
     <p style="font-size: 0.8rem; margin-top: 12px; opacity: 0.8;">© 2026 Layanan Informasi Masyarakat KUA Kec. Semparuk</p>
   </footer>
 <!-- MULAI JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
-<div id="modalMualafKua" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; align-items:center; justify-content:center; padding:15px;">
-  <div style="background:#ffffff; max-width:650px; width:100%; max-height:88vh; overflow-y:auto; border-radius:16px; padding:26px; position:relative; box-shadow:0 15px 35px rgba(0,0,0,0.25); color:#1e293b; border-top:6px solid #0f5132;">
+<!-- MULAI JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
+<div id="modalMualafKua" onclick="if(event.target === this) this.style.display='none';" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; align-items:center; justify-content:center; padding:15px; cursor:pointer;">
+  <div onclick="event.stopPropagation();" style="background:#ffffff; max-width:650px; width:100%; max-height:88vh; overflow-y:auto; border-radius:16px; padding:26px; position:relative; box-shadow:0 15px 35px rgba(0,0,0,0.25); color:#1e293b; border-top:6px solid #0f5132; cursor:default;">
     
-    <button type="button" onclick="document.getElementById('modalMualafKua').style.display='none'" style="position:absolute; top:16px; right:16px; background:#f1f5f9; border:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; font-weight:bold; cursor:pointer; color:#475569;">✕</button>
+    <a href="javascript:void(0)" onclick="document.getElementById('modalMualafKua').style.display='none'; return false;" style="position:absolute; top:16px; right:16px; background:#f1f5f9; text-decoration:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; font-weight:bold; display:flex; align-items:center; justify-content:center; color:#475569;">✕</a>
 
     <span style="background:#dcfce7; color:#166534; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:6px;">PELAYANAN RESMI KUA • GRATIS (Rp 0)</span>
     <h3 style="color:#0f5132; margin:10px 0 6px 0; font-size:1.35rem;">🕌 Prosedur Layanan Masuk Islam (Mualaf)</h3>
@@ -2331,7 +2332,10 @@
 
     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 15px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
       <span style="font-size:0.85rem; color:#334155;">Butuh konsultasi jadwal ikrar syahadat?</span>
-      <a href="https://wa.me" target="_blank" style="background:#25d366; color:#ffffff; text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:700; font-size:0.85rem;">💬 Hubungi Petugas KUA</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="https://wa.me" target="_blank" style="background:#25d366; color:#ffffff; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:700; font-size:0.85rem;">💬 Hubungi Petugas</a>
+        <a href="javascript:void(0)" onclick="document.getElementById('modalMualafKua').style.display='none'; return false;" style="background:#e2e8f0; color:#334155; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:700; font-size:0.85rem;">Tutup</a>
+      </div>
     </div>
   </div>
 </div>
