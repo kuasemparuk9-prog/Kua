@@ -1372,6 +1372,88 @@
   <!-- LAYANAN UTAMA -->
   <section id="layanan">
     <div class="container">
+          <!-- PEMBUNGKUS 2 KOLOM: KIRI LAYANAN, KANAN KABAR TERKINI MINIMALIS -->
+    <style>
+      .kua-split-layout {
+        display: grid;
+        grid-template-columns: 2.3fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        .kua-split-layout {
+          grid-template-columns: 1fr; /* Otomatis turun ke bawah saat dibuka di HP */
+        }
+      }
+      .kua-news-minimal {
+        padding-left: 22px;
+        border-left: 2px solid #e2e8f0;
+      }
+      @media (max-width: 960px) {
+        .kua-news-minimal {
+          padding-left: 0;
+          border-left: none;
+          border-top: 2px solid #e2e8f0;
+          padding-top: 24px;
+          margin-top: 10px;
+        }
+      }
+      .kua-news-minimal-header {
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0f5132;
+      }
+      .kua-news-minimal-header span {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #d4af37;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        display: block;
+      }
+      .kua-news-minimal-header h4 {
+        color: #0f5132;
+        font-size: 1.2rem;
+        margin: 2px 0 0 0;
+        font-weight: 700;
+      }
+      .kua-news-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .kua-news-list li {
+        padding: 11px 0;
+        border-bottom: 1px dashed #cbd5e1;
+      }
+      .kua-news-list li:last-child {
+        border-bottom: none;
+      }
+      .kua-news-list a {
+        text-decoration: none;
+        color: #1e293b;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.4;
+        display: block;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+      .kua-news-list a:hover {
+        color: #0f5132;
+        transform: translateX(4px);
+      }
+      .kua-news-meta {
+        font-size: 0.74rem;
+        color: #64748b;
+        display: block;
+        margin-bottom: 3px;
+      }
+    </style>
+
+    <div class="kua-split-layout">
+      <!-- KOLOM KIRI: 6 KARTU LAYANAN UTAMA -->
+      <div>
+
       <div class="section-header">
         <h3>Layanan Utama Masyarakat</h3>
         <p>Informasi layanan Balai Nikah dan Manasik Haji KUA Kecamatan Semparuk</p>
@@ -1431,6 +1513,43 @@
         </div>
       </div>
     </div>
+            </div> <!-- Penutup grid-layanan -->
+      </div> <!-- Penutup Kolom Kiri -->
+
+      <!-- KOLOM KANAN: KABAR TERKINI MINIMALIS (TANPA KOTAK) -->
+      <aside class="kua-news-minimal">
+        <div class="kua-news-minimal-header">
+          <span>📰 Kabar Terkini</span>
+          <h4>Berita & Kegiatan</h4>
+        </div>
+        <ul class="kua-news-list">
+          <li>
+            <span class="kua-news-meta">Bimbingan • Terbaru</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita1'); return false;">Bimbingan Perkawinan (Bimwin) Calon Pengantin</a>
+          </li>
+          <li>
+            <span class="kua-news-meta">Kelembagaan • Terbaru</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita2'); return false;">Koordinasi Lintas Sektoral & Layanan Keagamaan</a>
+          </li>
+          <li>
+            <span class="kua-news-meta">Penyuluhan • Terbaru</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita3'); return false;">Pembinaan Majelis Taklim & Kemasjidan</a>
+          </li>
+          <li>
+            <span class="kua-news-meta">Layanan Digital • 28 Nov 2026</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita4'); return false;">Kemudahan Cetak Mandiri Kartu Nikah Digital via SIMKAH</a>
+          </li>
+          <li>
+            <span class="kua-news-meta">Haji & Halal • 22 Nov 2026</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita5'); return false;">Pendampingan Sertifikasi Halal UMKM & Bimbingan Manasik</a>
+          </li>
+          <li>
+            <span class="kua-news-meta">Bimbingan Keagamaan • 15 Nov 2026</span>
+            <a href="javascript:void(0)" onclick="bukaBerita('berita6'); return false;">Pelayanan Ikrar Syahadat & Pembinaan Mualaf Semparuk</a>
+          </li>
+        </ul>
+      </aside>
+    </div> <!-- Penutup kua-split-layout -->
   </section>
 
     <!-- AGENDA KEGIATAN -->
