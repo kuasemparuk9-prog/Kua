@@ -2481,6 +2481,25 @@
     <p>Jalan Anugerah No. 09, Desa Semparuk, Kec. Semparuk, Kab. Sambas 79457</p>
     <p style="margin: 8px 0;"><a href="https://www.google.com/maps/place/KANTOR+URUSAN+AGAMA+(KUA)+KEC.+SEMPARUK/@1.1821455,109.0857067,17z/data=!3m1!4b1!4m6!3m5!1s0x31e49d0057dad923:0x647813b256a8def!8m2!3d1.1821455!4d109.0857067!16s%2Fg%2F11wx9__vh6?hl=id&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" target="_blank">Lihat Peta Google Maps</a> • WhatsApp Layanan: +62 852-4726-5466</p>
     <p style="font-size: 0.8rem; margin-top: 12px; opacity: 0.8;">© 2026 Layanan Informasi Masyarakat KUA Kec. Semparuk</p>
+      <!-- WIDGET PENGHITUNG PENGUNJUNG KUA SEMPARUK -->
+  <div style="margin-top: 14px; display: flex; justify-content: center; align-items: center;">
+    <div style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(212, 175, 55, 0.6); border-radius: 30px; padding: 6px 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #ffffff;">
+      <span>👁️ Total Pengunjung:</span>
+      <span id="kua-visitor-count" style="font-weight: 800; color: #facc15; letter-spacing: 0.5px;">Memuat...</span>
+    </div>
+  </div>
+
+  <script>
+    fetch('https://counterapi.dev')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('kua-visitor-count').innerText = data.count.toLocaleString('id-ID') + ' Kunjungan';
+      })
+      .catch(() => {
+        document.getElementById('kua-visitor-count').innerText = 'Aktif';
+      });
+  </script>
+
   </footer>
 <!-- MULAI JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
 <!-- MULAI JENDELA PANDUAN RESMI LAYANAN MUALAF KUA -->
