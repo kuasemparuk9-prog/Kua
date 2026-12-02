@@ -1513,16 +1513,32 @@
   
             </div> <!-- Penutup grid-layanan -->
       </div> <!-- Penutup Kolom Kiri -->
-      <!-- BANNER KONDISIONAL (PEMISAH VISUAL) -->
-      <div id="kua-banner-kondisional" class="kua-banner-box">
-        <div class="kua-banner-overlay">
-          <div class="kua-banner-content">
-            <span id="kua-banner-badge" class="kua-banner-badge">✨ Keluarga Sakinah</span>
-            <h3 id="kua-banner-title">“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”</h3>
-            <p id="kua-banner-desc">Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.</p>
-            <a id="kua-banner-btn" href="javascript:void(0)" class="kua-banner-btn" style="display: none;">Baca Berita Lengkap →</a>
+         <!-- SLIDER 5 BERITA & KEGIATAN KUA SEMPARUK -->
+      <div id="kua-slider-utama" class="kua-slider-box">
+        <div class="kua-slider-overlay">
+          <!-- Panah Kiri -->
+          <button type="button" class="kua-slide-arrow kua-prev" onclick="geserSlide(-1)">&#10094;</button>
+
+          <!-- Konten Berita -->
+          <div class="kua-slider-content">
+            <span id="slide-kategori" class="kua-banner-badge">✨ Keluarga Sakinah</span>
+            <h3>
+              <a id="slide-judul-link" href="javascript:void(0)" class="kua-slide-title">
+                “Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”
+              </a>
+            </h3>
+            <div id="slide-tanggal" class="kua-slide-date">KUA Kecamatan Semparuk</div>
+            <p id="slide-ringkasan" class="kua-slide-desc">
+              Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.
+            </p>
           </div>
+
+          <!-- Panah Kanan -->
+          <button type="button" class="kua-slide-arrow kua-next" onclick="geserSlide(1)">&#10095;</button>
         </div>
+
+        <!-- 5 Titik Indikator Bawah -->
+        <div id="kua-slide-dots" class="kua-slide-dots"></div>
       </div>
 
       <!-- KOLOM KANAN: KABAR TERKINI MINIMALIS (TANPA KOTAK) -->
@@ -2728,52 +2744,215 @@
     .kua-news-list { grid-template-columns: 1fr !important; }
         .kua-bottom-grid { grid-template-columns: 1fr !important; }
   }
+    /* GAYA SLIDER 5 BERITA (SEPERTI CONTOH) */
+  .kua-slider-box {
+    width: 100%;
+    min-height: 310px;
+    border-radius: 16px;
+    background-color: #0b3d26;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    transition: background-image 0.5s ease-in-out;
+  }
+
+  .kua-slider-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(11, 61, 38, 0.88) 75%, rgba(11, 61, 38, 0.96) 100%);
+    width: 100%;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 24px 48px 24px;
+    box-sizing: border-box;
+  }
+
+  .kua-slider-content {
+    max-width: 780px;
+    padding: 0 20px;
+    color: #ffffff;
+  }
+
+  /* Judul Kuning Besar yang Bisa Diklik */
+  .kua-slide-title {
+    display: inline-block;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #facc15 !important; /* Warna kuning cerah seperti contoh */
+    text-decoration: none;
+    line-height: 1.25;
+    margin: 6px 0 8px 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    transition: color 0.2s ease;
+  }
+
+  .kua-slide-title:hover {
+    color: #fef08a !important;
+    text-decoration: underline;
+  }
+
+  .kua-slide-date {
+    font-size: 0.85rem;
+    color: #d1fae5;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .kua-slide-desc {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Tombol Panah Kiri & Kanan */
+  .kua-slide-arrow {
+    background: rgba(0, 0, 0, 0.35);
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .kua-slide-arrow:hover {
+    background: rgba(234, 179, 8, 0.9);
+    color: #0b3d26;
+  }
+
+  /* 5 Titik Indikator di Bawah */
+  .kua-slide-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+
+  .kua-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .kua-dot.active {
+    background: #facc15;
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 768px) {
+    .kua-slide-title { font-size: 1.35rem; }
+    .kua-slider-overlay { padding: 24px 12px 44px 12px; }
+  }
+
 </style>
 
 <script>
-  const pengaturanBannerKUA = {
-    // SAKLAR KONDISIONAL:
-    // 'false' = Tampil Foto Gedung KUA & Kutipan Keluarga Sakinah
-    // 'true'  = Tampil Foto Catin / Berita Terbaru & Tombol Baca Berita
-    adaBeritaBaru: false,
-
-    // KONDISI 1: DEFAULT (Foto Gedung KUA Semparuk)
-    modeDefault: {
-      foto: "gedung-kua.jpg", // Sudah disesuaikan dengan nama file Anda!
-      badge: "✨ Keluarga Sakinah",
+  // DATA 5 SLIDE BERITA & KEGIATAN UTAMA (BISA DIKLIK KE ISI BERITA)
+  const daftarSliderBerita = [
+    {
+      foto: "gedung-kua.jpg",
+      kategori: "✨ Layanan Utama KUA",
       judul: "“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”",
-      deskripsi: "Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.",
+      tanggal: "KUA Kecamatan Semparuk • Pelayanan Terpadu",
+      ringkasan: "Melayani masyarakat Kecamatan Semparuk dengan sepenuh hati, transparan, dan berbasis layanan digital.",
       idBerita: null
     },
-
-    // KONDISI 2: SAAT ADA BERITA / FOTO CATIN BARU
-    modeBeritaBaru: {
-      foto: "gambar/berita1.jpg", // Nanti tinggal ganti dengan nama foto catin/kegiatan baru
-      badge: "📰 Berita & Kegiatan Terbaru",
-      judul: "Pelaksanaan Bimbingan Perkawinan (Bimwin) Bagi Calon Pengantin",
-      deskripsi: "KUA Kecamatan Semparuk menggelar Bimbingan Perkawinan mandiri guna mewujudkan keluarga tangguh dan berkualitas.",
+    {
+      foto: "gambar/berita1.jpg",
+      kategori: "📰 Bimbingan Perkawinan",
+      judul: "Bimbingan Perkawinan (Bimwin) Calon Pengantin Kecamatan Semparuk",
+      tanggal: "Terbaru • Bimbingan Masyarakat Islam",
+      ringkasan: "Pembekalan calon pengantin menuju keluarga tangguh, harmonis, dan berkualitas bersama Penyuluh Agama KUA Semparuk...",
       idBerita: "berita1"
+    },
+    {
+      foto: "gambar/berita2.jpg",
+      kategori: "🤝 Kelembagaan",
+      judul: "Koordinasi Lintas Sektoral & Layanan Keagamaan Kecamatan Semparuk",
+      tanggal: "Terbaru • Sinergi Lintas Sektor",
+      ringkasan: "Memperkuat sinergi antara KUA, pemerintah kecamatan, dan tokoh agama dalam peningkatan layanan keagamaan...",
+      idBerita: "berita2"
+    },
+    {
+      foto: "gambar/berita3.jpg",
+      kategori: "🕌 Penyuluhan Agama",
+      judul: "Pembinaan Majelis Taklim & Kemasjidan di Wilayah Semparuk",
+      tanggal: "Terbaru • Penyuluhan & Bina Paham Keagamaan",
+      ringkasan: "Pendampingan rutin kelompok majelis taklim dan pengelolaan kemasjidan oleh jajaran penyuluh agama Islam...",
+      idBerita: "berita3"
+    },
+    {
+      foto: "gambar/berita4.jpg",
+      kategori: "💻 Layanan Digital",
+      judul: "Kemudahan Cetak Mandiri Kartu Nikah Digital via SIMKAH",
+      tanggal: "28 Nov 2026 • Transformasi Digital Kemenag",
+      ringkasan: "Pasangan pengantin kini dapat mengunduh dan mencetak Kartu Nikah Digital secara mandiri dengan cepat...",
+      idBerita: "berita4"
     }
+  ];
+
+  let slideAktif = 0;
+  function tampilkanSlide(index) {
+    const sliderBox = document.getElementById("kua-slider-utama");
+    if (!sliderBox) return;
+    if (index >= daftarSliderBerita.length) slideAktif = 0;
+    else if (index < 0) slideAktif = daftarSliderBerita.length - 1;
+    else slideAktif = index;
+
+    const item = daftarSliderBerita[slideAktif];
+    
+    const tester = new Image();
+    tester.onload = () => { sliderBox.style.backgroundImage = `url('${item.foto}')`; };
+    tester.onerror = () => { sliderBox.style.backgroundImage = `url('gedung-kua.jpg')`; };
+    tester.src = item.foto;
+
+    document.getElementById("slide-kategori").innerText = item.kategori;
+    document.getElementById("slide-tanggal").innerText = item.tanggal;
+    document.getElementById("slide-ringkasan").innerText = item.ringkasan;
+
+    const judulLink = document.getElementById("slide-judul-link");
+    judulLink.innerText = item.judul;
+    if (item.idBerita) {
+      judulLink.style.cursor = "pointer";
+      judulLink.setAttribute("onclick", `bukaBerita('${item.idBerita}'); return false;`);
+    } else {
+      judulLink.style.cursor = "default";
+      judulLink.removeAttribute("onclick");
+    }
+
+    const semuaDot = document.querySelectorAll(".kua-dot");
+    semuaDot.forEach((dot, i) => {
+      dot.classList.toggle("active", i === slideAktif);
+    });
+  }
+
+  window.geserSlide = function(arah) {
+    tampilkanSlide(slideAktif + arah);
   };
 
-  // Eksekusi Otomatis
   document.addEventListener("DOMContentLoaded", function() {
-    const aktif = pengaturanBannerKUA.adaBeritaBaru ? pengaturanBannerKUA.modeBeritaBaru : pengaturanBannerKUA.modeDefault;
-    
-    const bannerBox = document.getElementById("kua-banner-kondisional");
-    if (bannerBox) {
-      bannerBox.style.backgroundImage = `url('${aktif.foto}')`;
-      document.getElementById("kua-banner-badge").innerText = aktif.badge;
-      document.getElementById("kua-banner-title").innerText = aktif.judul;
-      document.getElementById("kua-banner-desc").innerText = aktif.deskripsi;
-
-      const tombol = document.getElementById("kua-banner-btn");
-      if (aktif.idBerita) {
-        tombol.style.display = "inline-block";
-        tombol.setAttribute("onclick", `bukaBerita('${aktif.idBerita}'); return false;`);
-      } else {
-        tombol.style.display = "none";
-      }
+    const sliderBox = document.getElementById("kua-slider-utama");
+    const dotsContainer = document.getElementById("kua-slide-dots");
+    if (sliderBox && dotsContainer) {
+      daftarSliderBerita.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = "kua-dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => tampilkanSlide(i);
+        dotsContainer.appendChild(dot);
+      });
+      tampilkanSlide(0);
+      setInterval(() => geserSlide(1), 6000);
     }
         // DAFTAR FOTO OTOMATIS (SLIDESHOW) KOTAK DOKUMENTASI KIRI
     const daftarDokumentasi = [
