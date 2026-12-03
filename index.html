@@ -1454,62 +1454,212 @@
       <div>
 
       <div class="section-header">
-        <h3>Layanan Utama Masyarakat</h3>
-        <p>Informasi layanan Balai Nikah dan Manasik Haji KUA Kecamatan Semparuk</p>
+               <h3 style="font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; color: #ffffff; margin-bottom: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Layanan Utama Masyarakat</h3>
+        <p style="color: #e2e8f0; font-size: 1rem;">Informasi layanan Balai Nikah dan Manasik Haji KUA Kecamatan Semparuk</p>
       </div>
-      <div class="grid-layanan">
-        <div class="card" style="background: #ecfdf5 !important; border-color: #a7f3d0 !important;">
+
+      <style>
+        .kua-layanan-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+          gap: 24px;
+          margin-top: 28px;
+        }
+        .kua-layanan-card {
+          background: #fdfbf7;
+          border: 1.5px solid #e2d9c8;
+          border-top: 5px solid #166534;
+          border-radius: 18px;
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+          text-align: left;
+        }
+        .kua-layanan-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+          border-color: #eab308;
+        }
+        .kua-layanan-card.accent-gold { border-top-color: #d97706; }
+        .kua-layanan-card.accent-blue { border-top-color: #0284c7; }
+        .kua-layanan-card.accent-purple { border-top-color: #7c3aed; }
+        .kua-layanan-card.accent-teal { border-top-color: #0d9488; }
+
+        .kua-layanan-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 16px;
+        }
+        .kua-layanan-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 14px;
+          background: #ecfdf5;
+          color: #166534;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.5rem;
+          box-shadow: inset 0 0 0 1px #bbf7d0;
+        }
+        .accent-gold .kua-layanan-icon { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1px #fde68a; }
+        .accent-blue .kua-layanan-icon { background: #e0f2fe; color: #0369a1; box-shadow: inset 0 0 0 1px #bae6fd; }
+        .accent-purple .kua-layanan-icon { background: #f3e8ff; color: #6d28d9; box-shadow: inset 0 0 0 1px #ddd6fe; }
+        .accent-teal .kua-layanan-icon { background: #ccfbf1; color: #0f766e; box-shadow: inset 0 0 0 1px #99f6e4; }
+
+        .kua-layanan-badge {
+          font-size: 0.74rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.6px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          background: #f1f5f9;
+          color: #334155;
+        }
+        .kua-layanan-card h4 {
+          font-size: 1.22rem;
+          font-weight: 800;
+          color: #143d29;
+          margin: 0 0 10px 0;
+          line-height: 1.3;
+        }
+        .kua-layanan-card p {
+          font-size: 0.92rem;
+          color: #475569;
+          line-height: 1.6;
+          margin: 0 0 22px 0;
+        }
+        .kua-layanan-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 11px 16px;
+          border-radius: 12px;
+          background: #f0fdf4;
+          color: #166534;
+          font-weight: 700;
+          font-size: 0.88rem;
+          text-decoration: none;
+          border: 1px solid #bbf7d0;
+          transition: all 0.2s ease;
+        }
+        .kua-layanan-btn span.arrow {
+          transition: transform 0.2s ease;
+        }
+        .kua-layanan-card:hover .kua-layanan-btn {
+          background: #166534;
+          color: #ffffff;
+          border-color: #166534;
+        }
+        .kua-layanan-card:hover .kua-layanan-btn span.arrow {
+          transform: translateX(4px);
+        }
+      </style>
+
+      <div class="kua-layanan-grid">
+        <!-- Kartu 1 -->
+        <div class="kua-layanan-card">
           <div>
-            <span class="card-tag">Nikah & Rujuk</span>
-            <h4>Pencatatan Nikah & Rujuk</h4>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">💍</div>
+              <span class="kua-layanan-badge">Nikah &amp; Rujuk</span>
+            </div>
+            <h4>Pencatatan Nikah &amp; Rujuk</h4>
             <p>Pendaftaran kehendak nikah, pemeriksaan berkas calon pengantin, serta penerbitan Buku Nikah resmi.</p>
           </div>
-          <a href="https://simkah4.kemenag.go.id/" target="_blank" class="card-link">Akses SIMKAH Kemenag →</a>
+          <a href="https://simkah4.kemenag.go.id/" target="_blank" class="kua-layanan-btn">
+            <span>Akses SIMKAH Kemenag</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
 
-        <div class="card" style="background: #eff6ff !important; border-color: #bfdbfe !important;">
+        <!-- Kartu 2 -->
+        <div class="kua-layanan-card accent-blue">
           <div>
-            <span class="card-tag">Layanan Digital • Gratis</span>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">📱</div>
+              <span class="kua-layanan-badge">Digital • Gratis</span>
+            </div>
             <h4>Cetak Kartu Nikah Digital</h4>
             <p>Penerbitan, unduh mandiri (PDF/QR Code), serta bantuan cetak Kartu Nikah Digital bagi pengantin baru maupun pasangan lama yang telah terdata di SIMKAH.</p>
           </div>
-          <a href="https://simkah4.kemenag.go.id/" target="_blank" class="card-link">Cek / Unduh di SIMKAH →</a>
+          <a href="https://simkah4.kemenag.go.id/" target="_blank" class="kua-layanan-btn">
+            <span>Cek / Unduh di SIMKAH</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
 
-       <div class="card" style="background: #fefce8 !important; border-color: #fde047 !important;">
+        <!-- Kartu 3 -->
+        <div class="kua-layanan-card accent-gold">
           <div>
-            <span class="card-tag">Pranikah</span>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">🤝</div>
+              <span class="kua-layanan-badge">Pranikah</span>
+            </div>
             <h4>Bimbingan Perkawinan (BP4)</h4>
             <p>Pembekalan pranikah bagi calon pengantin bekerja sama dengan Penyuluh Agama, PLKB, dan Puskesmas Semparuk.</p>
           </div>
-          <a href="#agenda" class="card-link">Lihat Jadwal BP4 →</a>
+          <a href="#agenda" class="kua-layanan-btn">
+            <span>Lihat Jadwal BP4</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
 
-        <div class="card" style="background-color: #faf5ff; border-color: #e9d5ff;">
+        <!-- Kartu 4 -->
+        <div class="kua-layanan-card accent-purple">
           <div>
-            <span class="card-tag">Wakaf & Masjid</span>
-            <h4>Layanan Wakaf & Kemasjidan</h4>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">🕌</div>
+              <span class="kua-layanan-badge">Wakaf &amp; Masjid</span>
+            </div>
+            <h4>Layanan Wakaf &amp; Kemasjidan</h4>
             <p>Pembuatan Akta Ikrar Wakaf (AIW), konsultasi tanah wakaf, serta pendataan rumah ibadah dan arah kiblat.</p>
           </div>
-          <a href="https://siwak.kemenag.go.id/" target="_blank" class="card-link">Cek Data Wakaf (SIWAK) →</a>
+          <a href="https://siwak.kemenag.go.id/" target="_blank" class="kua-layanan-btn">
+            <span>Cek Data Wakaf (SIWAK)</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
 
-       <div class="card" style="background-color: #fff7ed; border-color: #fed7aa;">
+        <!-- Kartu 5 -->
+        <div class="kua-layanan-card accent-gold">
           <div>
-            <span class="card-tag">Haji & Halal</span>
-            <h4>Bimbingan Manasik & Halal</h4>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">🕋</div>
+              <span class="kua-layanan-badge">Haji &amp; Halal</span>
+            </div>
+            <h4>Bimbingan Manasik &amp; Halal</h4>
             <p>Informasi manasik haji tingkat kecamatan, konsultasi keluarga sakinah, serta pendampingan sertifikasi halal UMKM.</p>
           </div>
-          <a href="https://ptsp.halal.go.id/" target="_blank" class="card-link">Info Sertifikasi Halal →</a>
+          <a href="https://ptsp.halal.go.id/" target="_blank" class="kua-layanan-btn">
+            <span>Info Sertifikasi Halal</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
-                <div class="card" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+
+        <!-- Kartu 6 -->
+        <div class="kua-layanan-card accent-teal">
           <div>
-            <span class="card-tag">Bimbingan Keagamaan</span>
+            <div class="kua-layanan-top">
+              <div class="kua-layanan-icon">📖</div>
+              <span class="kua-layanan-badge">Bimbingan Keagamaan</span>
+            </div>
             <h4>Layanan Masuk Islam (Mualaf)</h4>
             <p>Pelayanan ikrar syahadat, penerbitan Piagam/Sertifikat Masuk Islam, serta bimbingan dasar keagamaan bagi mualaf.</p>
           </div>
-                            <a href="javascript:void(0)" onclick="document.getElementById('modalMualafKua').style.display='flex'; return false;" class="card-link">Lihat Syarat & Prosedur Mualaf →</a>
+          <a href="javascript:void(0)" onclick="document.getElementById('modalMualafKua').style.display='flex'; return false;" class="kua-layanan-btn">
+            <span>Lihat Syarat &amp; Prosedur Mualaf</span>
+            <span class="arrow">→</span>
+          </a>
         </div>
+      </div>
   
             </div> <!-- Penutup grid-layanan -->
       </div> <!-- Penutup Kolom Kiri -->
