@@ -1601,183 +1601,328 @@
     </div> <!-- Penutup kua-split-layout -->
   </section>
 
-    <!-- AGENDA KEGIATAN -->
-  <section id="agenda" class="bg-soft-green">
+ <!-- AGENDA KEGIATAN -->
+  <section id="agenda" class="agenda-kua-section">
+    <style>
+      .agenda-kua-section {
+        background: linear-gradient(135deg, #f3efe6 0%, #e5ede4 100%);
+        padding: 50px 20px;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #1f2937;
+      }
+      .agenda-kua-section .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .agenda-kua-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .agenda-kua-header h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 2rem;
+        color: #143d29;
+        margin: 0 0 10px 0;
+        font-weight: 700;
+      }
+      .agenda-kua-header p {
+        font-size: 1rem;
+        color: #374151;
+        margin: 0;
+      }
+      .agenda-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 28px;
+        position: relative;
+      }
+      .agenda-card {
+        background: #fdfbf7;
+        border: 1.5px solid #d5cbb8;
+        border-radius: 16px;
+        padding: 22px 22px 20px 26px;
+        position: relative;
+        box-shadow: 0 6px 18px rgba(20, 61, 41, 0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .agenda-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(20, 61, 41, 0.12);
+        border-color: #b59e72;
+      }
+      .agenda-number {
+        position: absolute;
+        top: -12px;
+        left: -10px;
+        width: 34px;
+        height: 34px;
+        background: #557153;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #f3efe6;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      }
+      .agenda-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .agenda-date {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #111827;
+        line-height: 1.35;
+      }
+      .agenda-badge {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .badge-kua-akad {
+        background-color: #7d987a;
+        color: #ffffff;
+      }
+      .badge-kua-rakor {
+        background-color: #eef0ed;
+        color: #1f2937;
+        border: 1px solid #cbd2c9;
+      }
+      .badge-kua-bp4 {
+        background-color: #d8a25e;
+        color: #1f2937;
+      }
+      .agenda-body {
+        background: #ffffff;
+        border: 1px solid #ebe4d5;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 0.93rem;
+        line-height: 1.55;
+        color: #1f2937;
+        margin-bottom: 14px;
+        flex-grow: 1;
+      }
+      .agenda-sub-group + .agenda-sub-group {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed #d5cbb8;
+      }
+      .agenda-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        color: #374151;
+        border-top: 1px solid #ebe4d5;
+        padding-top: 12px;
+      }
+      .agenda-footer strong {
+        display: block;
+        color: #143d29;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-bottom: 2px;
+      }
+      @media (max-width: 600px) {
+        .agenda-kua-header h3 { font-size: 1.55rem; }
+        .agenda-grid { grid-template-columns: 1fr; }
+        .agenda-footer { grid-template-columns: 1fr; gap: 8px; }
+      }
+    </style>
+
     <div class="container">
-      <div class="section-header">
+      <div class="agenda-kua-header">
         <h3>Agenda Kegiatan KUA Kecamatan Semparuk</h3>
-        <p>Jadwal Pelaksanaan Akad Nikah, Bimbingan Perkawinan (BP4), & Kegiatan Kantor — Bulan Desember 2026</p>
+        <p>Jadwal Pelaksanaan Akad Nikah, Bimbingan Perkawinan (BP4), &amp; Kegiatan Kantor — Bulan Desember 2026</p>
       </div>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 50px;">No</th>
-              <th style="width: 190px;">Hari / Tanggal</th>
-              <th>Kegiatan & Nama Catin</th>
-              <th style="width: 210px;">Tempat</th>
-              <th style="width: 140px;">Waktu</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Selasa, 1 Desember 2026</td>
-              <td><span class="badge badge-akad">Akad Nikah</span><br>1. Rio / Nadia</td>
-              <td>Balai Nikah KUA</td>
-              <td>09.00 WIB</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Jumat, 4 Desember 2026</td>
-              <td><span class="badge badge-akad">Akad Nikah</span><br>1. Dede Ahmad Juniarti / Sri Reza Panduwinata</td>
-              <td>Lewat Masjid Semparuk Kuala</td>
-              <td>09.00 WIB</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Selasa, 8 Desember 2026</td>
-              <td>
-                <span class="badge badge-rakor">RAKOR</span><br>RAKOR Kepala KUA<br><br>
-              </td>
-              <td>
-                Aula Kantor Kemenag Sambas<br><br>
-              </td>
-              <td>
-                08.00 WIB<br><br>
-              </td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>Rabu, 9 Desember 2026</td>
-              <td>
-                <span class="badge badge-bp4">Bimbingan BP4</span><br>
-                1. Dexa / Ega Syavira<br>
-                2. Baharudin / Muniati, S.Pd.<br>
-                3. Uray Umar Febriansyah / Melati Purwasih<br>
-                4. Mastono / Rubia<br>
-                5. Debi Sandika / Sri Juliani<br>
-                6. Edi Kartolo / Arthiara Aslamaya Pasya
-              </td>
-              <td>Balai Nikah KUA</td>
-              <td>09.00 WIB</td>
-            </tr>
-                       <tr>
-              <td>5</td>
-              <td>Kamis, 10 Desember 2026</td>
-              <td>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Mastono / Rubia<br>
-                2. Trian Azizi / Ellyn<br>
-                3. Debi Sandika / Sri Juliani<br>
-                4. Wafiq Firdani,S.H / Nuraini<br>
-                5. Muhardi / Aspahani
-              </td>
-              <td>
-                1. Balai Nikah KUA<br>
-                2. Balai Nikah KUA<br>
-                3. Balai Nikah KUA<br>
-                4. Balai Nikah KUA<br>
-                5. Gg. Anugerah Paling Ujung
-              </td>
-              <td>
-                1. 09.00 WIB<br>
-                2. 09.00 WIB<br>
-                3. 09.00 WIB<br>
-                4. 09.00 WIB<br>
-                5. 14.00 WIB
-              </td>
-            </tr>
-              <td>7</td>
-              <td>Kamis, 17 Desember 2026</td>
-              <td>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Iwan / Nurul Hidayati, S.Pd.<br>
-                2. Rawdi / Sulis Widiya Wati
-              </td>
-              <td>
-                1. Balai Nikah KUA<br>
-                2. Dusun Sepinggan Jirak 
-              </td>
-              <td>
-                1. 09.00 WIB<br>
-                2. 13.00 WIB
-              </td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>Jumat, 18 Desember 2026</td>
-              <td>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Dexa / Ega Syavira<br>
-                2. Milwan Hendarsyah / Cici Pratiwi
-              </td>
-              <td>
-                1. Seburing Hilir<br>
-                2. Belakang Klenteng
-              </td>
-              <td>
-                1. 09.00 WIB<br>
-                2. 14.00 WIB
-              </td>
-            </tr>
-            <tr>
-              <td>8</td>
-              <td>Selasa, 22 Desember 2026</td>
-              <td>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Baharudin / Muniati, S.Pd.<br>
-                2. Mega Nurhadi / Sena Sari
-              </td>
-              <td>
-                1. Balai Nikah KUA<br>
-                2. Balai Nikah KUA
-              </td>
-              <td>
-                1. 09.00 WIB<br>
-                2. 09.00 WIB
-              </td>
-            </tr>
-            <tr>
-              <td>9</td>
-              <td>Rabu, 23 Desember 2026</td>
-              <td>
-                <span class="badge badge-bp4">Bimbingan BP4</span><br>
-                1. Rawdi / Sulis Widiyawati<br><br>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Muhammad Ihza Anshari / Widya, S.Pd.
-              </td>
-              <td>
-                Balai Nikah KUA<br><br>
-                Perbatasan Sepadu dgn Sep. Gelik
-              </td>
-              <td>
-                09.00 WIB<br><br>
-                09.00 WIB
-              </td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>Jumat, 25 Desember 2026</td>
-              <td>
-                <span class="badge badge-akad">Akad Nikah</span><br>
-                1. Uray Umar Febriansyah / Melati Purwasih<br>
-                2. Edi Kartolo / Arthiara Aslamaya Pasya
-              </td>
-              <td>
-                1. Seburing Hilir<br>
-                2. Balai Nikah KUA
-              </td>
-              <td>
-                1. 10.00 WIB<br>
-                2. 09.00 WIB
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+
+      <div class="agenda-grid">
+        <!-- Kartu 1 -->
+        <div class="agenda-card">
+          <div class="agenda-number">1</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Selasa, 1 Desember 2026</div>
+              <span class="agenda-badge badge-kua-akad">💍 Akad Nikah</span>
+            </div>
+            <div class="agenda-body">
+              1. Rio / Nadia
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div><strong>Tempat:</strong> Balai Nikah KUA</div>
+            <div><strong>Waktu:</strong> 09.00 WIB</div>
+          </div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="agenda-card">
+          <div class="agenda-number">2</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Jumat, 4 Desember 2026</div>
+              <span class="agenda-badge badge-kua-akad">💍 Akad Nikah</span>
+            </div>
+            <div class="agenda-body">
+              1. Dede Ahmad Juniarti / Sri Reza Panduwinata
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div><strong>Tempat:</strong> Lewat Masjid Semparuk Kuala</div>
+            <div><strong>Waktu:</strong> 09.00 WIB</div>
+          </div>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="agenda-card">
+          <div class="agenda-number">3</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Selasa, 8 Desember 2026</div>
+              <span class="agenda-badge badge-kua-rakor">📋 RAKOR</span>
+            </div>
+            <div class="agenda-body">
+              RAKOR Kepala KUA
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div><strong>Tempat:</strong> Aula Kantor Kemenag Sambas</div>
+            <div><strong>Waktu:</strong> 08.00 WIB</div>
+          </div>
+        </div>
+
+        <!-- Kartu 4 -->
+        <div class="agenda-card">
+          <div class="agenda-number">4</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Rabu, 9 Desember 2026</div>
+              <span class="agenda-badge badge-kua-bp4">👥 Bimbingan BP4</span>
+            </div>
+            <div class="agenda-body">
+              1. Dexa / Ega Syavira<br>
+              2. Baharudin / Muniati, S.Pd.<br>
+              3. Uray Umar Febriansyah / Melati Purwasih<br>
+              4. Mastono / Rubia<br>
+              5. Debi Sandika / Sri Juliani<br>
+              6. Edi Kartolo / Arthiara Aslamaya Pasya
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div><strong>Tempat:</strong> Balai Nikah KUA</div>
+            <div><strong>Waktu:</strong> 09.00 WIB</div>
+          </div>
+        </div>
+
+        <!-- Kartu 5 -->
+        <div class="agenda-card">
+          <div class="agenda-number">5</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Kamis, 10 Desember 2026</div>
+              <span class="agenda-badge badge-kua-akad">💍 Akad Nikah</span>
+            </div>
+            <div class="agenda-body">
+              1. Mastono / Rubia<br>
+              2. Trian Azizi / Ellyn<br>
+              3. Debi Sandika / Sri Juliani<br>
+              4. Wafiq Firdani, S.H / Nuraini<br>
+              5. Muhardi / Aspahani
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div>
+              <strong>Tempat:</strong>
+              1. Balai Nikah KUA<br>
+              2. Balai Nikah KUA<br>
+              3. Balai Nikah KUA<br>
+              4. Balai Nikah KUA<br>
+              5. Gg. Anugerah Paling Ujung
+            </div>
+            <div>
+              <strong>Waktu:</strong>
+              1. 09.00 WIB<br>
+              2. 09.00 WIB<br>
+              3. 09.00 WIB<br>
+              4. 09.00 WIB<br>
+              5. 14.00 WIB
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 6 -->
+        <div class="agenda-card">
+          <div class="agenda-number">6</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Kamis, 17 Desember 2026</div>
+              <span class="agenda-badge badge-kua-akad">💍 Akad Nikah</span>
+            </div>
+            <div class="agenda-body">
+              1. Iwan / Nurul Hidayati, S.Pd.<br>
+              2. Rawdi / Sulis Widiya Wati
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div>
+              <strong>Tempat:</strong>
+              1. Balai Nikah KUA<br>
+              2. Dusun Sepinggan Jirak
+            </div>
+            <div>
+              <strong>Waktu:</strong>
+              1. 09.00 WIB<br>
+              2. 13.00 WIB
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 7 -->
+        <div class="agenda-card">
+          <div class="agenda-number">7</div>
+          <div>
+            <div class="agenda-card-top">
+              <div class="agenda-date">Jumat, 18 Desember 2026</div>
+              <span class="agenda-badge badge-kua-akad">💍 Akad Nikah</span>
+            </div>
+            <div class="agenda-body">
+              1. Dexa / Ega Syavira<br>
+              2. Milwan Hendarsyah / Cici Pratiwi
+            </div>
+          </div>
+          <div class="agenda-footer">
+            <div>
+              <strong>Tempat:</strong>
+              1. Seburing Hilir<br>
+              2. Belakang Klenteng
+            </div>
+            <div>
+              <strong>Waktu:</strong>
+              1. 09.00 WIB<br>
+              2. 14.00 WIB
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 8 -->
+        <div class="agenda-card">
 
   <!-- PERSYARATAN NIKAH & JAM PELAYANAN -->
   <section id="persyaratan">
