@@ -1546,57 +1546,133 @@
             <!-- PEMBUNGKUS 2 KOLOM DI BAWAH BANNER -->
       <div class="kua-bottom-grid">
         
-        <!-- KOLOM KIRI: KARTU SOROTAN KEGIATAN / GALERI -->
-        <div class="kua-highlight-card">
+       <!-- KOLOM KIRI: KARTU SOROTAN KEGIATAN / GALERI -->
+        <div class="kua-highlight-card" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <span class="kua-news-meta" style="color: #eab308; font-weight: 700;">📸 Sorotan Layanan & Kegiatan</span>
+            <span class="kua-news-meta" style="color: #eab308; font-weight: 700;">📸 Sorotan Layanan &amp; Kegiatan</span>
             <h3 style="font-size: 1.65rem; font-weight: 800; margin: 6px 0 16px 0; color: #fff;">Dokumentasi KUA Semparuk</h3>
+            
+            <!-- GRID 4 FOTO DOKUMENTASI MINI (Mengisi Ruang Kosong) -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;">
+              <img src="gedung-kua.jpg" alt="Dokumentasi 1" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+              <img src="gedung-kua.jpg" alt="Dokumentasi 2" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+              <img src="gedung-kua.jpg" alt="Dokumentasi 3" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+              <img src="gedung-kua.jpg" alt="Dokumentasi 4" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+            </div>
           </div>
-                    <div class="kua-highlight-box" style="flex-direction: column; align-items: flex-start; gap: 14px; margin-top: auto;">
+
+          <div class="kua-highlight-box" style="flex-direction: column; align-items: flex-start; gap: 14px; margin-top: auto;">
             <img id="kua-auto-foto" src="gedung-kua.jpg" alt="Kegiatan KUA Semparuk" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px;">
             <div class="kua-highlight-caption">
-              <span id="kua-auto-kategori" style="font-size: 0.8rem; color: #eab308; font-weight: 700;">Profil & Layanan KUA</span>
+              <span id="kua-auto-kategori" style="font-size: 0.8rem; color: #eab308; font-weight: 700;">Profil &amp; Layanan KUA</span>
               <p id="kua-auto-judul" style="margin: 4px 0 0; font-weight: 700; font-size: 1rem; line-height: 1.4; color: #fff;">“Mewujudkan Keluarga Sakinah, Mawaddah, Warahmah”</p>
             </div>
           </div>
         </div>
 
       <aside class="kua-news-minimal">
+        <style>
+          .kua-news-list-thumbs {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .kua-news-list-thumbs li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          }
+          .kua-news-list-thumbs li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+          }
+          .kua-news-thumb {
+            width: 68px;
+            height: 54px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+          }
+          .kua-news-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+          }
+          .kua-news-info .kua-news-meta {
+            font-size: 0.78rem;
+            color: #facc15 !important;
+            font-weight: 600;
+          }
+          .kua-news-info a {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.96rem;
+            line-height: 1.35;
+            text-decoration: none;
+            transition: color 0.2s ease;
+          }
+          .kua-news-info a:hover {
+            color: #fde047;
+          }
+        </style>
+
         <div class="kua-news-minimal-header">
-                 <span style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5px;">📰 Kabar Terkini</span>
-        <h3 style="font-size: 1.85rem; font-weight: 800; line-height: 1.25; margin: 6px 0 10px 0;">Berita & Kegiatan</h3>
+          <span style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5px; color: #eab308;">📰 Kabar Terkini</span>
+          <h3 style="font-size: 1.85rem; font-weight: 800; line-height: 1.25; margin: 6px 0 14px 0; color: #fff;">Berita &amp; Kegiatan</h3>
         </div>
-        <ul class="kua-news-list">
-                  <li>
-          <span class="kua-news-meta">Sosial & Zakat • Terbaru</span>
-          <a href="javascript:void(0)" onclick="bukaBerita('berita7'); return false;">Program Bedah Rumah Dhuafa & Sinergi Zakat KUA Semparuk</a>
-        </li>
+
+        <ul class="kua-news-list-thumbs">
           <li>
-            <span class="kua-news-meta">Bimbingan • Terbaru</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita1'); return false;">Bimbingan Perkawinan (Bimwin) Calon Pengantin</a>
+            <img src="gedung-kua.jpg" alt="Bimwin" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Bimbingan • Terbaru</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita1'); return false;">Bimbingan Perkawinan (Bimwin) Calon Pengantin</a>
+            </div>
           </li>
           <li>
-            <span class="kua-news-meta">Kelembagaan • Terbaru</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita2'); return false;">Koordinasi Lintas Sektoral & Layanan Keagamaan</a>
+            <img src="gedung-kua.jpg" alt="Koordinasi" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Kelembagaan • Terbaru</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita2'); return false;">Koordinasi Lintas Sektoral &amp; Layanan Keagamaan</a>
+            </div>
           </li>
           <li>
-            <span class="kua-news-meta">Penyuluhan • Terbaru</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita3'); return false;">Pembinaan Majelis Taklim & Kemasjidan</a>
+            <img src="gedung-kua.jpg" alt="Penyuluhan" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Penyuluhan • Terbaru</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita3'); return false;">Pembinaan Majelis Taklim &amp; Kemasjidan</a>
+            </div>
           </li>
           <li>
-            <span class="kua-news-meta">Layanan Digital • 28 Nov 2026</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita4'); return false;">Kemudahan Cetak Mandiri Kartu Nikah Digital via SIMKAH</a>
+            <img src="gedung-kua.jpg" alt="SIMKAH" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Layanan Digital • 28 Nov 2026</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita4'); return false;">Kemudahan Cetak Mandiri Kartu Nikah Digital via SIMKAH</a>
+            </div>
           </li>
           <li>
-            <span class="kua-news-meta">Haji & Halal • 22 Nov 2026</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita5'); return false;">Pendampingan Sertifikasi Halal UMKM & Bimbingan Manasik</a>
+            <img src="gedung-kua.jpg" alt="Haji & Halal" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Haji &amp; Halal • 22 Nov 2026</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita5'); return false;">Pendampingan Sertifikasi Halal UMKM &amp; Bimbingan Manasik</a>
+            </div>
           </li>
           <li>
-            <span class="kua-news-meta">Bimbingan Keagamaan • 15 Nov 2026</span>
-            <a href="javascript:void(0)" onclick="bukaBerita('berita6'); return false;">Pelayanan Ikrar Syahadat & Pembinaan Mualaf Semparuk</a>
+            <img src="gedung-kua.jpg" alt="Bimbingan Mualaf" class="kua-news-thumb">
+            <div class="kua-news-info">
+              <span class="kua-news-meta">Bimbingan Keagamaan • 15 Nov 2026</span>
+              <a href="javascript:void(0)" onclick="bukaBerita('berita6'); return false;">Pelayanan Ikrar Syahadat &amp; Pembinaan Mualaf Semparuk</a>
+            </div>
           </li>
         </ul>
       </aside>
+
               </div> <!-- Penutup kua-bottom-grid -->
     </div> <!-- Penutup kua-split-layout -->
   </section>
