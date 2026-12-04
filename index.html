@@ -2253,35 +2253,82 @@
 
      <!-- MULAI KODE BARU PERSYARATAN INTERAKTIF -->
 <style>
-/* 1. Bingkai Utama & Latar Belakang Hijau Mint Lembut */
-section:has(.kua-syarat-box),
-div:has(> .kua-syarat-box) {
-  position: relative !important;
-  overflow: hidden !important;
-  background: linear-gradient(180deg, #065f46 0%, #a7f3d0 25%, #ecfdf5 55%, #a7f3d0 82%, #064e3b 100%) !important;
-  padding: 36px 20px 90px 20px !important;
-  border-radius: 22px !important;
-  border: 4px solid #059669 !important;
-  box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25) !important;
-  z-index: 1 !important;
+/* Bingkai Khusus Hanya untuk Area Persyaratan Nikah */
+.kua-masjid-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #065f46 0%, #a7f3d0 22%, #ecfdf5 55%, #a7f3d0 82%, #064e3b 100%);
+  padding: 36px 20px 85px 20px;
+  border-radius: 22px;
+  border: 4px solid #059669;
+  box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25);
+  margin-bottom: 35px;
+  z-index: 1;
 }
 
-/* 2. Siluet Masjid & Pita Melengkung Bagian Atas (Pasti Muncul!) */
-section:has(.kua-syarat-box)::before,
-div:has(> .kua-syarat-box)::before {
-  content: "" !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 210px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='%23047857' d='M0,0 L1200,0 L1200,150 Q900,205 600,165 Q300,125 0,180 Z'/%3E%3Cpath fill='%23065f46' d='M0,0 L1200,0 L1200,125 Q900,180 600,140 Q300,100 0,155 Z'/%3E%3Cpath fill='%23a7f3d0' fill-opacity='0.45' d='M0,155 Q300,100 600,140 Q900,180 1200,125 L1200,142 Q900,197 600,157 Q300,117 0,172 Z'/%3E%3Cpath fill='%23022c22' fill-opacity='0.55' d='M60,150 L60,70 L70,42 L80,70 L80,150 Z M95,145 C95,105 135,85 135,68 C135,85 175,105 175,145 Z M1010,135 L1010,50 L1022,20 L1034,50 L1034,135 Z M1050,130 C1050,85 1095,65 1095,45 C1095,65 1140,85 1140,130 Z'/%3E%3C/svg%3E") !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
+/* Siluet Masjid & Pita Melengkung Bagian Atas */
+.kua-masjid-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='%23047857' d='M0,0 L1200,0 L1200,150 Q900,205 600,165 Q300,125 0,180 Z'/%3E%3Cpath fill='%23065f46' d='M0,0 L1200,0 L1200,125 Q900,180 600,140 Q300,100 0,155 Z'/%3E%3Cpath fill='%23a7f3d0' fill-opacity='0.45' d='M0,155 Q300,100 600,140 Q900,180 1200,125 L1200,142 Q900,197 600,157 Q300,117 0,172 Z'/%3E%3Cpath fill='%23022c22' fill-opacity='0.55' d='M60,150 L60,70 L70,42 L80,70 L80,150 Z M95,145 C95,105 135,85 135,68 C135,85 175,105 175,145 Z M1010,135 L1010,50 L1022,20 L1034,50 L1034,135 Z M1050,130 C1050,85 1095,65 1095,45 C1095,65 1140,85 1140,130 Z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
 }
 
+/* Siluet Kubah & Menara Masjid Besar Bagian Bawah */
+.kua-masjid-banner::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 230px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath fill='%2310b981' fill-opacity='0.45' d='M0,130 Q350,205 700,155 Q980,115 1200,165 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23047857' d='M0,165 Q320,230 660,180 Q950,135 1200,190 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23064e3b' d='M760,190 L760,75 L772,38 L784,75 L784,190 Z M805,185 C805,120 870,85 870,58 C870,85 935,120 935,185 Z M955,188 C955,142 1000,115 1000,98 C1000,115 1045,142 1045,188 Z M1065,190 L1065,55 L1078,18 L1091,55 L1091,190 Z M0,205 Q400,255 800,195 Q1020,170 1200,205 L1200,260 L0,260 Z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Judul Atas di dalam Banner Masjid */
+.kua-masjid-title {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.kua-masjid-title h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+  margin-bottom: 6px;
+}
+.kua-masjid-title p {
+  color: #ecfdf5 !important;
+  font-style: italic;
+}
+
+/* Memastikan Teks di Dalam Kartu Ceklis & Tab Filter Tetap Gelap & Jelas */
+.kua-syarat-box h3,
+.kua-card-top h3 {
+  color: #064e3b !important;
+  text-shadow: none !important;
+}
+.kua-syarat-box .kua-item-title {
+  color: #0f172a !important;
+}
+.kua-syarat-box .kua-item-note {
+  color: #475569 !important;
+}
+.kua-syarat-box .kua-tabs button:not(.active),
+.kua-syarat-box .kua-tab-btn:not(.active) {
+  color: #0f172a !important;
+  background-color: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
 /* 3. Siluet Kubah & Menara Masjid Besar Bagian Bawah (Pasti Muncul!) */
 section:has(.kua-syarat-box)::after,
 div:has(> .kua-syarat-box)::after {
