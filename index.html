@@ -2253,33 +2253,65 @@
 
      <!-- MULAI KODE BARU PERSYARATAN INTERAKTIF -->
 <style>
-/* 1. Bingkai Latar Belakang & Ornamen Masjid Atas-Bawah */
+/* 1. Bingkai Utama & Latar Belakang Hijau Mint Lembut */
 section:has(.kua-syarat-box),
 div:has(> .kua-syarat-box) {
-  background-color: #d1fae5 !important;
-  background-image: 
-    /* Siluet Masjid & Pita Melengkung Bagian Atas */
-    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='%23047857' d='M0,0 L1200,0 L1200,150 Q900,200 600,165 Q300,130 0,180 Z'/%3E%3Cpath fill='%23065f46' d='M0,0 L1200,0 L1200,125 Q900,175 600,140 Q300,105 0,155 Z'/%3E%3Cpath fill='%23a7f3d0' fill-opacity='0.45' d='M0,155 Q300,105 600,140 Q900,175 1200,125 L1200,140 Q900,190 600,155 Q300,120 0,170 Z'/%3E%3Cpath fill='%23022c22' fill-opacity='0.5' d='M60,150 L60,75 L70,50 L80,75 L80,150 Z M95,145 C95,110 130,90 130,75 C130,90 165,110 165,145 Z M1020,135 L1020,55 L1032,25 L1044,55 L1044,135 Z M1060,130 C1060,90 1100,70 1100,50 C1100,70 1140,90 1140,130 Z'/%3E%3C/svg%3E"),
-    /* Siluet Masjid Besar & Ombak Bagian Bawah */
-    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath fill='%2310b981' fill-opacity='0.4' d='M0,140 Q350,210 700,160 Q980,120 1200,170 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23047857' d='M0,175 Q320,235 660,185 Q950,140 1200,195 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23064e3b' d='M780,195 L780,85 L792,50 L804,85 L804,195 Z M825,190 C825,130 885,95 885,70 C885,95 945,130 945,190 Z M965,192 C965,150 1005,125 1005,110 C1005,125 1045,150 1045,192 Z M1065,195 L1065,65 L1078,30 L1091,65 L1091,195 Z M0,210 Q400,255 800,200 Q1020,175 1200,210 L1200,260 L0,260 Z'/%3E%3C/svg%3E"),
-    /* Latar Belakang Tengah Hijau Mint Lembut (Bingkai Kiri-Kanan) */
-    linear-gradient(180deg, #065f46 0%, #6ee7b7 18%, #d1fae5 50%, #6ee7b7 82%, #064e3b 100%) !important;
-  background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position: top center, bottom center, center !important;
-  background-size: 100% 195px, 100% 220px, cover !important;
-  padding: 32px 18px 80px 18px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #065f46 0%, #a7f3d0 25%, #ecfdf5 55%, #a7f3d0 82%, #064e3b 100%) !important;
+  padding: 36px 20px 90px 20px !important;
   border-radius: 22px !important;
   border: 4px solid #059669 !important;
   box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25) !important;
+  z-index: 1 !important;
 }
 
-/* 2. Judul Atas ("Persyaratan Nikah & Jam Pelayanan") Tetap Putih Cerah */
-section:has(.kua-syarat-box) > div:first-child h2,
-div:has(> .kua-syarat-box) > div:first-child h2 {
+/* 2. Siluet Masjid & Pita Melengkung Bagian Atas (Pasti Muncul!) */
+section:has(.kua-syarat-box)::before,
+div:has(> .kua-syarat-box)::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 210px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='%23047857' d='M0,0 L1200,0 L1200,150 Q900,205 600,165 Q300,125 0,180 Z'/%3E%3Cpath fill='%23065f46' d='M0,0 L1200,0 L1200,125 Q900,180 600,140 Q300,100 0,155 Z'/%3E%3Cpath fill='%23a7f3d0' fill-opacity='0.45' d='M0,155 Q300,100 600,140 Q900,180 1200,125 L1200,142 Q900,197 600,157 Q300,117 0,172 Z'/%3E%3Cpath fill='%23022c22' fill-opacity='0.55' d='M60,150 L60,70 L70,42 L80,70 L80,150 Z M95,145 C95,105 135,85 135,68 C135,85 175,105 175,145 Z M1010,135 L1010,50 L1022,20 L1034,50 L1034,135 Z M1050,130 C1050,85 1095,65 1095,45 C1095,65 1140,85 1140,130 Z'/%3E%3C/svg%3E") !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* 3. Siluet Kubah & Menara Masjid Besar Bagian Bawah (Pasti Muncul!) */
+section:has(.kua-syarat-box)::after,
+div:has(> .kua-syarat-box)::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 240px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath fill='%2310b981' fill-opacity='0.45' d='M0,130 Q350,205 700,155 Q980,115 1200,165 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23047857' d='M0,165 Q320,230 660,180 Q950,135 1200,190 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23064e3b' d='M760,190 L760,75 L772,38 L784,75 L784,190 Z M805,185 C805,120 870,85 870,58 C870,85 935,120 935,185 Z M955,188 C955,142 1000,115 1000,98 C1000,115 1045,142 1045,188 Z M1065,190 L1065,55 L1078,18 L1091,55 L1091,190 Z M0,205 Q400,255 800,195 Q1020,170 1200,205 L1200,260 L0,260 Z'/%3E%3C/svg%3E") !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* 4. Judul "Persyaratan Nikah & Jam Pelayanan" Putih Terang */
+section:has(.kua-syarat-box) > div:first-child *,
+div:has(> .kua-syarat-box) > div:first-child * {
   color: #ffffff !important;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
 }
 
+/* 5. Memaksa Teks 2 Tombol Tab Filter Agar Gelap & Jelas */
+.kua-syarat-box .kua-tabs button:not(.active),
+.kua-syarat-box .kua-tab-btn:not(.active) {
+  color: #0f172a !important;
+  background-color: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
 /* 3. PAKSA Judul "Ceklis 19 Kelengkapan..." & 2 Tombol Tab Menjadi Gelap/Terbaca */
 .kua-syarat-box h3,
 .kua-card-top h3,
