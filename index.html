@@ -2473,11 +2473,35 @@
   }
 
   /* Grid 2 Kolom untuk 19 Berkas */
+/* Mengunci 2 kolom sejajar di layar desktop/tablet */
+.kua-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  clear: both !important;
+}
+
+/* Otomatis jadi 1 kolom hanya jika dibuka di layar HP kecil */
+@media (max-width: 650px) {
   .kua-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr !important;
   }
+}
+
+/* Memaksa teks tombol tab agar berwarna hitam pekat & terbaca */
+.kua-tab-btn,
+.kua-tab-btn span {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+.kua-tab-btn.active {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+}
 
   /* Desain Kartu Tiap Item Berkas */
   .kua-item {
