@@ -2662,6 +2662,47 @@
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(4, 120, 87, 0.4);
   }
+      /* SILUET KUBAH & MENARA MASJID OTOMATIS DI AREA PERSYARATAN NIKAH */
+#persyaratan {
+  position: relative !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+}
+
+#persyaratan > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Kubah & Menara Masjid Bagian Atas */
+#persyaratan::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='%23022c22' fill-opacity='0.35' d='M55,160 L55,65 L67,35 L79,65 L79,160 Z M95,155 C95,105 140,80 140,60 C140,80 185,105 185,155 Z M1015,155 C1015,105 1060,80 1060,60 C1060,80 1105,105 1105,155 Z M1121,160 L1121,65 L1133,35 L1145,65 L1145,160 Z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Kubah Utama & Menara Masjid Besar Bagian Bawah */
+#persyaratan::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath fill='%23064e3b' fill-opacity='0.28' d='M0,185 Q300,235 600,195 Q900,155 1200,200 L1200,260 L0,260 Z'/%3E%3Cpath fill='%23022c22' fill-opacity='0.38' d='M740,210 L740,80 L754,40 L768,80 L768,210 Z M790,205 C790,125 870,85 870,55 C870,85 950,125 950,205 Z M970,208 C970,150 1020,120 1020,100 C1020,120 1070,150 1070,208 Z M1090,210 L1090,60 L1104,20 L1118,60 L1118,210 Z M0,215 Q400,258 800,205 Q1020,180 1200,215 L1200,260 L0,260 Z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
 </style>
 
     <div class="kua-card-top">
