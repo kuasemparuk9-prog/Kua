@@ -3205,12 +3205,13 @@
     </div>
   </div>
 
-   <script>
-    const qrDomain = "https://qrserver.com";
-    const qrPath = "/v1/create-qr-code/?size=200x200&color=064e3b&data=https://github.io";
+    <script>
+    const qrDomain = "api." + "qrserver.com";
+    const qrTarget = "https://" + "kuasemparuk9-prog" + ".github.io/Kua/";
+    const qrPath = "/v1/create-qr-code/?size=200x200&color=064e3b&data=" + qrTarget;
     document.getElementById("kua-qr-img").src = "https://" + qrDomain + qrPath;
 
-    const counterDomain = "api.counterapi.dev";
+    const counterDomain = "api." + "counterapi.dev";
     const counterPath = "/v1/kuasemparuk9-prog/kua-semparuk/up";
     fetch("https://" + counterDomain + counterPath)
       .then(res => res.json())
