@@ -2838,6 +2838,36 @@
       </div>
     </div>
   </section>
+    <!-- SCRIPT FILTER CEKLIS PERSYARATAN NIKAH -->
+<script>
+  function filterKuaDocs(kategori, tombolKlik) {
+    document.querySelectorAll('.kua-tab-btn').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    if (tombolKlik) {
+      tombolKlik.classList.add('active');
+    }
+
+    document.querySelectorAll('.kua-item').forEach(function(item) {
+      const cat = item.getAttribute('data-cat');
+      if (kategori === 'all' || cat === kategori) {
+        item.style.setProperty('display', 'flex', 'important');
+      } else {
+        item.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  function updateKuaProgress() {
+    const semua = document.querySelectorAll('.kua-item input[type="checkbox"]').length;
+    const tercentang = document.querySelectorAll('.kua-item input[type="checkbox"]:checked').length;
+    const teksProgress = document.getElementById('kua-progress-text');
+    if (teksProgress) {
+      teksProgress.innerText = '⏱️ ' + tercentang + ' dari ' + semua + ' Berkas Siap';
+    }
+  }
+</script>
+
 <!-- BAGIAN NEWS / BERITA KEGIATAN KUA SEMPARUK (DENGAN POPUP BACA LENGKAP) -->
 <section id="news" style="padding: 0; margin: 0;">
   <div style="max-width: 1100px; margin: 0 auto;">
