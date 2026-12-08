@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.io
+Sitemap: https://kuasemparuk9-prog.github.io/Kua/sitemap.xml
