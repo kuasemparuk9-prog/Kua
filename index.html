@@ -1598,7 +1598,53 @@
           border: 1px solid #bbf7d0;
           transition: all 0.2s ease;
         }
-        .kua-layanan-btn span.arrow {
+        .kua-layana.kua-layanan-btn,
+.kua-layanan-btn * {
+  color: #064e3b !important;
+  -webkit-text-fill-color: #064e3b !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.kua-layanan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #ecfdf5 !important;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none !important;
+  border: 1.5px solid #86efac !important;
+  transition: all 0.2s ease;
+}
+
+.kua-layanan-btn span.arrow {
+  transition: transform 0.2s ease;
+}
+
+.kua-layanan-card:hover .kua-layanan-btn,
+.kua-layanan-btn:hover {
+  background: #166534 !important;
+  border-color: #166534 !important;
+}
+
+.kua-layanan-card:hover .kua-layanan-btn,
+.kua-layanan-card:hover .kua-layanan-btn *,
+.kua-layanan-btn:hover,
+.kua-layanan-btn:hover * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.kua-layanan-card:hover .kua-layanan-btn span.arrow,
+.kua-layanan-btn:hover span.arrow {
+  transform: translateX(4px);
+}
+n-btn span.arrow {
           transition: transform 0.2s ease;
         }
         .kua-layanan-card:hover .kua-layanan-btn {
