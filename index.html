@@ -1259,10 +1259,12 @@
   position: relative !important;
   overflow: hidden !important;
   background-color: #0d4a2b !important;
-  background-image: url("mandala-atas.png") !important;
-  background-size: 108% auto !important;
-  background-position: center -12px !important;
-  background-repeat: no-repeat !important;
+  background-image: 
+    url("mandala-atas.png"),
+    url("mandala-atas.png") !important;
+  background-size: 720px auto, 720px auto !important;
+  background-position: -35px -10px, calc(100% + 35px) -10px !important;
+  background-repeat: no-repeat, no-repeat !important;
 }
 
 .top-brand-bar > * {
