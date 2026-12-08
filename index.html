@@ -2728,15 +2728,16 @@
   background-repeat: no-repeat, no-repeat !important;
 }
 
-/* MEMASTIKAN TULISAN & TOMBOL TAB TETAP JELAS TERBACA */
 /* MEMPERJELAS TULISAN DI DALAM TOMBOL TAB YANG TIDAK AKTIF */
-.kua-masjid-banner .kua-tab-btn:not(.active),
-.kua-masjid-banner .kua-tab-btn:not(.active) * {
+.kua-masjid-banner .kua-tabs button.kua-tab-btn:not(.active),
+.kua-masjid-banner .kua-tabs button.kua-tab-btn:not(.active) * {
   color: #064e3b !important;
+  -webkit-text-fill-color: #064e3b !important;
+  text-shadow: none !important;
   opacity: 1 !important;
 }
 
-.kua-masjid-banner .kua-tab-btn:not(.active) {
+.kua-masjid-banner .kua-tabs button.kua-tab-btn:not(.active) {
   background-color: #f8fafc !important;
   border: 1.5px solid #cbd5e1 !important;
 }
