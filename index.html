@@ -2578,6 +2578,100 @@ n-btn span.arrow {
   .kua-hidden {
     display: none !important;
   }
+  /* TAHAP 2: STYLING WIDGET JADWAL SALAT (SELARAS TEMA HIJAU KUA) */
+.jadwal-salat-container {
+  max-width: 1460px;
+  margin: 24px auto;
+  padding: 24px;
+  background: linear-gradient(135deg, #093a23 0%, #0f5132 50%, #166a42 100%);
+  border-radius: 14px;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(9, 58, 35, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.jadwal-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.jadwal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffd700; /* Aksen emas khas Kemenag */
+}
+
+.jadwal-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.jadwal-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+}
+
+.waktu-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.waktu-box:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 215, 0, 0.18);
+  border-color: #ffd700;
+}
+
+.waktu-box span {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+
+.waktu-box strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.jadwal-sumber {
+  display: block;
+  margin-top: 14px;
+  text-align: right;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+/* Tampilan Responsif untuk HP & Tablet */
+@media (max-width: 992px) {
+  .jadwal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .jadwal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 </style>
 
 <style>
