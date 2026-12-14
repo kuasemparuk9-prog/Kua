@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Validasi Dokumen & Imbauan Anti Calo - KUA Kecamatan Semparuk</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333333;
+      line-height: 1.65;
+    }
+
+    .kua-top-header {
+      background: linear-gradient(135deg, #073b1f 0%, #0b4f2b 100%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .kua-header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kua-brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .kua-brand span {
+      font-size: 12px;
+      color: #d4edda;
+    }
+
+    .btn-kembali {
+      background: #ffffff;
+      color: #0b4f2b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-kembali:hover {
+      background: #e6f4ed;
+    }
+
+    .kua-panduan-section {
+      max-width: 1140px;
+      margin: 35px auto;
+      padding: 0 15px;
+    }
+
+    .kua-section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .kua-section-header h2 {
+      color: #0b4f2b;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kua-section-header p {
+      color: #555555;
+      font-size: 14px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .kua-grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .kua-grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kua-card-panduan {
+      background: #ffffff;
+      border: 1px solid #d4e4dc;
+      border-top: 5px solid #0b4f2b;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .kua-badge-hijau {
+      display: inline-block;
+      background: #e6f4ed;
+      color: #0b4f2b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .kua-card-panduan h3 {
+      color: #0b4f2b;
+      font-size: 18px;
+      margin: 0 0 12px 0;
+    }
+
+    .kua-alert-box {
+      background: #f4f9f6;
+      border-left: 4px solid #198754;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      border-radius: 4px;
+    }
+
+    .kua-step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .kua-step-list li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .kua-step-num {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 22px;
+      height: 22px;
+      background: #0b4f2b;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+    }
+
+    .kua-card-peringatan {
+      background: #fffdf9;
+      border: 1px solid #f5d6a7;
+      border-top: 5px solid #c92a2a;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .kua-badge-merah {
+      display: inline-block;
+      background: #ffe3e3;
+      color: #c92a2a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .kua-card-peringatan h3 {
+      color: #a61e1e;
+      font-size: 18px;
+      margin: 0 0 12px 0;
+    }
+
+    .kua-hukum-box {
+      background: #ffffff;
+      border: 1px solid #ffe3e3;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .kua-hukum-box h4 {
+      margin: 0 0 8px 0;
+      color: #c92a2a;
+      font-size: 14px;
+    }
+
+    .kua-hukum-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .kua-hukum-box li {
+      margin-bottom: 8px;
+    }
+
+    .kua-footer-note {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #ccc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0b4f2b;
+      text-align: center;
+    }
+
+    .kua-bottom-footer {
+      background: #073b1f;
+      color: #d4edda;
+      text-align: center;
+      padding: 15px;
+      font-size: 12.5px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="kua-top-header">
+    <div class="kua-header-inner">
+      <div class="kua-brand">
+        <span>Kementerian Agama Republik Indonesia</span>
+        <h1>KUA Kecamatan Semparuk</h1>
+      </div>
+      <a href="index.html" class="btn-kembali">← Kembali ke Beranda</a>
+    </div>
+  </header>
+
+  <section class="kua-panduan-section">
+    <div class="kua-section-header">
+      <h2>Panduan Validasi Dokumen Nikah & Imbauan Resmi KUA Semparuk</h2>
+      <p>Pastikan seluruh data kependudukan Anda sudah sesuai dan sinkron sebelum mendaftar ke KUA Kecamatan Semparuk agar proses pencatatan nikah berjalan lancar tanpa hambatan.</p>
+    </div>
+
+    <div class="kua-grid-container">
+      
+      <!-- KOLOM KIRI -->
+      <div class="kua-card-panduan">
+        <span class="kua-badge-hijau">Langkah Persiapan Mandiri</span>
+        <h3>Solusi Perbedaan Nama Orang Tua (KK, KTP-el, Akta & Ijazah)</h3>
+        
+        <div class="kua-alert-box">
+          <strong>Permasalahan yang Sering Ditemukan di Lapangan:</strong><br>
+          1. Penulisan nama orang tua calon pengantin (laki-laki maupun perempuan) pada <b>Kartu Keluarga (KK)</b> berbeda dengan <b>Ijazah</b>.<br>
+          2. Penulisan nama ayah kandung (<b>Wali Nikah</b>) pada <b>KK, KTP-el, dan Akta Kelahiran</b> tidak sesuai dengan <b>Ijazah</b> maupun dokumen pernikahan orang tua.
+        </div>
+
+        <p style="font-size: 13.5px; margin-bottom: 12px;"><strong>Lakukan 5 Langkah Mandiri Sebelum Datang ke KUA:</strong></p>
+
+        <ul class="kua-step-list">
+          <li>
+            <span class="kua-step-num">1</span>
+            <strong>Periksa Dokumen Jauh-Jauh Hari:</strong> Cocokkan penulisan huruf, gelar, dan ejaan nama Anda serta nama Ayah Kandung pada <b>KTP-el, KK, Akta Kelahiran, Ijazah terakhir, dan Buku Nikah Orang Tua</b> minimal 1 (satu) bulan sebelum mendaftar ke KUA.
+          </li>
+          <li>
+            <span class="kua-step-num">2</span>
+            <strong>Tentukan Dokumen Acuan Utama:</strong> Sesuai ketentuan administrasi kependudukan, data pada <b>Akta Kelahiran</b> dan <b>Buku Nikah Orang Tua</b> menjadi rujukan utama untuk membetulkan nama orang tua di KK/KTP-el. <i>(Catatan: Jika kekeliruan hanya terdapat pada Ijazah, silakan minta <b>Surat Keterangan Kesalahan Penulisan Ijazah</b> dari sekolah asal atau Dinas Pendidikan).</i>
+          </li>
+          <li>
+            <span class="kua-step-num">3</span>
+            <strong>Ajukan Perbaikan Resmi di Disdukcapil:</strong> Datang langsung ke kantor <b>Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil) Kabupaten Sambas</b> atau melalui loket pelayanan resmi di tingkat Desa/Kecamatan Semparuk untuk melakukan pembetulan elemen data pada KK dan Akta Kelahiran.
+          </li>
+          <li>
+            <span class="kua-step-num">4</span>
+            <strong>Lengkapi Berkas Pendukung Asli:</strong> Bawa dokumen asli berupa Buku Nikah Orang Tua, Ijazah, Akta Kelahiran lama, KK lama, dan KTP-el saat mengajukan permohonan perbaikan di Disdukcapil.
+          </li>
+          <li>
+            <span class="kua-step-num">5</span>
+            <strong>Verifikasi Ulang & Bawa ke KUA:</strong> Setelah KK dan Akta Kelahiran terbaru diterbitkan (sudah dilengkapi tanda tangan elektronik/QR Code resmi), bawa seluruh berkas tersebut ke <b>KUA Kecamatan Semparuk</b> untuk proses pendaftaran nikah.
+          </li>
+        </ul>
+      </div>
+
+      <!-- KOLOM KANAN -->
+      <div class="kua-card-peringatan">
+        <span class="kua-badge-merah">Peringatan & Imbauan Resmi</span>
+        <h3>Tolak Jasa Oknum / Calo Percepatan Dokumen!</h3>
+        
+        <p style="font-size: 13.5px; margin-bottom: 10px;">
+          Diimbau dengan tegas kepada seluruh masyarakat <strong>Kecamatan Semparuk</strong> pada khususnya, dan masyarakat <strong>Kabupaten Sambas</strong> pada umumnya, agar <strong>TIDAK menggunakan jasa oknum maupun calo</strong> yang menawarkan jalan pintas percepatan perbaikan KK, KTP-el, maupun Akta Kelahiran dengan meminta imbalan sejumlah uang.
+        </p>
+
+        <p style="font-size: 13.5px; margin-bottom: 10px;">
+          <strong>Seluruh pengurusan dan penerbitan dokumen administrasi kependudukan di Disdukcapil adalah GRATIS (Rp 0,-) tanpa dipungut biaya apa pun.</strong>
+        </p>
+
+        <div class="kua-hukum-box">
+          <h4>Konsekuensi, Ancaman Pidana & Dasar Hukum:</h4>
+          <ul>
+            <li>
+              <strong>Risiko Dokumen Palsu (Otomatis Tertolak Sistem):</strong> Dokumen yang diurus melalui jalur tidak resmi berisiko menggunakan blangko atau QR Code palsu serta tidak tercatat dalam pangkalan data pusat (SIAK). Akibatnya, berkas akan <strong>otomatis tertolak oleh sistem SIMKAH KUA</strong> sehingga jadwal pernikahan Anda dapat tertunda.
+            </li>
+            <li>
+              <strong>Undang-Undang Nomor 24 Tahun 2013</strong> <i>(Perubahan atas UU Nomor 23 Tahun 2006 tentang Administrasi Kependudukan)</i>:
+              <br>• <b>Pasal 79A:</b> Pengurusan dan penerbitan Dokumen Kependudukan tidak dipungut biaya (<b>GRATIS</b>).
