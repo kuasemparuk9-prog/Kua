@@ -1279,8 +1279,12 @@
       <div class="brand-left">
           <style>
   @keyframes putarSantai {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(600px) rotateY(-360deg);
+  }
 }
 
 .logo-kemenag-clean img {
