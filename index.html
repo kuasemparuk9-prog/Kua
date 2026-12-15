@@ -1278,13 +1278,16 @@
     <div class="top-brand-container">
       <div class="brand-left">
           <style>
-      @keyframes putarSantai {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  @keyframes putarSantai {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.logo-kemenag-clean img {
+  animation: putarSantai 12s linear infinite !important;
+  display: inline-block !important;
+}
+
 }
  
           .logo-kemenag-clean img {
