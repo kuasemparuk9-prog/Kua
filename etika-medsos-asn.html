@@ -1,311 +1,121 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Regulasi Lengkap Etika Publikasi & Monetisasi Medsos ASN - KUA Semparuk</title>
-    <style>
-        :root {
-            --primary-green: #006633;
-            --dark-green: #004d26;
-            --light-green: #e6f2ec;
-            --gold-accent: #d4af37;
-            --danger-red: #b30000;
-            --light-red: #fdeaea;
-            --warning-amber: #995c00;
-            --light-amber: #fff8eb;
-            --blue-info: #0056b3;
-            --light-blue: #eef5fc;
-            --text-dark: #1f2d3d;
-            --bg-body: #f4f7f6;
-            --white: #ffffff;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.75;
-            color: var(--text-dark);
-            background-color: var(--bg-body);
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            color: var(--white);
-            padding: 2.75rem 1.5rem;
-            text-align: center;
-            border-bottom: 5px solid var(--gold-accent);
-        }
-
-        header .badge {
-            display: inline-block;
-            background-color: rgba(255, 255, 255, 0.15);
-            padding: 0.35rem 1.1rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 0.85rem;
-            border: 1px solid rgba(212, 175, 55, 0.6);
-        }
-
-        header h1 {
-            font-size: 1.85rem;
-            max-width: 900px;
-            margin: 0 auto 0.75rem auto;
-            line-height: 1.35;
-        }
-
-        header p {
-            font-size: 1rem;
-            max-width: 750px;
-            margin: 0 auto;
-            opacity: 0.92;
-        }
-
-        .container {
-            max-width: 980px;
-            margin: 2rem auto;
-            padding: 0 1.25rem;
-        }
-
-        .card {
-            background: var(--white);
-            border-radius: 10px;
-            padding: 2.2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid var(--primary-green);
-        }
-
-        .card.danger-border { border-top-color: var(--danger-red); }
-        .card.amber-border { border-top-color: var(--warning-amber); }
-        .card.blue-border { border-top-color: var(--blue-info); }
-
-        .section-title {
-            font-size: 1.4rem;
-            color: var(--primary-green);
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 2px solid var(--light-green);
-        }
-
-        .card.danger-border .section-title { color: var(--danger-red); border-bottom-color: var(--light-red); }
-        .card.amber-border .section-title { color: var(--warning-amber); border-bottom-color: var(--light-amber); }
-        .card.blue-border .section-title { color: var(--blue-info); border-bottom-color: var(--light-blue); }
-
-        p.intro-text {
-            margin-bottom: 1.2rem;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .box-halal {
-            background-color: var(--light-green);
-            border-left: 5px solid var(--primary-green);
-            padding: 1.5rem;
-            border-radius: 6px;
-        }
-
-        .box-halal h3 { color: var(--primary-green); margin-bottom: 0.85rem; font-size: 1.15rem; }
-
-        .box-haram {
-            background-color: var(--light-red);
-            border-left: 5px solid var(--danger-red);
-            padding: 1.5rem;
-            border-radius: 6px;
-        }
-
-        .box-haram h3 { color: var(--danger-red); margin-bottom: 0.85rem; font-size: 1.15rem; }
-
-        ul.custom-list {
-            padding-left: 1.25rem;
-        }
-
-        ul.custom-list li {
-            margin-bottom: 0.75rem;
-        }
-
-        .dollar-box {
-            background-color: var(--light-amber);
-            border: 1px solid #f0d599;
-            border-left: 5px solid var(--warning-amber);
-            border-radius: 6px;
-            padding: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .dollar-box h3 {
-            color: var(--warning-amber);
-            margin-bottom: 0.75rem;
-            font-size: 1.15rem;
-        }
-
-        .law-item {
-            background: #f9fbfa;
-            border: 1px solid #e1e8e4;
-            border-left: 4px solid var(--primary-green);
-            border-radius: 6px;
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-        }
-
-        .law-item.red-accent {
-            border-left-color: var(--danger-red);
-            background: #fffafa;
-        }
-
-        .law-item h4 {
-            color: var(--dark-green);
-            margin-bottom: 0.45rem;
-            font-size: 1.08rem;
-        }
-
-        .law-item.red-accent h4 {
-            color: var(--danger-red);
-        }
-
-        .pasal-tag {
-            display: inline-block;
-            background: var(--primary-green);
-            color: var(--white);
-            font-size: 0.78rem;
-            padding: 0.15rem 0.6rem;
-            border-radius: 4px;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-        }
-
-        .law-item.red-accent .pasal-tag {
-            background: var(--danger-red);
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            margin-top: 1rem;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.95rem;
-        }
-
-        th, td {
-            padding: 1rem;
-            border: 1px solid #dce4e0;
-            vertical-align: top;
-        }
-
-        th {
-            background-color: var(--primary-green);
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f9fbfa;
-        }
-
-        .step-box {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.35rem;
-            align-items: flex-start;
-        }
-
-        .step-number {
-            background-color: var(--primary-green);
-            color: var(--white);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-            margin-top: 0.2rem;
-        }
-
-        .step-content h4 {
-            color: var(--dark-green);
-            margin-bottom: 0.3rem;
-            font-size: 1.08rem;
-        }
-
-        .callout {
-            background-color: var(--light-green);
-            border-left: 5px solid var(--primary-green);
-            padding: 1.25rem;
-            border-radius: 6px;
-            margin-top: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .btn-back {
-            display: inline-block;
-            background-color: var(--primary-green);
-            color: var(--white);
-            text-decoration: none;
-            padding: 0.8rem 1.6rem;
-            border-radius: 6px;
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
-
-        .btn-back:hover {
-            background-color: var(--dark-green);
-        }
-
-        footer {
-            background-color: var(--dark-green);
-            color: rgba(255, 255, 255, 0.88);
-            text-align: center;
-            padding: 1.75rem 1rem;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            header h1 { font-size: 1.5rem; }
-            .card { padding: 1.5rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedoman Etika Publikasi Akad Nikah & Monetisasi Medsos ASN</title>
+<style>
+  :root { --hijau: #006633; --hijau-gelap: #004d26; --hijau-muda: #e6f2ec; --emas: #d4af37; --merah: #b30000; --merah-muda: #fdeaea; --kuning: #995c00; --kuning-muda: #fff8eb; --teks: #1f2d3d; --bg: #f4f7f6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.7; color: var(--teks); background: var(--bg); }
+  header { background: linear-gradient(135deg, var(--hijau), var(--hijau-gelap)); color: #fff; padding: 2.5rem 1.5rem; text-align: center; border-bottom: 5px solid var(--emas); }
+  .badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.8rem; border: 1px solid rgba(212,175,55,0.6); }
+  header h1 { font-size: 1.75rem; max-width: 880px; margin: 0 auto 0.6rem; line-height: 1.35; }
+  header p { font-size: 0.98rem; max-width: 720px; margin: 0 auto; opacity: 0.92; }
+  .container { max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; }
+  .card { background: #fff; border-radius: 10px; padding: 2rem; margin-bottom: 1.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid var(--hijau); }
+  .card.merah { border-top-color: var(--merah); }
+  .card.kuning { border-top-color: var(--kuning); }
+  h2 { font-size: 1.35rem; color: var(--hijau); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--hijau-muda); }
+  .card.merah h2 { color: var(--merah); border-bottom-color: var(--merah-muda); }
+  .card.kuning h2 { color: var(--kuning); border-bottom-color: var(--kuning-muda); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1rem; }
+  .box-halal { background: var(--hijau-muda); border-left: 5px solid var(--hijau); padding: 1.25rem; border-radius: 6px; }
+  .box-halal h3 { color: var(--hijau); margin-bottom: 0.75rem; font-size: 1.1rem; }
+  .box-haram { background: var(--merah-muda); border-left: 5px solid var(--merah); padding: 1.25rem; border-radius: 6px; }
+  .box-haram h3 { color: var(--merah); margin-bottom: 0.75rem; font-size: 1.1rem; }
+  .box-dolar { background: var(--kuning-muda); border: 1px solid #f0d599; border-left: 5px solid var(--kuning); padding: 1.25rem; border-radius: 6px; margin-top: 1rem; }
+  .box-dolar h3 { color: var(--kuning); margin-bottom: 0.75rem; font-size: 1.1rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: 0.65rem; }
+  .law-item { background: #f9fbfa; border: 1px solid #e1e8e4; border-left: 4px solid var(--hijau); border-radius: 6px; padding: 1.15rem; margin-bottom: 0.9rem; }
+  .law-item.red { border-left-color: var(--merah); background: #fffafa; }
+  .tag { display: inline-block; background: var(--hijau); color: #fff; font-size: 0.78rem; padding: 0.15rem 0.6rem; border-radius: 4px; font-weight: 600; margin-bottom: 0.35rem; }
+  .law-item.red .tag { background: var(--merah); }
+  .law-item h4 { color: var(--hijau-gelap); margin-bottom: 0.35rem; font-size: 1.05rem; }
+  .law-item.red h4 { color: var(--merah); }
+  .table-wrap { overflow-x: auto; margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { padding: 0.9rem; border: 1px solid #dce4e0; text-align: left; vertical-align: top; }
+  th { background: var(--hijau); color: #fff; }
+  tr:nth-child(even) { background: #f9fbfa; }
+  .step { display: flex; gap: 0.9rem; margin-bottom: 1.15rem; align-items: flex-start; }
+  .num { background: var(--hijau); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; margin-top: 0.2rem; }
+  .step h4 { color: var(--hijau-gelap); margin-bottom: 0.25rem; }
+  .callout { background: var(--hijau-muda); border-left: 5px solid var(--hijau); padding: 1.15rem; border-radius: 6px; margin-top: 1.25rem; }
+  .btn-back { display: inline-block; background: var(--hijau); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; margin-bottom: 2rem; }
+  footer { background: var(--hijau-gelap); color: rgba(255,255,255,0.9); text-align: center; padding: 1.5rem 1rem; font-size: 0.9rem; }
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } header h1 { font-size: 1.45rem; } .card { padding: 1.35rem; } }
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="badge">Kajian Syariat, Kode Etik &amp; Regulasi ASN</div>
-        <h1>Batasan Publikasi Akad Nikah &amp; Monetisasi Media Sosial (Facebook) bagi ASN dan Penyuluh Agama</h1>
-        <p>Pedoman Kepatuhan Hukum dan Etika Profesi di Lingkungan Kantor Urusan Agama (KUA) Kecamatan Semparuk</p>
-    </header>
+<header>
+  <div class="badge">Kajian Syariat, Kode Etik &amp; Regulasi ASN</div>
+  <h1>Batasan Publikasi Akad Nikah &amp; Monetisasi Media Sosial (Facebook) bagi ASN dan Penyuluh Agama</h1>
+  <p>Pedoman Kepatuhan Hukum dan Etika Profesi di Lingkungan Kantor Urusan Agama (KUA)</p>
+</header>
 
-    <div class="container">
+<div class="container">
 
-        <section class="card">
-            <h2 class="section-title">1. Tinjauan Syariat: Batas Halal &amp; Haram Publikasi Akad Nikah</h2>
-            <p class="intro-text">Dalam fikih Islam, mengumumkan pernikahan (<em>I'lanun Nikah</em>) adalah sunnah agar masyarakat mengetahui status pernikahan tersebut dan terhindar dari suuzan. Namun, ketika dokumentasi akad nikah diunggah ke akun Facebook pribadi milik ASN/Penyuluh, hukumnya berubah mengikuti kaidah <em>Maqashid Syariah</em> (menjaga kehormatan) dan niat pelakunya:</p>
+  <section class="card">
+    <h2>1. Tinjauan Syariat: Batas Halal &amp; Haram Publikasi Akad Nikah</h2>
+    <p>Mengumumkan pernikahan (<em>I'lanun Nikah</em>) adalah sunnah agar masyarakat mengetahui status pernikahan dan terhindar dari fitnah. Namun, mengunggah dokumentasi akad ke akun Facebook pribadi ASN/Penyuluh memiliki batas tegas:</p>
+    <div class="grid-2">
+      <div class="box-halal">
+        <h3>&#9989; Kapan Menjadi Halal (Mubah &amp; Bernilai Ibadah)</h3>
+        <ul>
+          <li><strong>Menjaga Aurat &amp; Marwah:</strong> Mempelai wanita, wali, dan tamu dalam bingkai foto/video menutup aurat secara syar'i dan berbusana sopan.</li>
+          <li><strong>Adanya Ridha &amp; Izin Jelas:</strong> Mempelai dan keluarga mengizinkan secara sadar momen sakral mereka dipublikasikan ke ruang publik.</li>
+          <li><strong>Niat Syiar &amp; Edukasi:</strong> Murni menyampaikan nasihat keluarga sakinah, edukasi pencatatan nikah resmi, atau doa keberkahan tanpa pamrih duniawi.</li>
+          <li><strong>Menutup Aib &amp; Kekurangan:</strong> Sudut pengambilan gambar menjaga martabat keluarga mempelai tanpa menonjolkan kekurangan ekonomi.</li>
+        </ul>
+      </div>
+      <div class="box-haram">
+        <h3>&#10060; Kapan Berubah Menjadi Haram</h3>
+        <ul>
+          <li><strong>Menyebarkan Aurat (Dosa Jariyah):</strong> Membiarkan foto/video mempelai atau tamu yang terbuka auratnya tayang di akun pribadi sehingga dilihat publik.</li>
+          <li><strong>Mengumbar Aib &amp; Privasi (<em>Tajassus</em>):</strong> Merekam pengantin gugup/salah ucap ijab kabul untuk lucu-lucuan, atau menyingkap latar belakang sensitif (misal: hamil di luar nikah / isbat).</li>
+          <li><strong>Riya, Sum'ah &amp; Ujub:</strong> Memamerkan aktivitas tugas kedinasan demi pujian manusia, pencitraan diri, atau kesombongan jabatan.</li>
+          <li><strong>Mengambil Hak Tanpa Izin (<em>Ghasab</em> Manfaat):</strong> Memanfaatkan wajah dan momen pribadi orang lain tanpa kerelaan mereka.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-            <div class="grid-2">
-                <div class="box-halal">
-                    <h3>&#9989; Kapan Menjadi Halal (Mubah &amp; Bernilai Ibadah)</h3>
-                    <ul class="custom-list">
-                        <li><strong>Menjaga Aurat &amp; Marwah:</strong> Seluruh objek dalam foto/video (mempelai wanita, keluarga, maupun tamu) menutup aurat secara syar'i dan berbusana sopan.</li>
-                        <li><strong>Adanya Ridha &amp; Izin Jelas:</strong> Mempelai dan wali mengizinkan secara sadar bahwa momen sakral mereka dipublikasikan ke ruang publik digital.</li>
-                        <li><strong>Niat Syiar &amp; Edukasi Kebaikan:</strong> Murni bertujuan menyampaikan nasihat keluarga sakinah, edukasi pencatatan nikah resmi, atau doa keberkahan (<em>Barakallahu laka</em>) tanpa pamrih duniawi.</li>
-                        <li><strong>Menutup Aib &amp; Kekurangan:</strong> Sudut pengambilan gambar menjaga martabat keluarga mempelai tanpa menonjolkan kekurangan ekonomi atau ketegangan suasana.</li>
-                    </ul>
-                </div>
+  <section class="card kuning">
+    <h2>2. Hukum &amp; Etika Jika Timbul Niat "Mencari Dolar" (FB Pro / Reels)</h2>
+    <p>Bagaimana hukumnya jika ASN/Penyuluh merekam kegiatan akad nikah saat bertugas lalu mengunggahnya ke Facebook Profesional (FB Pro / Reels) dengan harapan mendapat bayaran dolar dari jumlah tayangan (<em>views</em>)?</p>
+    <div class="box-dolar">
+      <h3>&#9888;&#65039; Peringatan Keras: Mengomersialkan Tugas Negara &amp; Privasi Klien</h3>
+      <ul>
+        <li><strong>1. Masuk Kategori <em>Ghulul</em> (Mengambil Keuntungan Pribadi dari Jabatan):</strong> Penghulu, Penyuluh, atau Staf KUA hadir di lokasi akad karena surat tugas dan gaji negara. Memanfaatkan akses jabatan dan jam kerja negara untuk memproduksi konten pencari uang pribadi adalah bentuk penyalahgunaan amanah dan merusak keikhlasan dakwah.</li>
+        <li><strong>2. Eksploitasi Klien Tanpa Izin Komersial:</strong> Menjadikan wajah dan momen sakral pengantin sebagai bahan konten pencari dolar tanpa persetujuan komersial dari mempelai adalah bentuk eksploitasi hak orang lain.</li>
+        <li><strong>3. Pelanggaran Konflik Kepentingan (<em>Conflict of Interest</em>):</strong> Niat mengejar <em>views</em> dan dolar mendorong petugas mencari momen dramatis/viral (pengantin menangis histeris atau salah ucap ijab kabul), sehingga mengorbankan etika pelayanan publik demi algoritma.</li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="card merah">
+    <h2>3. Dasar Peraturan Perundang-undangan, Kode Etik &amp; Ancaman Sanksi</h2>
+    <p>Mempublikasikan layanan akad nikah di akun pribadi—terlebih disertai niat monetisasi—melanggar berlapis aturan kepegawaian dan hukum di Indonesia:</p>
+
+    <div class="law-item">
+      <span class="tag">PMA No. 12 Tahun 2019</span>
+      <h4>Kode Etik dan Kode Perilaku Pegawai ASN Kementerian Agama</h4>
+      <p>Mewajibkan ASN Kemenag menjunjung nilai Integritas, Profesionalitas, dan Keteladanan. Pegawai dilarang menyalahgunakan wewenang/jabatan untuk kepentingan pribadi, wajib menjaga rahasia pelayanan, serta menjaga martabat instansi di media sosial.</p>
+    </div>
+
+    <div class="law-item">
+      <span class="tag">PP No. 94 Tahun 2021 (Pasal 5)</span>
+      <h4>Peraturan Pemerintah tentang Disiplin Pegawai Negeri Sipil</h4>
+      <p>Melarang PNS/ASN menyalahgunakan wewenang serta melarang memanfaatkan jabatan/kewenangan untuk mendapatkan keuntungan pribadi. Menggunakan fasilitas, jam kerja, dan akses akad nikah untuk mendulang dolar pribadi termasuk pelanggaran disiplin.</p>
+    </div>
+
+    <div class="law-item">
+      <span class="tag">UU No. 20 Tahun 2023 &amp; SE MenPANRB No. 137/2018</span>
+      <h4>Kewajiban Menjaga Rahasia Jabatan &amp; Etika Bermedia Sosial</h4>
+      <p>ASN wajib memegang teguh kode etik profesi serta dilarang menyebarluaskan dokumentasi internal pelayanan publik secara tidak sah di akun media sosial pribadi yang berpotensi merugikan masyarakat.</p>
+    </div>
+
+    <div class="law-item red">
