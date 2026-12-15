@@ -4103,7 +4103,7 @@ n-btn span.arrow {
 
     // Kode resmi Kemenag RI untuk Kabupaten Sambas: 2009
     const kodeSambas = "2009";
-  const apiUrl = `https://myquran.com{kodeSambas}/${tahun}/${bulan}/${tanggal}`;
+ const apiUrl = "https:" + "https://myquran.com" + kodeSambas + "/" + tahun + "/" + bulan + "/" + tanggal;
 
     fetch(apiUrl)
       .then((response) => response.json())
