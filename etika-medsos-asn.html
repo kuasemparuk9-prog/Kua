@@ -1,297 +1,311 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedoman Syariat & Hukum Publikasi Akad Nikah bagi ASN KUA & Penyuluh</title>
-  <style>
-    :root {
-      --kua-primary: #006633;
-      --kua-dark: #004d26;
-      --kua-light-bg: #f0f7f4;
-      --kua-halal-bg: #f4fbf7;
-      --kua-halal-border: #c3e6cb;
-      --kua-halal-text: #155724;
-      --kua-haram-bg: #fdf3f4;
-      --kua-haram-border: #f5c6cb;
-      --kua-haram-text: #721c24;
-      --kua-warn-bg: #fff8e6;
-      --kua-warn-border: #f59e0b;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Etika Publikasi Akad Nikah ASN & Penyuluh - KUA Kecamatan Semparuk</title>
+    <style>
+        :root {
+            --primary-green: #006633;
+            --dark-green: #004d26;
+            --light-green: #e6f2ec;
+            --gold-accent: #d4af37;
+            --danger-red: #b30000;
+            --light-red: #fdeaea;
+            --warning-amber: #b36b00;
+            --light-amber: #fff6e6;
+            --text-dark: #2c3e50;
+            --text-muted: #5a6a7e;
+            --bg-body: #f4f7f6;
+            --white: #ffffff;
+        }
 
-    body {
-      background-color: #f4f6f9;
-      margin: 0;
-      padding: 15px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .kua-nav-back {
-      max-width: 900px;
-      margin: 0 auto 12px auto;
-    }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+        }
 
-    .kua-nav-back a {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--kua-primary);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      border: 1px solid #d1e7dd;
-      transition: all 0.2s ease;
-    }
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 5px solid var(--gold-accent);
+        }
 
-    .kua-nav-back a:hover {
-      background-color: var(--kua-primary);
-      color: #ffffff;
-    }
+        header .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
 
-    .kua-article-container {
-      line-height: 1.75;
-      color: #2c3e50;
-      max-width: 900px;
-      margin: 0 auto 30px auto;
-      padding: 30px;
-      background-color: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-      border-top: 6px solid var(--kua-primary);
-    }
+        header h1 {
+            font-size: 1.85rem;
+            max-width: 850px;
+            margin: 0 auto 0.75rem auto;
+            line-height: 1.3;
+        }
 
-    .kua-article-header h1 {
-      color: var(--kua-primary);
-      font-size: 1.8rem;
-      line-height: 1.3;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
+        header p {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
 
-    .kua-article-meta {
-      font-size: 0.9rem;
-      color: #6c757d;
-      margin-bottom: 24px;
-      border-bottom: 1px solid #e9ecef;
-      padding-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-    }
+        /* Main Container */
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
 
-    .kua-highlight-box {
-      background-color: var(--kua-light-bg);
-      border-left: 5px solid var(--kua-primary);
-      padding: 16px 20px;
-      margin: 20px 0;
-      border-radius: 0 8px 8px 0;
-    }
+        /* Section Cards */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-green);
+        }
 
-    .kua-warning-box {
-      background-color: var(--kua-warn-bg);
-      border-left: 5px solid var(--kua-warn-border);
-      padding: 16px 20px;
-      margin: 22px 0;
-      border-radius: 0 8px 8px 0;
-    }
+        .card.danger-border {
+            border-top-color: var(--danger-red);
+        }
 
-    .kua-section-title {
-      color: var(--kua-dark);
-      font-size: 1.35rem;
-      margin-top: 32px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #e8f5e9;
-      padding-bottom: 6px;
-    }
+        .card.amber-border {
+            border-top-color: var(--warning-amber);
+        }
 
-    .kua-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin: 18px 0;
-    }
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-green);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
 
-    .kua-card-halal {
-      background-color: var(--kua-halal-bg);
-      border: 1px solid var(--kua-halal-border);
-      padding: 18px;
-      border-radius: 8px;
-    }
+        .card.danger-border .section-title {
+            color: var(--danger-red);
+            border-bottom-color: var(--light-red);
+        }
 
-    .kua-card-haram {
-      background-color: var(--kua-haram-bg);
-      border: 1px solid var(--kua-haram-border);
-      padding: 18px;
-      border-radius: 8px;
-    }
+        .card.amber-border .section-title {
+            color: var(--warning-amber);
+            border-bottom-color: var(--light-amber);
+        }
 
-    .kua-card-halal h3 {
-      color: var(--kua-halal-text);
-      margin-top: 0;
-      font-size: 1.15rem;
-      border-bottom: 1px solid var(--kua-halal-border);
-      padding-bottom: 8px;
-    }
+        /* Grid Halal vs Haram */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
 
-    .kua-card-haram h3 {
-      color: var(--kua-haram-text);
-      margin-top: 0;
-      font-size: 1.15rem;
-      border-bottom: 1px solid var(--kua-haram-border);
-      padding-bottom: 8px;
-    }
+        .box-halal {
+            background-color: var(--light-green);
+            border-left: 5px solid var(--primary-green);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
 
-    .kua-card-halal ul, .kua-card-haram ul {
-      padding-left: 20px;
-      margin-bottom: 0;
-    }
+        .box-halal h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+        }
 
-    .kua-card-halal li, .kua-card-haram li {
-      margin-bottom: 8px;
-    }
+        .box-haram {
+            background-color: var(--light-red);
+            border-left: 5px solid var(--danger-red);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
 
-    .kua-fb-box {
-      background-color: #f0f4f8;
-      border: 1px solid #d0d7de;
-      border-radius: 8px;
-      padding: 18px 22px;
-      margin: 18px 0;
-    }
+        .box-haram h3 {
+            color: var(--danger-red);
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+        }
 
-    .kua-fb-box h3 {
-      color: #1877f2;
-      margin-top: 0;
-      font-size: 1.15rem;
-    }
+        ul.custom-list {
+            padding-left: 1.25rem;
+        }
 
-    .kua-law-list {
-      padding-left: 20px;
-    }
+        ul.custom-list li {
+            margin-bottom: 0.65rem;
+        }
 
-    .kua-law-list li {
-      margin-bottom: 12px;
-    }
+        ul.custom-list li strong {
+            color: var(--text-dark);
+        }
 
-    .kua-table-wrapper {
-      overflow-x: auto;
-    }
+        /* Law & Regulation Box */
+        .law-item {
+            background: #f8faf9;
+            border: 1px solid #e0e8e4;
+            border-radius: 6px;
+            padding: 1.15rem;
+            margin-bottom: 1rem;
+        }
 
-    .kua-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-size: 0.95rem;
-    }
+        .law-item h4 {
+            color: var(--dark-green);
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
 
-    .kua-table th, .kua-table td {
-      border: 1px solid #dee2e6;
-      padding: 13px 15px;
-      text-align: left;
-      vertical-align: top;
-    }
+        /* Comparison Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
 
-    .kua-table th {
-      background-color: var(--kua-primary);
-      color: #ffffff;
-    }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
 
-    .kua-table tr:nth-child(even) {
-      background-color: #f8f9fa;
-    }
+        th, td {
+            padding: 1rem;
+            border: 1px solid #dce4e0;
+            vertical-align: top;
+        }
 
-    .kua-sop-box {
-      background-color: #f8f9fa;
-      border: 2px dashed var(--kua-primary);
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 28px;
-    }
+        th {
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-weight: 600;
+        }
 
-    .kua-sop-box h3 {
-      color: var(--kua-primary);
-      margin-top: 0;
-      font-size: 1.15rem;
-    }
+        tr:nth-child(even) {
+            background-color: #f9fbfa;
+        }
 
-    .kua-footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #6c757d;
-      margin-top: 25px;
-      padding-top: 15px;
-      border-top: 1px solid #e9ecef;
-    }
+        /* Checklist / Safe Solutions */
+        .step-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            align-items: flex-start;
+        }
 
-    @media (max-width: 650px) {
-      .kua-article-container {
-        padding: 20px;
-      }
-      .kua-article-header h1 {
-        font-size: 1.45rem;
-      }
-      .kua-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        .step-number {
+            background-color: var(--primary-green);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .step-content h4 {
+            color: var(--dark-green);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Callout Note */
+        .callout {
+            background-color: var(--light-amber);
+            border-left: 5px solid var(--gold-accent);
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Back Button & Footer */
+        .btn-back {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin-bottom: 2rem;
+        }
+
+        .btn-back:hover {
+            background-color: var(--dark-green);
+        }
+
+        footer {
+            background-color: var(--dark-green);
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div class="kua-nav-back">
-  <a href="index.html">&larr; Kembali ke Beranda</a>
-</div>
+    <header>
+        <div class="badge">Pedoman Etika & Regulasi Digital</div>
+        <h1>Batasan Publikasi Kegiatan Akad Nikah di Media Sosial (Facebook) bagi ASN & Penyuluh Agama</h1>
+        <p>Tinjauan Syariat Islam dan Peraturan Perundang-undangan di Lingkungan Kantor Urusan Agama (KUA) Kecamatan Semparuk</p>
+    </header>
 
-<article class="kua-article-container">
-  <header class="kua-article-header">
-    <h1>Batasan Syariat &amp; Hukum Publikasi Kegiatan Akad Nikah di Media Sosial bagi ASN KUA dan Penyuluh</h1>
-    <div class="kua-article-meta">
-      <span><strong>Edukasi Layanan &amp; Kode Etik ASN Kementerian Agama</strong></span>
-      <span>Kategori: Literasi Digital &amp; Fikih Pelayanan</span>
-    </div>
-  </header>
+    <div class="container">
 
-  <div class="kua-highlight-box">
-    <strong>Ringkasan Ketentuan:</strong> Publikasi dokumentasi kegiatan akad nikah oleh ASN Penyuluh Agama Islam maupun pegawai KUA pada dasarnya <strong>halal (mubah)</strong> apabila bertujuan untuk syiar dan laporan transparansi layanan publik atas persetujuan mempelai. Namun, hukumnya berubah menjadi <strong>haram dan melanggar perundang-undangan</strong> apabila diunggah ke media sosial (seperti Facebook) dengan membuka aurat, mengumbar kemesraan, menampilkan data pribadi secara terbuka, atau dimanfaatkan sebagai konten akun pribadi tanpa izin.
-  </div>
+        <!-- BAGIAN 1: TINJAUAN SYARIAT -->
+        <section class="card">
+            <h2 class="section-title">1. Tinjauan Syariat: Batas Halal & Haram Publikasi Akad Nikah</h2>
+            <p>Pada dasarnya, mengumumkan pernikahan (<em>I'lanun Nikah</em>) adalah perkara yang dianjurkan (sunnah) dalam Islam agar terhindar dari fitnah. Namun, ketika dokumentasi tersebut diunggah ke media sosial pribadi milik ASN/Penyuluh, hukumnya dapat berubah tergantung pada niat, isi konten, dan dampaknya.</p>
 
-  <h2 class="kua-section-title">1. Batasan dalam Perspektif Syariat Islam (Halal vs. Haram)</h2>
-  <p>Dalam kaidah fikih, hukum asal dari penyebaran kabar pernikahan (<em>i'lanun nikah</em>) dan dokumentasi kerja adalah <strong>mubah (boleh)</strong> untuk menghindarkan fitnah. Namun, status hukum tersebut sangat bergantung pada adab dan batasannya:</p>
+            <div class="grid-2">
+                <div class="box-halal">
+                    <h3>✅ Kapan Menjadi Halal (Mubah / Bernilai Dakwah)</h3>
+                    <ul class="custom-list">
+                        <li><strong>Menjaga Aurat & Adab:</strong> Foto atau video menampilkan mempelai, wali, dan saksi dalam keadaan menutup aurat secara sempurna dan menjaga kesopanan.</li>
+                        <li><strong>Izin & Kerelaan (Ridha):</strong> Pihak mempelai dan keluarga mengetahui serta memberikan izin secara sadar bahwa momen tersebut didokumentasikan dan dipublikasikan.</li>
+                        <li><strong>Tujuan Edukasi & Syiar:</strong> Niat unggahan murni untuk menyampaikan pesan dakwah keluarga sakinah, edukasi prosedur layanan KUA (misalnya program nikah gratis di KUA), atau doa keberkahan bagi pengantin.</li>
+                        <li><strong>Menjaga Kehormatan (Muru'ah):</strong> Menampilkan sudut pengambilan gambar yang bermartabat dan tidak merendahkan pihak mana pun.</li>
+                    </ul>
+                </div>
 
-  <div class="kua-grid">
-    <div class="kua-card-halal">
-      <h3>&#9989; Kapan Menjadi Halal (Diperbolehkan)</h3>
-      <ul>
-        <li><strong>Tujuan Syiar &amp; Informasi:</strong> Niat untuk mengabarkan pernikahan yang sah serta bentuk transparansi laporan pelayanan instansi.</li>
-        <li><strong>Menutup Aurat Sempurna:</strong> Mempelai wanita dan seluruh pihak dalam bingkai foto/video berpakaian sopan dan menutup aurat sesuai syariat.</li>
-        <li><strong>Keridaan Mempelai (<em>'An Taradhin</em>):</strong> Kedua pengantin dan wali mengetahui serta mengizinkan momen tersebut dipublikasikan.</li>
-        <li><strong>Menjaga Adab &amp; Marwah:</strong> Pose wajar, sopan, dan proses pengambilan gambar tidak mengganggu kekhusyukan prosesi ijab kabul.</li>
-      </ul>
-    </div>
-
-    <div class="kua-card-haram">
-      <h3>&#10060; Kapan Berubah Menjadi Haram</h3>
-      <ul>
-        <li><strong>Membuka Aurat (<em>Kasyful Aurat</em>):</strong> Mengunggah foto/video mempelai wanita atau tamu yang tidak berhijab atau berpakaian ketat/transparan ke ruang publik.</li>
-        <li><strong>Mengumbar Kemesraan (<em>Tabarruj</em>):</strong> Memublikasikan adegan atau pose intim yang memicu syahwat orang lain yang melihatnya.</li>
-        <li><strong>Membuka Aib atau Rahasia:</strong> Menyebarkan pernikahan atau kondisi khusus keluarga yang semestinya dijaga kerahasiaannya.</li>
-        <li><strong>Mencari Popularitas Pribadi (Riak):</strong> Memanfaatkan momen sakral warga demi kepentingan konten pribadi tanpa keridaan yang bersangkutan.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2 class="kua-section-title">2. Ketentuan Khusus Unggahan Melalui Media Sosial Facebook</h2>
-  <p>Algoritma Facebook memiliki jangkauan terbuka (<em>Public</em>) dan fitur berbagi ulang (<em>Share</em>) tanpa batas, sehingga setiap ASN di lingkungan KUA wajib membedakan status akun yang digunakan:</p>
-
-  <div class="kua-fb-box">
-    <h3>Perbedaan Status Akun di Facebook (Instansi vs. Pribadi)</h3>
-    <ul>
-      <li><strong>Halaman Resmi (Facebook Page) Instansi KUA:</strong> Diperbolehkan (<em>mubah</em>) sebagai kanal informasi publik resmi pemerintah, dengan syarat wajib menyamarkan data pribadi (NIK/nomor akta) dan menjaga adab syariat.</li>
-      <li><strong>Akun Facebook Pribadi Milik ASN Penyuluh / Pegawai:</strong> Sangat rawan <strong>melanggar kode etik dan syariat</strong>. Mengunggah foto/video pengantin di akun pribadi—terlebih jika akun tersebut dimonetisasi (<em>Facebook Profesional / Reels</em>) demi mengejar <em>likes</em>, <em>followers</em>, atau penghasilan digital—merupakan bentuk penyalahgunaan akses pelayanan negara untuk keuntungan pribadi.</li>
-      <li><strong>Siaran Langsung (<em>Facebook Live</em>):</strong> Dilarang melakukan siaran langsung prosesi ijab kabul melalui akun pribadi petugas tanpa persetujuan tertulis dari pihak keluarga mempelai.</li>
-    </ul>
-  </div>
-
-  <div class="kua-warning-box">
+                <div class="box-haram">
+                    <h3>❌ Kapan Berubah Menjadi Haram</h3>
+                    <ul class="custom-list">
+                        <li><strong>Membuka Aurat Orang Lain:</strong> Mengunggah foto/video yang memperlihatkan aurat mempelai wanita atau tamu undangan (misal: rambut/leher terbuka, pakaian ketat/transparan) sehingga menjadi dosa jariyah selama konten dilihat publik.</li>
