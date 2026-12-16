@@ -4177,6 +4177,177 @@ n-btn span.arrow {
     }
   });
 </script>
+<!-- Widget WhatsApp Melayang Multi-Kontak KUA Semparuk -->
+<style>
+  .wa-widget-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Kotak Pilihan Kontak */
+  .wa-popup-menu {
+    display: none;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    width: 290px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+  }
+
+  .wa-popup-menu.active {
+    display: flex;
+  }
+
+  .wa-popup-header {
+    background-color: #075e54;
+    color: #ffffff;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .wa-popup-header small {
+    display: block;
+    font-weight: 400;
+    font-size: 11.5px;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+
+  .wa-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #222222;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+  }
+
+  .wa-contact-item:last-child {
+    border-bottom: none;
+  }
+
+  .wa-contact-item:hover {
+    background-color: #f4fbf7;
+  }
+
+  .wa-contact-icon {
+    background-color: #25d366;
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wa-contact-info strong {
+    display: block;
+    font-size: 13.5px;
+    color: #111111;
+  }
+
+  .wa-contact-info span {
+    display: block;
+    font-size: 11.5px;
+    color: #666666;
+  }
+
+  /* Tombol Utama Melayang */
+  .wa-main-btn {
+    background-color: #25d366;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    margin-left: auto;
+    transition: all 0.3s ease;
+  }
+
+  .wa-main-btn:hover {
+    background-color: #1ebe5d;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .wa-widget-container {
+      bottom: 18px;
+      right: 18px;
+    }
+    .wa-popup-menu {
+      width: 270px;
+    }
+  }
+</style>
+
+<div class="wa-widget-container">
+  <!-- Daftar 3 Kontak -->
+  <div class="wa-popup-menu" id="waMenuKua">
+    <div class="wa-popup-header">
+      Layanan WhatsApp KUA Semparuk
+      <small>Silakan pilih layanan yang Anda butuhkan:</small>
+    </div>
+
+    <!-- 1. KEPALA KUA (+62 812-5727-946) -->
+    <a href="https://wa.me." 
+       class="wa-contact-item" target="_blank" rel="noopener noreferrer">
+      <div class="wa-contact-icon">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.615 4.648 1.783 6.673L2.667 29.333l6.837-1.751A13.28 13.28 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667zm7.768 18.88c-.325.915-1.889 1.751-2.613 1.859-.673.1-1.524.142-2.46-.155-.568-.18-1.298-.42-2.231-.823-3.924-1.693-6.486-5.643-6.682-5.904-.196-.261-1.596-2.123-1.596-4.05s1.009-2.874 1.368-3.266c.359-.392.783-.49 1.044-.49.261 0 .522.002.75.014.241.012.564-.091.882.673.326.784 1.11 2.711 1.208 2.907.098.196.163.425.033.686-.131.261-.196.425-.392.653-.196.229-.412.51-.588.686-.196.196-.4.408-.172.8.229.392 1.016 1.676 2.181 2.715 1.498 1.336 2.761 1.75 3.153 1.946.392.196.621.163.85-.098.229-.261.98-1.143 1.241-1.535.261-.392.522-.327.882-.196.359.131 2.286 1.078 2.678 1.274.392.196.653.294.75.457.098.163.098.947-.227 1.862z"/></svg>
+      </div>
+      <div class="wa-contact-info">
+        <strong>Kepala KUA Semparuk</strong>
+        <span>Konsultasi & Pengaduan Layanan</span>
+      </div>
+    </a>
+
+    <!-- 2. LAYANAN ADMINISTRASI (+62 852-4726-5466) -->
+    <a href="https://wa.me." 
+       class="wa-contact-item" target="_blank" rel="noopener noreferrer">
+      <div class="wa-contact-icon">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.615 4.648 1.783 6.673L2.667 29.333l6.837-1.751A13.28 13.28 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667zm7.768 18.88c-.325.915-1.889 1.751-2.613 1.859-.673.1-1.524.142-2.46-.155-.568-.18-1.298-.42-2.231-.823-3.924-1.693-6.486-5.643-6.682-5.904-.196-.261-1.596-2.123-1.596-4.05s1.009-2.874 1.368-3.266c.359-.392.783-.49 1.044-.49.261 0 .522.002.75.014.241.012.564-.091.882.673.326.784 1.11 2.711 1.208 2.907.098.196.163.425.033.686-.131.261-.196.425-.392.653-.196.229-.412.51-.588.686-.196.196-.4.408-.172.8.229.392 1.016 1.676 2.181 2.715 1.498 1.336 2.761 1.75 3.153 1.946.392.196.621.163.85-.098.229-.261.98-1.143 1.241-1.535.261-.392.522-.327.882-.196.359.131 2.286 1.078 2.678 1.274.392.196.653.294.75.457.098.163.098.947-.227 1.862z"/></svg>
+      </div>
+      <div class="wa-contact-info">
+        <strong>Layanan Administrasi</strong>
+        <span>Surat Menyurat & Persyaratan</span>
+      </div>
+    </a>
+
+    <!-- 3. OPERATOR SIMKAH GEN 4 (+62 858-2855-7648) -->
+    <a href="https://wa.me." 
+       class="wa-contact-item" target="_blank" rel="noopener noreferrer">
+      <div class="wa-contact-icon">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.615 4.648 1.783 6.673L2.667 29.333l6.837-1.751A13.28 13.28 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667zm7.768 18.88c-.325.915-1.889 1.751-2.613 1.859-.673.1-1.524.142-2.46-.155-.568-.18-1.298-.42-2.231-.823-3.924-1.693-6.486-5.643-6.682-5.904-.196-.261-1.596-2.123-1.596-4.05s1.009-2.874 1.368-3.266c.359-.392.783-.49 1.044-.49.261 0 .522.002.75.014.241.012.564-.091.882.673.326.784 1.11 2.711 1.208 2.907.098.196.163.425.033.686-.131.261-.196.425-.392.653-.196.229-.412.51-.588.686-.196.196-.4.408-.172.8.229.392 1.016 1.676 2.181 2.715 1.498 1.336 2.761 1.75 3.153 1.946.392.196.621.163.85-.098.229-.261.98-1.143 1.241-1.535.261-.392.522-.327.882-.196.359.131 2.286 1.078 2.678 1.274.392.196.653.294.75.457.098.163.098.947-.227 1.862z"/></svg>
+      </div>
+      <div class="wa-contact-info">
+        <strong>Operator SIMKAH Gen 4</strong>
+        <span>Daftar Nikah & Kartu Nikah Digital</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Tombol Buka/Tutup -->
+  <button type="button" class="wa-main-btn" onclick="document.getElementById('waMenuKua').classList.toggle('active')">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.615 4.648 1.783 6.673L2.667 29.333l6.837-1.751A13.28 13.28 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667zm7.768 18.88c-.325.915-1.889 1.751-2.613 1.859-.673.1-1.524.142-2.46-.155-.568-.18-1.298-.42-2.231-.823-3.924-1.693-6.486-5.643-6.682-5.904-.196-.261-1.596-2.123-1.596-4.05s1.009-2.874 1.368-3.266c.359-.392.783-.49 1.044-.49.261 0 .522.002.75.014.241.012.564-.091.882.673.326.784 1.11 2.711 1.208 2.907.098.196.163.425.033.686-.131.261-.196.425-.392.653-.196.229-.412.51-.588.686-.196.196-.4.408-.172.8.229.392 1.016 1.676 2.181 2.715 1.498 1.336 2.761 1.75 3.153 1.946.392.196.621.163.85-.098.229-.261.98-1.143 1.241-1.535.261-.392.522-.327.882-.196.359.131 2.286 1.078 2.678 1.274.392.196.653.294.75.457.098.163.098.947-.227 1.862z"/></svg>
+    <span>Hubungi KUA Semparuk</span>
+  </button>
+</div>
 
 </body>
 </html>
