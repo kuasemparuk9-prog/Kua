@@ -16,12 +16,8 @@
     .kua-section-header{text-align:center;margin-bottom:30px}
     .kua-section-header h2{color:#0b4f2b;font-size:24px;margin-bottom:8px}
     .kua-section-header p{color:#555;font-size:14px;max-width:780px;margin:0 auto}
-    
-    /* Grid 2 Kolom dengan tinggi sama (stretch) */
     .kua-grid-container{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
     @media(max-width:768px){.kua-grid-container{grid-template-columns:1fr}}
-    
-    /* Kartu Kiri & Kanan dengan flex agar tombol terdorong ke bawah */
     .kua-card-panduan{background:#fff;border:1px solid #d4e4dc;border-top:5px solid #0b4f2b;border-radius:10px;padding:25px;box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;justify-content:space-between}
     .kua-badge-hijau{display:inline-block;background:#e6f4ed;color:#0b4f2b;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;margin-bottom:10px}
     .kua-card-panduan h3{color:#0b4f2b;font-size:18px;margin:0 0 12px}
@@ -29,21 +25,27 @@
     .kua-step-list{list-style:none;padding:0;margin:0}
     .kua-step-list li{position:relative;padding-left:32px;margin-bottom:14px;font-size:13.5px}
     .kua-step-num{position:absolute;left:0;top:2px;width:22px;height:22px;background:#0b4f2b;color:#fff;font-size:12px;font-weight:700;border-radius:50%;text-align:center;line-height:22px}
-    
+    .kua-mitos-box{background:#fff8e6;border:1px solid #ffe082;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:6px;margin-top:18px;font-size:13px}
+    .kua-mitos-box h4{margin:0 0 8px;color:#b45309;font-size:14px}
+    .kua-mitos-quote{font-style:italic;background:#fff;padding:8px 12px;border-radius:4px;border:1px dashed #fbbf24;color:#78350f;margin-bottom:10px;font-size:12.5px}
+    .kua-mitos-box ul{margin:0;padding-left:18px}
+    .kua-mitos-box li{margin-bottom:7px}
     .kua-card-peringatan{background:#fffdf9;border:1px solid #f5d6a7;border-top:5px solid #c92a2a;border-radius:10px;padding:25px;box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;justify-content:space-between}
     .kua-badge-merah{display:inline-block;background:#ffe3e3;color:#c92a2a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;margin-bottom:10px}
     .kua-card-peringatan h3{color:#a61e1e;font-size:18px;margin:0 0 12px}
     .kua-hukum-box{background:#fff;border:1px solid #ffe3e3;padding:14px 16px;border-radius:6px;margin-top:15px;font-size:13px}
     .kua-hukum-box h4{margin:0 0 8px;color:#c92a2a;font-size:14px}
-    .kua-hukum-box ul,.kua-lapor-box ul{margin:0;padding-left:18px}
-    .kua-hukum-box li{margin-bottom:8px}
+    .kua-hukum-box ul,.kua-asn-box ul,.kua-lapor-box ul{margin:0;padding-left:18px}
+    .kua-hukum-box li,.kua-asn-box li{margin-bottom:8px}
+    .kua-asn-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #991b1b;padding:14px 16px;border-radius:6px;margin-top:15px;font-size:13px}
+    .kua-asn-box h4{margin:0 0 8px;color:#7f1d1d;font-size:14px}
+    .dalil-arab{display:block;font-size:16px;font-weight:700;color:#064e3b;margin:6px 0;direction:rtl;text-align:right;font-family:'Traditional Arabic','Scheherazade',serif;line-height:1.8}
+    .dalil-arti{display:block;font-style:italic;color:#374151;font-size:12.5px;margin-bottom:6px}
     .kua-lapor-box{background:#f0f7ff;border:1px solid #b6d4fe;border-left:4px solid #0d6efd;padding:14px 16px;border-radius:6px;margin-top:15px;font-size:13px}
     .kua-lapor-box h4{margin:0 0 6px;color:#084298;font-size:14px}
     .kua-lapor-box p{margin:0 0 8px}
     .kua-lapor-box li{margin-bottom:6px}
     .kua-lapor-box a{color:#0d6efd;font-weight:600}
-    
-    /* Grid Tombol Bersebelahan (2 Kolom) */
     .kua-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;padding-top:15px;border-top:1px dashed #ccc}
     .kua-btn-aksi{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:6px;font-size:12.5px;font-weight:600;color:#fff!important;text-decoration:none;text-align:center;transition:opacity .2s}
     .kua-btn-aksi:hover{opacity:.9}
@@ -52,7 +54,6 @@
     .btn-merah{background:#dc3545}
     .btn-merah-tua{background:#991b1b}
     @media(max-width:768px){.kua-btn-grid{grid-template-columns:1fr}}
-
     .kua-footer-note{margin-top:24px;padding-top:14px;border-top:1px dashed #ccc;font-size:12.5px;font-weight:600;color:#0b4f2b;text-align:center}
     .kua-bottom-footer{background:#073b1f;color:#d4edda;text-align:center;padding:15px;font-size:12.5px;margin-top:40px}
   </style>
@@ -65,23 +66,23 @@
         <span>Kementerian Agama Republik Indonesia</span>
         <h1>KUA Kecamatan Semparuk</h1>
       </div>
-      <a href="index.html" class="btn-kembali">← Kembali ke Beranda</a>
+      <a href="index.html" class="btn-kembali">&larr; Kembali ke Beranda</a>
     </div>
   </header>
 
   <div class="kua-panduan-section">
     <div class="kua-section-header">
-      <h2>Panduan Validasi Dokumen Nikah & Imbauan Resmi KUA Semparuk</h2>
+      <h2>Panduan Validasi Dokumen Nikah &amp; Imbauan Resmi KUA Semparuk</h2>
       <p>Pastikan seluruh data kependudukan Anda sudah sesuai dan sinkron sebelum mendaftar ke KUA Kecamatan Semparuk agar proses pencatatan nikah berjalan lancar tanpa hambatan.</p>
     </div>
 
     <div class="kua-grid-container">
       
-      <!-- KARTU KIRI: LANGKAH PERSIAPAN + TOMBOL DUKCAPIL -->
+      <!-- KARTU KIRI -->
       <div class="kua-card-panduan">
         <div>
           <span class="kua-badge-hijau">Langkah Persiapan Mandiri</span>
-          <h3>Solusi Perbedaan Nama Orang Tua (KK, KTP-el, Akta & Ijazah)</h3>
+          <h3>Solusi Perbedaan Nama Orang Tua (KK, KTP-el, Akta &amp; Ijazah)</h3>
           <div class="kua-alert-box">
             <strong>Permasalahan yang Sering Ditemukan di Lapangan:</strong><br>
             1. Penulisan nama orang tua calon pengantin (laki-laki maupun perempuan) pada <b>Kartu Keluarga (KK)</b> berbeda dengan <b>Ijazah</b>.<br>
@@ -93,26 +94,15 @@
             <li><span class="kua-step-num">2</span><strong>Tentukan Dokumen Acuan Utama:</strong> Sesuai ketentuan administrasi kependudukan, data pada <b>Akta Kelahiran</b> dan <b>Buku Nikah Orang Tua</b> menjadi rujukan utama untuk membetulkan nama orang tua di KK/KTP-el. <i>(Catatan: Jika kekeliruan hanya terdapat pada Ijazah, silakan minta <b>Surat Keterangan Kesalahan Penulisan Ijazah</b> dari sekolah asal atau Dinas Pendidikan).</i></li>
             <li><span class="kua-step-num">3</span><strong>Ajukan Perbaikan Resmi di Disdukcapil:</strong> Datang langsung ke kantor <b>Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil) Kabupaten Sambas</b> atau melalui loket pelayanan resmi di tingkat Desa/Kecamatan Semparuk untuk melakukan pembetulan elemen data pada KK dan Akta Kelahiran.</li>
             <li><span class="kua-step-num">4</span><strong>Lengkapi Berkas Pendukung Asli:</strong> Bawa dokumen asli berupa Buku Nikah Orang Tua, Ijazah, Akta Kelahiran lama, KK lama, dan KTP-el saat mengajukan permohonan perbaikan di Disdukcapil.</li>
-            <li><span class="kua-step-num">5</span><strong>Verifikasi Ulang & Bawa ke KUA:</strong> Setelah KK dan Akta Kelahiran terbaru diterbitkan (sudah dilengkapi tanda tangan elektronik/QR Code resmi), bawa seluruh berkas tersebut ke <b>KUA Kecamatan Semparuk</b> untuk proses pendaftaran nikah.</li>
+            <li><span class="kua-step-num">5</span><strong>Verifikasi Ulang &amp; Bawa ke KUA:</strong> Setelah KK dan Akta Kelahiran terbaru diterbitkan (sudah dilengkapi tanda tangan elektronik/QR Code resmi), bawa seluruh berkas tersebut ke <b>KUA Kecamatan Semparuk</b> untuk proses pendaftaran nikah.</li>
           </ul>
-        </div>
 
-        <!-- 2 Tombol Layanan Dukcapil Sambas -->
-        <div class="kua-btn-grid">
-          <a href="https://sambas.go.id" target="_blank" rel="noopener" class="kua-btn-aksi btn-biru">🌐 Layanan Online Dukcapil Sambas</a>
-          <a href="https://whatsapp.com." target="_blank" rel="noopener" class="kua-btn-aksi btn-hijau">💬 WA Resmi KK & Akta Dukcapil</a>
-        </div>
-      </div>
-
-      <!-- KARTU KANAN: IMBAUAN ANTI CALO + TOMBOL LAPOR -->
-      <div class="kua-card-peringatan">
-        <div>
-          <span class="kua-badge-merah">Peringatan & Imbauan Resmi</span>
-          <h3>Tolak Jasa Oknum / Calo Percepatan Dokumen!</h3>
-          <p style="font-size:13.5px;margin-bottom:10px">Diimbau dengan tegas kepada seluruh masyarakat <strong>Kecamatan Semparuk</strong> pada khususnya, dan masyarakat <strong>Kabupaten Sambas</strong> pada umumnya, agar <strong>TIDAK menggunakan jasa oknum maupun calo</strong> yang menawarkan jalan pintas percepatan perbaikan KK, KTP-el, maupun Akta Kelahiran dengan meminta imbalan sejumlah uang.</p>
-          <p style="font-size:13.5px;margin-bottom:10px"><strong>Seluruh pengurusan dan penerbitan dokumen administrasi kependudukan di Disdukcapil adalah GRATIS (Rp 0,-) tanpa dipungut biaya apa pun.</strong></p>
-
-          <div class="kua-hukum-box">
-            <h4>Konsekuensi, Ancaman Pidana & Dasar Hukum:</h4>
+          <div class="kua-mitos-box">
+            <h4>Meluruskan Anggapan Keliru di Masyarakat</h4>
+            <div class="kua-mitos-quote">
+              &ldquo;Daripada susah mengurus sendiri dan makan waktu lama, lebih baik minta diuruskan saja lewat &lsquo;bapak itu&rsquo; (perantara/oknum), bayar sedikit yang penting cepat selesai.&rdquo;
+            </div>
+            <p style="margin:0 0 8px"><strong>Mengapa anggapan ini keliru dan sangat merugikan?</strong></p>
             <ul>
-              <li><strong>Risiko Dokumen Palsu (Otomatis Tertolak Sistem):</strong> Dokumen yang diurus melalui jalur tidak resmi berisiko menggunakan blangko atau QR Code palsu serta tidak tercatat dalam pangkalan data pusat (SIAK), sehingga <strong>otomatis tertolak oleh sistem SIMKAH KUA</strong> dan jadwal pernikahan dapat tertunda.</li>
+              <li><strong>Merampas Hak Antrean Warga yang Sah (Kezaliman Sosial):</strong> Jalur cepat berbayar menyerobot giliran masyarakat lain yang sudah taat aturan, mengantre sejak pagi, dan menempuh prosedur resmi. Dalam Islam, menyerobot hak orang lain termasuk perbuatan zalim yang menghilangkan keberkahan awal pernikahan.</li>
+              <li><strong>Menyuburkan Budaya Suap &amp; Pungli:</strong> Memberi imbalan di luar ketentuan justru melatih dan memelihara mental oknum untuk mempersulit warga yang mengurus secara mandiri tanpa uang pelicin.</li>
