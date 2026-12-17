@@ -2070,12 +2070,20 @@ n-btn span.arrow {
         color: #374151;
         margin: 0;
       }
+          .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      position: relative;
+      width: 100%;
+    }
+
+    @media (max-width: 650px) {
       .agenda-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-        gap: 28px;
-        position: relative;
+        grid-template-columns: 1fr;
       }
+    }
+
       .agenda-card {
         background: #fdfbf7;
         border: 1.5px solid #d5cbb8;
