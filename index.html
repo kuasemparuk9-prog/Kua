@@ -2070,12 +2070,21 @@ n-btn span.arrow {
         color: #374151;
         margin: 0;
       }
-          .agenda-grid {
+         .agenda-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 22px;
       position: relative;
       width: 100%;
+      max-width: 960px; /* Membatasi lebar agar pas & sejajar di tengah */
+      margin: 0 auto;   /* Posisi tepat di tengah layar */
+      padding: 0 15px;  /* Jarak aman di tepi layar kecil */
+    }
+
+    @media (max-width: 650px) {
+      .agenda-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 650px) {
