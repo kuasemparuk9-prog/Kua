@@ -384,3 +384,80 @@
           </div>
           <ul style="padding-left: 18px; margin: 10px 0 0; line-height: 1.6; font-size: 0.92rem; color: #334155;">
             <li style="margin-bottom: 6px;"><strong>Laki-laki:</strong> Sopan dan memakai songkok/peci.</li>
+            <li style="margin-bottom: 6px;"><strong>Perempuan:</strong> Memakai gamis warna gelap dan berhijab.</li>
+          </ul>
+        </div>
+
+        <!-- Kartu 2: Jam Operasional -->
+        <div style="background: #ffffff; color: #1e293b; border-radius: 12px; padding: 22px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); border-top: 4px solid #10b981;">
+          <h4 style="margin: 0 0 12px; color: #064e3b; font-size: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">⏰ Jam Operasional Kantor</h4>
+          <ul style="padding-left: 18px; margin: 10px 0 0; line-height: 1.6; font-size: 0.92rem; color: #334155;">
+            <li style="margin-bottom: 6px;"><strong>Senin - Kamis:</strong><br>07.30 - 16.00 WIB (Istirahat 12.00 - 13.00)</li>
+            <li style="margin-bottom: 6px;"><strong>Jumat:</strong><br>07.30 - 16.30 WIB (Istirahat 11.30 - 13.00)</li>
+            <li style="margin-bottom: 6px;"><strong>Sabtu - Ahad:</strong><br>Libur (Kecuali pelaksanaan akad nikah terjadwal)</li>
+          </ul>
+        </div>
+
+        <!-- Kartu 3: Biaya Pencatatan Nikah -->
+        <div style="background: #ffffff; color: #1e293b; border-radius: 12px; padding: 22px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); border-top: 4px solid #10b981;">
+          <h4 style="margin: 0 0 12px; color: #064e3b; font-size: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">💰 Biaya Pencatatan Nikah (PP No. 59/2018)</h4>
+          <ul style="padding-left: 18px; margin: 10px 0 0; line-height: 1.6; font-size: 0.92rem; color: #334155;">
+            <li style="margin-bottom: 6px;"><strong>Di Balai Nikah KUA (Jam Kerja):</strong><br><span style="display: inline-block; background: #ecfdf5; color: #047857; padding: 3px 10px; border-radius: 6px; font-weight: 600; border: 1px solid #a7f3d0;">Rp 0 (GRATIS)</span></li>
+            <li style="margin-bottom: 6px;"><strong>Di Luar KUA / Di Luar Jam Kerja:</strong><br><strong>Rp 600.000</strong></li>
+          </ul>
+          <div style="margin-top: 12px; font-size: 0.82rem; color: #64748b; background: #f8fafc; padding: 8px 12px; border-radius: 6px; border-left: 3px solid #047857;">
+            Pembayaran disetor melalui bank/pos persepsi menggunakan kode billing resmi SIMKAH (bukan tunai ke petugas KUA).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOMBOL TUTUP MENGAYUN -->
+  <div class="btn-container">
+      <button type="button" class="btn-tutup" onclick="tutupAtauKembali()">
+          ✕ Tutup Halaman Persyaratan
+      </button>
+  </div>
+
+  <!-- SCRIPT FILTER CEKLIS & TOMBOL TUTUP -->
+  <script>
+    function filterKuaDocs(kategori, tombolKlik) {
+      document.querySelectorAll('.kua-tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      if (tombolKlik) {
+        tombolKlik.classList.add('active');
+      }
+
+      document.querySelectorAll('.kua-item').forEach(function(item) {
+        const cat = item.getAttribute('data-cat');
+        if (kategori === 'all' || cat === kategori) {
+          item.style.setProperty('display', 'flex', 'important');
+        } else {
+          item.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+
+    function updateKuaProgress() {
+      const semua = document.querySelectorAll('.kua-item input[type="checkbox"]').length;
+      const tercentang = document.querySelectorAll('.kua-item input[type="checkbox"]:checked').length;
+      const teksProgress = document.getElementById('kua-progress-text');
+      if (teksProgress) {
+        teksProgress.innerText = '⏱️ ' + tercentang + ' dari ' + semua + ' Berkas Siap';
+      }
+    }
+
+    function tutupAtauKembali() {
+      window.close();
+      setTimeout(function() {
+        if (!window.closed) {
+          window.location.href = "index.html";
+        }
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
