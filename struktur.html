@@ -13,7 +13,7 @@
         }
 
         body {
-            background-color: #0b3d24; /* Hijau tua Kemenag */
+            background-color: #0b3d24;
             color: #ffffff;
             padding: 20px;
             display: flex;
@@ -40,12 +40,12 @@
         .container-bagan {
             background-color: #ffffff;
             border-radius: 15px;
-            padding: 30px 20px;
+            padding: 30px 25px;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1120px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
             position: relative;
-            overflow-x: auto; /* Agar bisa digeser jika layar terlalu sempit */
+            overflow-x: auto;
         }
 
         /* Kotak Info Pojok Kanan Atas */
@@ -77,7 +77,7 @@
             padding: 15px 12px;
             text-align: center;
             min-width: 155px;
-            max-width: 190px;
+            max-width: 185px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.15);
             position: relative;
             z-index: 2;
@@ -91,7 +91,7 @@
         }
 
         .card .jabatan {
-            background-color: #facc15; /* Kuning emas */
+            background-color: #facc15;
             color: #0b3d24;
             font-weight: 800;
             font-size: 10px;
@@ -101,69 +101,86 @@
             text-transform: uppercase;
         }
 
-        /* ================= GARIS PENGHUBUNG STRUKTUR ================= */
+        /* ================= STRUKTUR & GARIS SESUAI GAMBAR ================= */
         .tree {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            min-width: 850px; /* Menjaga susunan garis tetap rapi */
+            min-width: 960px; /* Menjaga presisi garis saat di layar kecil */
             margin: 0 auto;
         }
 
-        /* Level 1: Kepala Kantor */
-        .level-1 {
+        /* Bagian Atas: Kepala Kantor di Kiri & Tata Usaha di Tengah Kanan */
+        .top-section {
+            display: flex;
+            align-items: flex-start;
             position: relative;
-            padding-bottom: 25px;
         }
 
-        /* Garis vertikal turun dari Kepala Kantor ke bawah */
-        .level-1::after {
+        /* Kolom Kiri (Kepala Kantor + Garis Utama Lurus ke Bawah) */
+        .kepala-col {
+            width: 16%; /* Sejajar tepat di atas kotak pertama (AMANSYUR, S.Pd) */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .kepala-col .card {
+            width: 100%;
+            max-width: 170px;
+        }
+
+        /* Garis vertikal utama turun lurus dari Kepala Kantor ke garis horizontal bawah */
+        .main-vertical-line {
+            width: 3px;
+            height: 155px;
+            background-color: #0f4c2e;
+            position: relative;
+        }
+
+        /* Cabang Horizontal ke Kanan (Menuju Tata Usaha) */
+        .main-vertical-line::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 3px;
-            height: 25px;
+            top: 75px;
+            left: 3px;
+            width: 140px; /* Panjang garis ke kotak TU */
+            height: 3px;
             background-color: #0f4c2e;
-            transform: translateX(-50%);
         }
 
-        /* Level 2: Tata Usaha (Garis Koordinasi/Putus-putus) */
-        .level-2-wrapper {
-            position: relative;
+        /* Kelompok Tata Usaha di Samping Kanan Garis Utama */
+        .tu-section {
+            margin-top: 105px;
+            margin-left: 135px;
             display: flex;
-            justify-content: center;
-            gap: 20px;
+            align-items: center;
+            gap: 15px;
             border: 2px dashed #0f4c2e;
             border-radius: 12px;
-            padding: 15px 25px;
+            padding: 14px 20px;
             background-color: #f8fafc;
-            margin-bottom: 30px;
+            position: relative;
         }
 
-        /* Garis vertikal tembus di belakang kotak TU menuju Level 3 */
-        .level-2-wrapper::after {
-            content: '';
-            position: absolute;
-            bottom: -32px;
-            left: 50%;
-            width: 3px;
-            height: 32px;
+        /* Garis kecil penghubung antara TU I dan TU II */
+        .tu-connector {
+            width: 15px;
+            height: 3px;
             background-color: #0f4c2e;
-            transform: translateX(-50%);
         }
 
-        /* Level 3: Baris Fungsional & Pelaksana */
+        /* Bagian Bawah: 6 Kotak Fungsional & Pelaksana */
         .level-3 {
             display: flex;
             justify-content: space-between;
             gap: 12px;
             position: relative;
-            padding-top: 20px;
+            padding-top: 22px;
             width: 100%;
         }
 
-        /* Garis horizontal panjang di atas 6 kotak bawah */
+        /* Garis horizontal panjang tepat dari tengah kotak 1 ke tengah kotak 6 */
         .level-3::before {
             content: '';
             position: absolute;
@@ -178,17 +195,17 @@
             position: relative;
             display: flex;
             justify-content: center;
-            flex: 1;
+            width: 16%;
         }
 
         /* Garis vertikal kecil turun ke masing-masing 6 kotak */
         .level-3-item::before {
             content: '';
             position: absolute;
-            top: -20px;
+            top: -22px;
             left: 50%;
             width: 3px;
-            height: 20px;
+            height: 22px;
             background-color: #0f4c2e;
             transform: translateX(-50%);
         }
@@ -199,8 +216,6 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
         }
 
         .btn-tutup {
@@ -218,7 +233,6 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            text-decoration: none;
         }
 
         .btn-tutup:hover {
@@ -230,7 +244,6 @@
             transform: translateY(0);
         }
 
-        /* Responsif untuk layar HP */
         @media (max-width: 600px) {
             .btn-tutup {
                 width: 100%;
@@ -254,27 +267,32 @@
         </div>
 
         <div class="tree">
-            <!-- LEVEL 1: KEPALA KANTOR -->
-            <div class="level-1">
-                <div class="card">
-                    <div class="nama">NURDIN, S.Ag</div>
-                    <div class="jabatan">KEPALA KANTOR</div>
+            <!-- BAGIAN ATAS: KEPALA KANTOR DI KIRI & TATA USAHA DI KANAN -->
+            <div class="top-section">
+                <div class="kepala-col">
+                    <div class="card">
+                        <div class="nama">NURDIN, S.Ag</div>
+                        <div class="jabatan">KEPALA KANTOR</div>
+                    </div>
+                    <!-- Garis vertikal lurus + cabang ke kanan -->
+                    <div class="main-vertical-line"></div>
+                </div>
+
+                <!-- Kelompok Tata Usaha -->
+                <div class="tu-section">
+                    <div class="card">
+                        <div class="nama">YASTI, S.Sos.I</div>
+                        <div class="jabatan">PETUGAS TATA USAHA I</div>
+                    </div>
+                    <div class="tu-connector"></div>
+                    <div class="card">
+                        <div class="nama">FAHROJI</div>
+                        <div class="jabatan">PETUGAS TATA USAHA II</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- LEVEL 2: TATA USAHA -->
-            <div class="level-2-wrapper">
-                <div class="card">
-                    <div class="nama">YASTI, S.Sos.I</div>
-                    <div class="jabatan">PETUGAS TATA USAHA I</div>
-                </div>
-                <div class="card">
-                    <div class="nama">FAHROJI</div>
-                    <div class="jabatan">PETUGAS TATA USAHA II</div>
-                </div>
-            </div>
-
-            <!-- LEVEL 3: JABATAN FUNGSIONAL & PELAKSANA -->
+            <!-- BAGIAN BAWAH: 6 STAF -->
             <div class="level-3">
                 <div class="level-3-item">
                     <div class="card">
@@ -309,35 +327,3 @@
                 <div class="level-3-item">
                     <div class="card">
                         <div class="nama">ADMAH</div>
-                        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOMBOL TUTUP / KEMBALI YANG FLEKSIBEL -->
-    <div class="btn-container">
-        <button class="btn-tutup" onclick="tutupAtauKembali()">
-            ✕ Tutup Halaman Struktur
-        </button>
-    </div>
-
-    <script>
-        function tutupAtauKembali() {
-            // Mencoba menutup tab baru jika dibuka lewat target="_blank"
-            window.close();
-                        setTimeout(function() {
-                if (!window.closed) {
-                    window.location.href = "index.html";
-                }
-            }, 200);
-        }
-    </script>
-</body>
-</html>
-
-
-            // Jika browser memblokir window.close(), otomatis arahkan kembali ke halaman utama
-            setTimeout(function() {
-                if (!window.closed) {
