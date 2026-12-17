@@ -36,7 +36,6 @@
             color: #d1e7dd;
         }
 
-        /* Wadah Utama Putih */
         .container-bagan {
             background-color: #ffffff;
             border-radius: 15px;
@@ -48,7 +47,6 @@
             overflow-x: auto;
         }
 
-        /* Kotak Info Pojok Kanan Atas */
         .info-badge {
             border: 1px solid #cbd5e1;
             border-radius: 8px;
@@ -69,7 +67,6 @@
             }
         }
 
-        /* Desain Kotak Jabatan */
         .card {
             background-color: #0f4c2e;
             color: #ffffff;
@@ -100,25 +97,22 @@
             display: inline-block;
             text-transform: uppercase;
         }
-
-        /* ================= STRUKTUR & GARIS SESUAI GAMBAR ================= */
+        /* ================= STRUKTUR & GARIS PENGHUBUNG ================= */
         .tree {
             display: flex;
             flex-direction: column;
-            min-width: 960px; /* Menjaga presisi garis saat di layar kecil */
+            min-width: 960px;
             margin: 0 auto;
         }
 
-        /* Bagian Atas: Kepala Kantor di Kiri & Tata Usaha di Tengah Kanan */
         .top-section {
             display: flex;
             align-items: flex-start;
             position: relative;
         }
 
-        /* Kolom Kiri (Kepala Kantor + Garis Utama Lurus ke Bawah) */
         .kepala-col {
-            width: 16%; /* Sejajar tepat di atas kotak pertama (AMANSYUR, S.Pd) */
+            width: 16%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -130,26 +124,24 @@
             max-width: 170px;
         }
 
-        /* Garis vertikal utama turun lurus dari Kepala Kantor ke garis horizontal bawah */
         .main-vertical-line {
             width: 3px;
-            height: 155px;
+            height: 160px;
             background-color: #0f4c2e;
             position: relative;
         }
 
-        /* Cabang Horizontal ke Kanan (Menuju Tata Usaha) */
+        /* Garis cabang horizontal menyambung penuh ke kotak Tata Usaha */
         .main-vertical-line::after {
             content: '';
             position: absolute;
-            top: 75px;
+            top: 82px;
             left: 3px;
-            width: 140px; /* Panjang garis ke kotak TU */
+            width: 215px;
             height: 3px;
             background-color: #0f4c2e;
         }
 
-        /* Kelompok Tata Usaha di Samping Kanan Garis Utama */
         .tu-section {
             margin-top: 105px;
             margin-left: 135px;
@@ -163,14 +155,12 @@
             position: relative;
         }
 
-        /* Garis kecil penghubung antara TU I dan TU II */
         .tu-connector {
             width: 15px;
             height: 3px;
             background-color: #0f4c2e;
         }
 
-        /* Bagian Bawah: 6 Kotak Fungsional & Pelaksana */
         .level-3 {
             display: flex;
             justify-content: space-between;
@@ -180,7 +170,6 @@
             width: 100%;
         }
 
-        /* Garis horizontal panjang tepat dari tengah kotak 1 ke tengah kotak 6 */
         .level-3::before {
             content: '';
             position: absolute;
@@ -198,7 +187,6 @@
             width: 16%;
         }
 
-        /* Garis vertikal kecil turun ke masing-masing 6 kotak */
         .level-3-item::before {
             content: '';
             position: absolute;
@@ -210,9 +198,10 @@
             transform: translateX(-50%);
         }
 
-        /* ================= TOMBOL FLEKSIBEL ================= */
+        /* ================= TOMBOL FLEKSIBEL & HOVER KURSOR ================= */
         .btn-container {
-            margin-top: 25px;
+            margin-top: 28px;
+            margin-bottom: 10px;
             width: 100%;
             display: flex;
             justify-content: center;
@@ -221,14 +210,14 @@
         .btn-tutup {
             background-color: #facc15;
             color: #0b3d24;
-            border: none;
-            padding: 12px 28px;
+            border: 2px solid #facc15;
+            padding: 12px 30px;
             font-size: 14px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -236,12 +225,14 @@
         }
 
         .btn-tutup:hover {
-            background-color: #eab308;
-            transform: translateY(-2px);
+            background-color: #fde047;
+            border-color: #ffffff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.45);
         }
 
         .btn-tutup:active {
-            transform: translateY(0);
+            transform: translateY(0) scale(0.98);
         }
 
         @media (max-width: 600px) {
@@ -267,18 +258,15 @@
         </div>
 
         <div class="tree">
-            <!-- BAGIAN ATAS: KEPALA KANTOR DI KIRI & TATA USAHA DI KANAN -->
             <div class="top-section">
                 <div class="kepala-col">
                     <div class="card">
                         <div class="nama">NURDIN, S.Ag</div>
                         <div class="jabatan">KEPALA KANTOR</div>
                     </div>
-                    <!-- Garis vertikal lurus + cabang ke kanan -->
                     <div class="main-vertical-line"></div>
                 </div>
 
-                <!-- Kelompok Tata Usaha -->
                 <div class="tu-section">
                     <div class="card">
                         <div class="nama">YASTI, S.Sos.I</div>
@@ -292,7 +280,6 @@
                 </div>
             </div>
 
-            <!-- BAGIAN BAWAH: 6 STAF -->
             <div class="level-3">
                 <div class="level-3-item">
                     <div class="card">
@@ -327,3 +314,29 @@
                 <div class="level-3-item">
                     <div class="card">
                         <div class="nama">ADMAH</div>
+                        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button type="button" class="btn-tutup" onclick="tutupAtauKembali()">
+            ✕ Tutup Halaman Struktur
+        </button>
+    </div>
+
+    <script>
+        function tutupAtauKembali() {
+            window.close();
+            setTimeout(function() {
+                if (!window.closed) {
+                    window.location.href = "index.html";
+                }
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
