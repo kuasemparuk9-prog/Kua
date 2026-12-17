@@ -67,17 +67,29 @@
             }
         }
 
+        /* Desain Kotak Jabatan + Efek Fleksibel saat Disentuh Kursor */
         .card {
             background-color: #0f4c2e;
             color: #ffffff;
+            border: 2px solid transparent;
             border-radius: 10px;
             padding: 15px 12px;
             text-align: center;
             min-width: 155px;
             max-width: 185px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
             position: relative;
             z-index: 2;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.04);
+            background-color: #15663e;
+            border-color: #facc15;
+            box-shadow: 0 12px 22px rgba(11, 61, 36, 0.35);
+            z-index: 10;
         }
 
         .card .nama {
@@ -96,8 +108,13 @@
             border-radius: 20px;
             display: inline-block;
             text-transform: uppercase;
+            transition: background-color 0.25s ease;
         }
-        /* ================= STRUKTUR & GARIS PENGHUBUNG ================= */
+
+        .card:hover .jabatan {
+            background-color: #fde047;
+        }
+        /* ================= STRUKTUR & GARIS SESUAI GAMBAR ================= */
         .tree {
             display: flex;
             flex-direction: column;
@@ -111,8 +128,10 @@
             position: relative;
         }
 
+        /* Posisi Kepala Kantor sedikit ke kanan sehingga garis turun lurus di atas kotak ke-2 */
         .kepala-col {
-            width: 16%;
+            width: 32%;
+            padding-left: 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -120,31 +139,33 @@
         }
 
         .kepala-col .card {
-            width: 100%;
-            max-width: 170px;
+            width: 210px;
+            max-width: 210px;
         }
 
+        /* Garis vertikal utama turun lurus dari Kepala Kantor ke garis horizontal bawah */
         .main-vertical-line {
             width: 3px;
-            height: 160px;
+            height: 165px;
             background-color: #0f4c2e;
             position: relative;
+            margin-left: 145px; /* Posisi tepat di atas kotak ke-2 (H. HAIRONI) */
         }
 
-        /* Garis cabang horizontal menyambung penuh ke kotak Tata Usaha */
+        /* Cabang horizontal menyamping ke kotak Tata Usaha */
         .main-vertical-line::after {
             content: '';
             position: absolute;
-            top: 82px;
+            top: 85px;
             left: 3px;
-            width: 215px;
+            width: 135px;
             height: 3px;
             background-color: #0f4c2e;
         }
 
         .tu-section {
             margin-top: 105px;
-            margin-left: 135px;
+            margin-left: 60px;
             display: flex;
             align-items: center;
             gap: 15px;
@@ -161,6 +182,7 @@
             background-color: #0f4c2e;
         }
 
+        /* Bagian Bawah: 6 Kotak Fungsional & Pelaksana */
         .level-3 {
             display: flex;
             justify-content: space-between;
@@ -198,7 +220,7 @@
             transform: translateX(-50%);
         }
 
-        /* ================= TOMBOL FLEKSIBEL & HOVER KURSOR ================= */
+        /* ================= TOMBOL TUTUP FLEKSIBEL ================= */
         .btn-container {
             margin-top: 28px;
             margin-bottom: 10px;
