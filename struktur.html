@@ -1,115 +1,333 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Struktur Organisasi - KUA Kecamatan Semparuk</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #14532d; color: #1f2937; padding: 30px 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-    .header-title { text-align: center; color: #ffffff; margin-bottom: 24px; }
-    .header-title h1 { font-size: 26px; margin-bottom: 6px; }
-    .header-title p { font-size: 14px; color: #d1fae5; }
-    
-    .card-container { background: #ffffff; width: 100%; max-width: 1100px; border-radius: 16px; padding: 30px 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); position: relative; }
-    
-    /* Kotak Stempel Judul PMA di Kanan Atas */
-    .info-box { position: absolute; top: 25px; right: 25px; border: 1px solid #d1d5db; border-radius: 10px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; background: #f9fafb; }
-    .info-box-text { text-align: center; }
-    .info-box-text h4 { font-size: 12px; color: #111827; font-weight: 700; line-height: 1.4; }
-    .info-box-text span { font-size: 11px; color: #4b5563; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Organisasi - KUA Kecamatan Semparuk</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    /* Desain Kotak Jabatan */
-    .box { background-color: #14532d; color: #ffffff; border-radius: 10px; padding: 14px 16px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-    .box .nama { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
-    .box .jabatan { background-color: #facc15; color: #111827; font-size: 10px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-block; }
+        body {
+            background-color: #0b3d24; /* Hijau tua Kemenag */
+            color: #ffffff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    /* Baris 1: Kepala Kantor */
-    .level-1 { display: flex; justify-content: flex-start; margin-bottom: 20px; }
-    .level-1 .box { min-width: 240px; padding: 18px 24px; }
-    
-    /* Baris 2: Petugas Tata Usaha */
-    .level-2-wrapper { display: flex; justify-content: center; margin-bottom: 25px; }
-    .level-2 { border: 1.5px dashed #16a34a; border-radius: 12px; padding: 15px 20px; display: flex; gap: 18px; background: #f0fdf4; flex-wrap: wrap; justify-content: center; }
-    .level-2 .box { min-width: 190px; }
-    
-    /* Baris 3: 6 Staf Pelaksana */
-    .level-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; border-top: 2px solid #14532d; padding-top: 20px; }
+        .header-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
 
-    /* Tombol Tutup Tab */
-    .btn-tutup { margin-top: 25px; background: #facc15; color: #111827; border: none; font-weight: 700; padding: 10px 24px; border-radius: 8px; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; }
-    .btn-tutup:hover { background: #eab308; }
+        .header-title h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
 
-    @media (max-width: 768px) {
-      .info-box { position: static; margin-bottom: 20px; justify-content: center; }
-      .level-1 { justify-content: center; }
-    }
-  </style>
+        .header-title p {
+            font-size: 13px;
+            color: #d1e7dd;
+        }
+
+        /* Wadah Utama Putih */
+        .container-bagan {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 1100px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow-x: auto; /* Agar bisa digeser jika layar terlalu sempit */
+        }
+
+        /* Kotak Info Pojok Kanan Atas */
+        .info-badge {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 15px;
+            text-align: center;
+            color: #1e293b;
+            font-size: 11px;
+            max-width: 220px;
+            margin: 0 auto 20px auto;
+        }
+
+        @media (min-width: 768px) {
+            .info-badge {
+                position: absolute;
+                top: 25px;
+                right: 25px;
+                margin: 0;
+            }
+        }
+
+        /* Desain Kotak Jabatan */
+        .card {
+            background-color: #0f4c2e;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 15px 12px;
+            text-align: center;
+            min-width: 155px;
+            max-width: 190px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .card .nama {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .card .jabatan {
+            background-color: #facc15; /* Kuning emas */
+            color: #0b3d24;
+            font-weight: 800;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        /* ================= GARIS PENGHUBUNG STRUKTUR ================= */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 850px; /* Menjaga susunan garis tetap rapi */
+            margin: 0 auto;
+        }
+
+        /* Level 1: Kepala Kantor */
+        .level-1 {
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        /* Garis vertikal turun dari Kepala Kantor ke bawah */
+        .level-1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 25px;
+            background-color: #0f4c2e;
+            transform: translateX(-50%);
+        }
+
+        /* Level 2: Tata Usaha (Garis Koordinasi/Putus-putus) */
+        .level-2-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border: 2px dashed #0f4c2e;
+            border-radius: 12px;
+            padding: 15px 25px;
+            background-color: #f8fafc;
+            margin-bottom: 30px;
+        }
+
+        /* Garis vertikal tembus di belakang kotak TU menuju Level 3 */
+        .level-2-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -32px;
+            left: 50%;
+            width: 3px;
+            height: 32px;
+            background-color: #0f4c2e;
+            transform: translateX(-50%);
+        }
+
+        /* Level 3: Baris Fungsional & Pelaksana */
+        .level-3 {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        /* Garis horizontal panjang di atas 6 kotak bawah */
+        .level-3::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 3px;
+            background-color: #0f4c2e;
+        }
+
+        .level-3-item {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        /* Garis vertikal kecil turun ke masing-masing 6 kotak */
+        .level-3-item::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 3px;
+            height: 20px;
+            background-color: #0f4c2e;
+            transform: translateX(-50%);
+        }
+
+        /* ================= TOMBOL FLEKSIBEL ================= */
+        .btn-container {
+            margin-top: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-tutup {
+            background-color: #facc15;
+            color: #0b3d24;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-tutup:hover {
+            background-color: #eab308;
+            transform: translateY(-2px);
+        }
+
+        .btn-tutup:active {
+            transform: translateY(0);
+        }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 600px) {
+            .btn-tutup {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="header-title">
-    <h1>Struktur Organisasi KUA Kecamatan Semparuk</h1>
-    <p>Berdasarkan Peraturan Menteri Agama (PMA) RI Nomor 24 Tahun 2024</p>
-  </div>
-
-  <div class="card-container">
-    <div class="info-box">
-      <div class="info-box-text">
-        <h4>STRUKTUR ORGANISASI<br>KUA KECAMATAN SEMPARUK</h4>
-        <span>PMA RI NO. 24 TAHUN 2024</span>
-      </div>
+    <div class="header-title">
+        <h1>Struktur Organisasi KUA Kecamatan Semparuk</h1>
+        <p>Berdasarkan Peraturan Menteri Agama (PMA) RI Nomor 24 Tahun 2024</p>
     </div>
 
-    <div class="level-1">
-      <div class="box">
-        <div class="nama">NURDIN, S.Ag</div>
-        <div class="jabatan">KEPALA KANTOR</div>
-      </div>
-    </div>
-
-    <div class="level-2-wrapper">
-      <div class="level-2">
-        <div class="box">
-          <div class="nama">YASTI, S.Sos.I</div>
-          <div class="jabatan">PETUGAS TATA USAHA I</div>
+    <div class="container-bagan">
+        <div class="info-badge">
+            <strong>STRUKTUR ORGANISASI</strong><br>
+            KUA KECAMATAN SEMPARUK<br>
+            <span style="color: #64748b;">PMA RI NO. 24 TAHUN 2024</span>
         </div>
-        <div class="box">
-          <div class="nama">FAHROJI</div>
-          <div class="jabatan">PETUGAS TATA USAHA II</div>
+
+        <div class="tree">
+            <!-- LEVEL 1: KEPALA KANTOR -->
+            <div class="level-1">
+                <div class="card">
+                    <div class="nama">NURDIN, S.Ag</div>
+                    <div class="jabatan">KEPALA KANTOR</div>
+                </div>
+            </div>
+
+            <!-- LEVEL 2: TATA USAHA -->
+            <div class="level-2-wrapper">
+                <div class="card">
+                    <div class="nama">YASTI, S.Sos.I</div>
+                    <div class="jabatan">PETUGAS TATA USAHA I</div>
+                </div>
+                <div class="card">
+                    <div class="nama">FAHROJI</div>
+                    <div class="jabatan">PETUGAS TATA USAHA II</div>
+                </div>
+            </div>
+
+            <!-- LEVEL 3: JABATAN FUNGSIONAL & PELAKSANA -->
+            <div class="level-3">
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">AMANSYUR, S.Pd</div>
+                        <div class="jabatan">PENYULUH</div>
+                    </div>
+                </div>
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">H. HAIRONI</div>
+                        <div class="jabatan">PENGADMINISTRASI</div>
+                    </div>
+                </div>
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">ARIYADI</div>
+                        <div class="jabatan">PENGADMINISTRASI</div>
+                    </div>
+                </div>
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">H. BULYAN</div>
+                        <div class="jabatan">PENGADMINISTRASI</div>
+                    </div>
+                </div>
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">RUSMITA</div>
+                        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
+                    </div>
+                </div>
+                <div class="level-3-item">
+                    <div class="card">
+                        <div class="nama">ADMAH</div>
+                        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
 
-    <div class="level-3">
-      <div class="box">
-        <div class="nama">AMANSYUR, S.Pd</div>
-        <div class="jabatan">PENYULUH</div>
-      </div>
-      <div class="box">
-        <div class="nama">H. HAIRONI</div>
-        <div class="jabatan">PENGADMINISTRASI</div>
-      </div>
-      <div class="box">
-        <div class="nama">ARIYADI</div>
-        <div class="jabatan">PENGADMINISTRASI</div>
-      </div>
-      <div class="box">
-        <div class="nama">H. BULYAN</div>
-        <div class="jabatan">PENGADMINISTRASI</div>
-      </div>
-      <div class="box">
-        <div class="nama">RUSMITA</div>
-        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
-      </div>
-      <div class="box">
-        <div class="nama">ADMAH</div>
-        <div class="jabatan">PENGELOLA UMUM OPERASIONAL</div>
-      </div>
+    <!-- TOMBOL TUTUP / KEMBALI YANG FLEKSIBEL -->
+    <div class="btn-container">
+        <button class="btn-tutup" onclick="tutupAtauKembali()">
+            ✕ Tutup Halaman Struktur
+        </button>
     </div>
-  </div>
 
-  <a href="javascript:window.close()" class="btn-tutup">✕ Tutup Halaman Struktur</a>
+    <script>
+        function tutupAtauKembali() {
+            // Mencoba menutup tab baru jika dibuka lewat target="_blank"
+            window.close();
 
-</body>
-</html>
+            // Jika browser memblokir window.close(), otomatis arahkan kembali ke halaman utama
+            setTimeout(function() {
+                if (!window.closed) {
