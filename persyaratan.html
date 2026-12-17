@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persyaratan Layanan - KUA Kecamatan Semparuk</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b3d24;
+            color: #ffffff;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 25px;
+            max-width: 800px;
+        }
+
+        .header-title h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .header-title p {
+            font-size: 14px;
+            color: #d1e7dd;
+        }
+
+        .container-syarat {
+            background-color: #ffffff;
+            color: #1e293b;
+            border-radius: 15px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 1050px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .grid-layanan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .card-syarat {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 5px solid #0f4c2e;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card-syarat:hover {
+            transform: translateY(-5px);
+            border-color: #facc15;
+            box-shadow: 0 10px 20px rgba(11, 61, 36, 0.15);
+        }
+
+        .badge-kategori {
+            background-color: #0f4c2e;
+            color: #facc15;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-syarat h2 {
+            font-size: 17px;
+            color: #0b3d24;
+            margin-bottom: 12px;
+        }
+
+        .card-syarat ul {
+            padding-left: 18px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
+        }
+
+        .card-syarat ul li {
+            margin-bottom: 6px;
+        }
+
+        .catatan-biaya {
+            margin-top: 25px;
+            background-color: #fefce8;
+            border-left: 5px solid #eab308;
+            padding: 15px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: #713f12;
+        }
+
+        /* Tombol Tutup dengan Efek Ayun */
+        .btn-container {
+            margin-top: 28px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-tutup {
+            background-color: #facc15;
+            color: #0b3d24;
+            border: 2px solid #facc15;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        @keyframes ayun {
+            0%   { transform: rotate(0deg) scale(1.04); }
+            25%  { transform: rotate(-3deg) scale(1.04); }
+            50%  { transform: rotate(3deg) scale(1.04); }
+            75%  { transform: rotate(-2deg) scale(1.04); }
+            100% { transform: rotate(0deg) scale(1.04); }
+        }
+
+        .btn-tutup:hover {
+            background-color: #fde047;
+            border-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.45);
+            animation: ayun 0.55s ease-in-out;
+        }
+
+        @media (max-width: 600px) {
+            .btn-tutup {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">
+        <h1>Persyaratan Layanan KUA Kecamatan Semparuk</h1>
+        <p>Panduan Kelengkapan Berkas Administrasi Nikah, Rujuk, Wakaf, dan Keagamaan</p>
+    </div>
+
+    <div class="container-syarat">
+        <div class="grid-layanan">
+            <!-- Kartu 1: Pendaftaran Nikah -->
+            <div class="card-syarat">
+                <span class="badge-kategori">Layanan Utama</span>
+                <h2>Pendaftaran Nikah (N1 – N4)</h2>
+                <ul>
+                    <li>Surat Pengantar Nikah dari Desa/Kelurahan (Model N1).</li>
+                    <li>Surat Permohonan Kehendak Nikah (Model N2) & Persetujuan Mempelai (Model N4).</li>
+                    <li>Fotokopi KTP, Kartu Keluarga (KK), dan Akta Kelahiran / Ijazah Terakhir.</li>
+                    <li>Fotokopi KTP Orang Tua & Wali Nikah serta 2 Orang Saksi.</li>
+                    <li>Pas Foto latar biru ukuran 2x3 (4 lembar) dan 4x6 (2 lembar).</li>
+                    <li>Surat Rekomendasi Nikah (Numpang Nikah) jika calon berasal dari luar Kecamatan Semparuk.</li>
+                    <li>Akta Cerai asli (bagi janda/duda cerai) atau Akta Kematian (bagi cerai mati).</li>
+                </ul>
+            </div>
+
+            <!-- Kartu 2: Akta Ikrar Wakaf -->
+            <div class="card-syarat">
+                <span class="badge-kategori">Zakat & Wakaf</span>
+                <h2>Pembuatan Akta Ikrar Wakaf (AIW)</h2>
+                <ul>
+                    <li>Fotokopi KTP Wakif (pemberi wakaf) dan Nadzir (pengelola wakaf).</li>
+                    <li>Fotokopi KTP 2 Orang Saksi ikrar wakaf.</li>
+                    <li>Sertifikat Tanah asli atau Surat Keterangan Tanah (SKT) / Sporadik yang sah.</li>
+                    <li>Surat Keterangan Kepala Desa bahwa tanah tidak dalam sengketa.</li>
+                    <li>SK Pengesahan Nadzir dari Badan Wakaf Indonesia (BWI) atau lembaga berwenang.</li>
+                </ul>
+            </div>
+
+            <!-- Kartu 3: Layanan Muallaf & Konsultasi -->
+            <div class="card-syarat">
+                <span class="badge-kategori">Bimbingan & Keagamaan</span>
+                <h2>Ikrar Syahadat (Muallaf) & Duplikat</h2>
+                <ul>
+                    <li><strong>Layanan Muallaf:</strong> Fotokopi KTP/KK, Pas Foto 3x4 (2 lembar), serta menghadirkan 2 orang saksi.</li>
+                    <li><strong>Duplikat Buku Nikah:</strong> Surat Keterangan Kehilangan dari Kepolisian, fotokopi KTP, KK, dan fotokopi Buku Nikah lama (jika ada).</li>
+                    <li><strong>Legalisir Buku Nikah:</strong> Membawa Buku Nikah asli beserta fotokopi yang akan dilegalisir.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="catatan-biaya">
+            <strong>Informasi Penting:</strong> Pendaftaran nikah dilakukan paling lambat <strong>10 hari kerja</strong> sebelum akad nikah. Pelaksanaan nikah di Balai KUA pada hari dan jam kerja adalah <strong>Rp 0 (GRATIS)</strong>.
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button type="button" class="btn-tutup" onclick="tutupAtauKembali()">
+            ✕ Tutup Halaman Persyaratan
+        </button>
+    </div>
+
+    <script>
+        function tutupAtauKembali() {
+            window.close();
+            setTimeout(function() {
+                if (!window.closed) {
+                    window.location.href = "index.html";
+                }
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
