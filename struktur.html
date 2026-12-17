@@ -327,6 +327,16 @@
         function tutupAtauKembali() {
             // Mencoba menutup tab baru jika dibuka lewat target="_blank"
             window.close();
+                        setTimeout(function() {
+                if (!window.closed) {
+                    window.location.href = "index.html";
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>
+
 
             // Jika browser memblokir window.close(), otomatis arahkan kembali ke halaman utama
             setTimeout(function() {
