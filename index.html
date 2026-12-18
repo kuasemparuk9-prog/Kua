@@ -1885,7 +1885,7 @@ n-btn span.arrow {
             <h4>Layanan Wakaf &amp; Kemasjidan</h4>
             <p>Pembuatan Akta Ikrar Wakaf (AIW), konsultasi tanah wakaf, serta pendataan rumah ibadah dan arah kiblat.</p>
           </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
+         <div style="display: flex; flex-direction: column; gap: 10px;">
     <button type="button" onclick="bukaModalAIW()" class="kua-layanan-btn" style="width: 100%; cursor: pointer; text-align: left; font-family: inherit;">
       <span>Lihat Syarat &amp; Prosedur AIW</span>
       <span class="arrow">→</span>
@@ -3691,8 +3691,9 @@ n-btn span.arrow {
 <!-- POP-UP PERSYARATAN AIW -->
 <style>
   .aiw-tab-bar { display: flex; gap: 8px; padding: 12px 24px; background: #f0fdf4; border-bottom: 1px solid #dcfce7; overflow-x: auto; }
-  .aiw-tab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #bbf7d0; background: #fff; color: #165B33; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .aiw-tab-btn.active { background: #165B33; color: #fff; border-color: #165B33; }
+  .aiw-tab-btn { padding: 8px 14px !important; border-radius: 999px !important; border: 1px solid #165B33 !important; background: #ffffff !important; color: #165B33 !important; font-size: 0.85rem !important; font-weight: 600 !important; cursor: pointer !important; white-space: nowrap !important; }
+  .aiw-tab-btn:hover { background: #dcfce7 !important; color: #165B33 !important; }
+  .aiw-tab-btn.active { background: #165B33 !important; color: #ffffff !important; border-color: #165B33 !important; }
   .aiw-panel { display: none; }
   .aiw-panel.active { display: block; }
   .aiw-check-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 10px; cursor: pointer; }
@@ -3709,7 +3710,7 @@ n-btn span.arrow {
     <div style="background: #165B33; color: #fff; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between;">
       <div>
         <h3 style="margin: 0; font-size: 1.1rem; font-weight: 700;">Syarat &amp; Prosedur Akta Ikrar Wakaf (AIW)</h3>
-        <span style="font-size: 0.8rem; opacity: 0.9;">KUA Kecamatan Semparuk • Kepdirjen Bimas Islam No. 564/2022</span>
+        <span style="font-size: 0.8rem; color: #d1fae5 !important;">KUA Kecamatan Semparuk • Kepdirjen Bimas Islam No. 564/2022</span>
       </div>
       <button type="button" onclick="tutupModalAIW(event, true)" style="background: rgba(255,255,255,0.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;">&times;</button>
     </div>
