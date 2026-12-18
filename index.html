@@ -3688,5 +3688,84 @@ n-btn span.arrow {
     <span>Hubungi KUA Semparuk</span>
   </button>
 </div>
+  <!-- MODAL POP-UP PERSYARATAN AIW -->
+<div id="modal-aiw" onclick="tutupModalAIW(event)" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(3px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #ffffff; width: 100%; max-width: 780px; max-height: 88vh; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden; font-family: inherit;">
+    
+    <!-- Header Pop-up -->
+    <div style="background: #165B33; color: #ffffff; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">Persyaratan Pembuatan Akta Ikrar Wakaf (AIW)</h3>
+        <span style="font-size: 0.82rem; opacity: 0.9;">KUA Kecamatan Semparuk — Kepdirjen Bimas Islam No. 564 Tahun 2022</span>
+      </div>
+      <button type="button" onclick="tutupModalAIW(event, true)" style="background: rgba(255,255,255,0.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+    </div>
+
+    <!-- Isi Pop-up (Bisa di-scroll) -->
+    <div style="padding: 22px 24px; overflow-y: auto; line-height: 1.6; color: #1f2937; font-size: 0.94rem;">
+      
+      <div style="background: #ecfdf5; border-left: 4px solid #165B33; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px;">
+        <strong>Catatan e-AIW (SIWAK):</strong> Bawa seluruh <strong>dokumen asli</strong> (untuk verifikasi PPAIW) beserta <strong>fotokopi rangkap</strong> dan <strong>hasil scan (PDF/JPG)</strong>.
+      </div>
+
+      <h4 style="color: #165B33; margin: 16px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">1. Persyaratan Wakif (Pihak yang Mewakafkan)</h4>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li><strong>Wakif Perseorangan:</strong> KTP asli &amp; fotokopi, serta Kartu Keluarga (KK).</li>
+        <li><strong>Persetujuan Pasangan:</strong> Surat persetujuan tertulis dari suami/istri bermeterai Rp10.000 (jika harta bersama).</li>
+        <li><strong>Wakif Tanah Waris / Bersama:</strong> Surat Pernyataan Wakaf Bersama, KTP perwakilan, serta Surat Keterangan Waris / KK ahli waris.</li>
+        <li><strong>Wakif Organisasi / Badan Hukum:</strong> KTP pimpinan/perwakilan, SK Pengesahan Badan Hukum / SKT, SK Pengurus aktif, dan Surat Kuasa bermeterai (jika diwakilkan).</li>
+        <li><strong>Surat Pernyataan Tidak Sengketa:</strong> Bermeterai Rp10.000, ditandatangani Wakif, 2 saksi, dan diketahui oleh <strong>Kepala Desa setempat</strong>.</li>
+      </ul>
+
+      <h4 style="color: #165B33; margin: 18px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">2. Persyaratan Nazhir (Pengelola Harta Wakaf)</h4>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li><strong>Nazhir Perseorangan:</strong> KTP &amp; KK minimal <strong>3 orang pengurus</strong> (Ketua, Sekretaris, Bendahara) yang beragama Islam dan berdomisili di Kecamatan Semparuk.</li>
+        <li><strong>Nazhir Organisasi / Badan Hukum:</strong> KTP pengurus, Akta Notaris pendirian, AD/ART, SK susunan pengurus berlaku, dan daftar program kerja.</li>
+        <li><strong>Dokumen Kesediaan:</strong> Surat pernyataan kesediaan menjadi Nazhir dan surat pernyataan bersedia diaudit (bermeterai Rp10.000).</li>
+      </ul>
+
+      <h4 style="color: #165B33; margin: 18px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">3. Persyaratan Saksi Ikrar Wakaf</h4>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>KTP asli dan fotokopi dari <strong>2 orang saksi</strong> (dewasa, beragama Islam, berakal sehat, dan tidak terhalang hukum).</li>
+      </ul>
+
+      <h4 style="color: #165B33; margin: 18px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">4. Persyaratan Harta Benda Wakaf (Tanah)</h4>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li><strong>Bukti Kepemilikan Sah (Asli):</strong> Sertifikat Hak Milik (SHM) atau alas hak sah lainnya (SKT / Surat Keterangan Tanah / AJB / Surat Waris jika belum balik nama).</li>
+        <li><strong>Surat Keterangan Kepala Desa:</strong> Surat keterangan kebenaran kepemilikan dan kondisi fisik tanah dari Kantor Desa setempat.</li>
+        <li><strong>Kelengkapan Tambahan:</strong> Meterai Rp10.000 secukupnya serta titik koordinat &amp; foto lokasi (diambil saat survei bersama petugas KUA).</li>
+      </ul>
+
+      <h4 style="color: #165B33; margin: 18px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Alur Singkat Pelayanan di KUA Semparuk</h4>
+      <ol style="margin: 0; padding-left: 20px;">
+        <li><strong>Konsultasi &amp; Cek Berkas:</strong> Pemohon membawa dokumen fisik ke KUA Semparuk untuk diverifikasi operator SIWAK.</li>
+        <li><strong>Survei Lokasi:</strong> Petugas KUA meninjau lokasi tanah untuk memastikan batas tanah dan mengambil titik koordinat.</li>
+        <li><strong>Pengesahan Nazhir &amp; Majelis Ikrar:</strong> Penerbitan SK Nazhir dan pembacaan Ikrar Wakaf di hadapan Kepala KUA (PPAIW), Nazhir, dan 2 saksi.</li>
+        <li><strong>Penerbitan AIW &amp; Pengantar BPN:</strong> KUA menerbitkan AIW dan membantu berkas pendaftaran sertifikat tanah wakaf ke Kantor Pertanahan (ATR/BPN) Kabupaten Sambas.</li>
+      </ol>
+    </div>
+
+    <!-- Footer Pop-up -->
+    <div style="padding: 12px 24px; background: #f9fafb; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end;">
+      <button type="button" onclick="tutupModalAIW(event, true)" style="background: #165B33; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">Tutup Panduan</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function bukaModalAIW() {
+    document.getElementById('modal-aiw').style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // Kunci scroll halaman belakang
+  }
+
+  function tutupModalAIW(event, paksaTutup = false) {
+    if (paksaTutup || event.target.id === 'modal-aiw') {
+      document.getElementById('modal-aiw').style.display = 'none';
+      document.body.style.overflow = ''; // Kembalikan scroll halaman
+    }
+  }
+</script>
+
 </body>
 </html>
