@@ -1190,7 +1190,6 @@
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
- <style>
   /* 1. Memunculkan Judul & Subjudul Agenda Kegiatan */
   section:has(.table-wrapper) h2,
   section:has(.table-wrapper) h3,
@@ -1291,6 +1290,44 @@
   color: #047857 !important;
   -webkit-text-fill-color: #047857 !important;
 }
+  /* Dropdown Menu Daftar Nikah */
+.dropdown-nikah .submenu-nikah {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  min-width: 245px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 8px 0;
+  list-style: none;
+  z-index: 9999;
+  border: 1px solid #e2e8f0;
+}
+
+.dropdown-nikah:hover .submenu-nikah,
+.dropdown-nikah .submenu-nikah.show {
+  display: block;
+}
+
+.dropdown-nikah .submenu-nikah li a {
+  display: block;
+  padding: 10px 16px;
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.dropdown-nikah .submenu-nikah li a:hover {
+  background: #f0fdf4;
+  color: #047857 !important;
+  -webkit-text-fill-color: #047857 !important;
+}
+  
 </style>
 
 <script>
