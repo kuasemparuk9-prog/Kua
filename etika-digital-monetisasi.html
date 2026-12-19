@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etika Digital &amp; Monetisasi Media Sosial - Wawasan Syariat KUA Kecamatan Semparuk</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f5;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .kua-navbar {
+      background-color: #004d26;
+      color: #ffffff;
+      padding: 16px 24px;
+      border-bottom: 3px solid #eab308;
+    }
+    .kua-navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .kua-brand-sub { font-size: 12px; color: #fde047; font-weight: 500; letter-spacing: 0.3px; }
+    .kua-brand-title { font-size: 18px; font-weight: 800; color: #ffffff; margin-top: 2px; }
+    .kua-btn-beranda {
+      display: inline-flex; align-items: center; gap: 6px;
+      background-color: #ffffff; color: #004d26; text-decoration: none;
+      padding: 9px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+      transition: all 0.25s ease; white-space: nowrap;
+    }
+    .kua-btn-beranda:hover { background-color: #eab308; color: #003319; }
+    .kua-page-hero { text-align: center; padding: 36px 20px 28px; max-width: 880px; margin: 0 auto; }
+    .kua-hero-tag {
+      display: inline-block; background: #e6f2ec; color: #006633;
+      padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+      margin-bottom: 10px; border: 1px solid #cce5d8;
+    }
+    .kua-page-hero h1 { font-size: 24px; font-weight: 800; color: #004d26; margin-bottom: 8px; line-height: 1.35; }
+    .kua-page-hero p { font-size: 14.5px; color: #475569; }
+    .kua-container { max-width: 1180px; margin: 0 auto 44px; padding: 0 20px; }
+    .kua-grid-panduan { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .kua-card-hijau, .kua-card-emas {
+      background: #ffffff; border-radius: 16px; padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kua-card-hijau { border-top: 4px solid #006633; }
+    .kua-card-emas { border-top: 4px solid #eab308; }
+    .kua-badge-hijau, .kua-badge-emas {
+      display: inline-block; padding: 4px 12px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 12px;
+    }
+    .kua-badge-hijau { background: #e6f2ec; color: #006633; }
+    .kua-badge-emas { background: #fef9c3; color: #854d0e; }
+    .kua-card-hijau h3 { font-size: 19px; color: #004d26; margin-bottom: 16px; line-height: 1.35; }
+    .kua-card-emas h3 { font-size: 19px; color: #713f12; margin-bottom: 16px; line-height: 1.35; }
+    .kua-alert-box {
+      background: #fefce8; border: 1px solid #fef08a; border-left: 4px solid #eab308;
+      padding: 14px 16px; border-radius: 8px; font-size: 13.5px; color: #422006; margin-bottom: 18px;
+    }
+    .kua-step-list { list-style: none; margin-bottom: 20px; }
+    .kua-step-list li { position: relative; padding-left: 34px; margin-bottom: 14px; font-size: 13.5px; color: #334155; }
+    .kua-step-num {
+      position: absolute; left: 0; top: 2px; width: 23px; height: 23px;
+      background: #006633; color: #ffffff; border-radius: 50%; font-size: 12px;
+      font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .kua-box-hijau, .kua-box-netral, .kua-box-peringatan {
+      padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 13.5px;
+    }
+    .kua-box-hijau { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .kua-box-hijau h4 { color: #004d26; font-size: 14.5px; margin-bottom: 8px; }
+    .kua-box-netral { background: #f8fafc; border: 1px solid #cbd5e1; }
+    .kua-box-netral h4 { color: #0f172a; font-size: 14.5px; margin-bottom: 8px; }
+    .kua-box-peringatan { background: #fff1f2; border: 1px solid #fecdd3; }
+    .kua-box-peringatan h4 { color: #9f1239; font-size: 14.5px; margin-bottom: 8px; }
+    .kua-box-hijau ul, .kua-box-netral ul, .kua-box-peringatan ul { padding-left: 18px; }
+    .kua-box-hijau li, .kua-box-netral li, .kua-box-peringatan li { margin-bottom: 8px; color: #334155; }
+    .dalil-arab {
+      display: block; font-family: 'Amiri', serif; font-size: 21px; line-height: 1.95;
+      text-align: right; direction: rtl; background: #ffffff; padding: 10px 14px;
+      border-radius: 8px; border: 1px solid #e2e8f0; margin: 8px 0; color: #0f172a;
+    }
+    .dalil-arti { display: block; font-size: 13px; color: #475569; font-style: italic; margin-bottom: 4px; }
+    .kua-btn-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+    }
+    .kua-btn-aksi {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 12px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; transition: all 0.25s ease;
+    }
+    .btn-hijau { background: #e6f2ec; color: #006633; border: 1px solid #cce5d8; }
+    .btn-hijau:hover { background: #006633; color: #ffffff; }
+    .btn-hijau-tua { background: #004d26; color: #ffffff; border: 1px solid #004d26; }
+    .btn-hijau-tua:hover { background: #003319; color: #fde047; }
+    .btn-emas { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .btn-emas:hover { background: #eab308; color: #003319; }
+    .kua-footer-note {
+      margin-top: 28px; background: #ffffff; border: 1px solid #cce5d8;
+      border-left: 5px solid #006633; padding: 16px 20px; border-radius: 12px;
+      text-align: center; font-weight: 600; color: #004d26; font-size: 14px;
+    }
+    .kua-bottom-footer {
+      background: #003319; color: #a7f3d0; text-align: center;
+      padding: 18px 20px; font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      .kua-grid-panduan, .kua-btn-grid { grid-template-columns: 1fr; }
+      .kua-navbar-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="kua-navbar">
+    <div class="kua-navbar-inner">
+      <div>
+        <div class="kua-brand-sub">Wawasan Syariat &bull; KUA Kecamatan Semparuk</div>
+        <div class="kua-brand-title">3. Etika Digital &amp; Monetisasi Media Sosial</div>
+      </div>
+      <a href="index.html" class="kua-btn-beranda">&larr; Kembali ke Beranda</a>
+    </div>
+  </header>
+  <section class="kua-page-hero">
+    <span class="kua-hero-tag">Pedoman Syariat, Kode Etik &amp; Regulasi Digital</span>
+    <h1>Pedoman Etika Publikasi Akad Nikah &amp; Monetisasi Media Sosial bagi ASN &amp; Penyuluh Agama</h1>
+    <p>Menjaga kesakralan prosesi pernikahan, kehormatan keluarga, pelindungan data pribadi warga, serta marwah profesi aparatur Kementerian Agama di ruang digital.</p>
+  </section>
+
+  <div class="kua-container">
+    <div class="kua-grid-panduan">
+      
+      <!-- KARTU KIRI: ETIKA PUBLIKASI AKAD NIKAH -->
+      <div class="kua-card-hijau">
+        <div>
+          <span class="kua-badge-hijau">Adab Publikasi &amp; Privasi</span>
+          <h3>5 Prinsip Syariat &amp; Hukum dalam Publikasi Momen Akad Nikah</h3>
+          
+          <div class="kua-alert-box">
+            <strong>Kaidah Utama Ruang Digital:</strong><br>
+            Akad nikah adalah perjanjian agung (<em>Mitsaqan Ghalizha</em>), bukan sekadar bahan hiburan atau tontonan viral. Setiap dokumentasi layanan KUA wajib menjunjung tinggi izin, adab, dan kerahasiaan data warga.
+          </div>
+
+          <ul class="kua-step-list">
+            <li>
+              <span class="kua-step-num">1</span>
+              <strong>Izin Eksplisit Mempelai &amp; Wali (<em>Isti'dzan</em>):</strong> Dilarang memublikasikan foto, video, atau siaran langsung (<em>live</em>) prosesi akad nikah tanpa persetujuan jelas dari kedua mempelai dan wali nikah.
+            </li>
+            <li>
+              <span class="kua-step-num">2</span>
+              <strong>Menjaga Aurat &amp; Kehormatan Keluarga (<em>Satrul 'Aurat</em>):</strong> Pastikan tidak ada bagian aurat mempelai, keluarga, maupun tamu yang terekam secara tidak sengaja, serta hindari mengunggah momen gugup/salah ucap ijab kabul yang dapat mempermalukan mempelai.
+            </li>
+            <li>
+              <span class="kua-step-num">3</span>
+              <strong>Kepatuhan UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022):</strong> Wajib menyamarkan (<em>blur</em>) data sensitif pada berkas pernikahan seperti NIK, nomor KK, alamat lengkap, tanda tangan, maupun nomor akta nikah agar tidak disalahgunakan pihak tak bertanggung jawab.
+            </li>
+            <li>
+              <span class="kua-step-num">4</span>
+              <strong>Menjaga Kesakralan &amp; Marwah Lembaga:</strong> Hindari membuat konten <em>gimmick</em> berlebihan atau candaan yang merendahkan wibawa Penghulu, Penyuluh Agama, maupun institusi KUA.
+            </li>
+          </ul>
+
+          <div class="kua-box-hijau">
+            <h4>Dalil Syariat Tentang Menjaga Privasi &amp; Kehormatan Sesama</h4>
+            <ul>
+              <li>
+                <strong>Hadis Nabi Shallallahu 'Alaihi Wasallam:</strong>
+                <span class="dalil-arab">مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ</span>
+                <span class="dalil-arti">&ldquo;Di antara tanda kebaikan Islam seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya (termasuk mencampuri atau menyebarkan urusan pribadi orang lain).&rdquo; (HR. Tirmidzi)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kua-btn-grid">
+          <a href="integritas-layanan.html" class="kua-btn-aksi btn-hijau">&larr; 2. Integritas Layanan</a>
+          <a href="renungan-itibar.html" class="kua-btn-aksi btn-hijau-tua">Lanjut: 4. Renungan &amp; I'tibar &rarr;</a>
+        </div>
+      </div>
+      <!-- KARTU KANAN: MONETISASI MEDSOS & KONTEN RENUNGAN -->
+      <div class="kua-card-emas">
+        <div>
+          <span class="kua-badge-emas">Regulasi Monetisasi &amp; Konten Edukasi</span>
+          <h3>Batasan Hukum Monetisasi Media Sosial &amp; Format Konten Renungan / <em>I'tibar</em></h3>
+
+          <p style="font-size:13.5px;margin-bottom:14px">Berdakwah dan mengedukasi masyarakat melalui media sosial adalah amal jariyah yang mulia, namun ASN dan Penyuluh Agama wajib memisahkan secara tegas antara tugas negara dan monetisasi pribadi.</p>
+
+          <div class="kua-box-peringatan">
+            <h4>3 Larangan Keras Monetisasi Bagi ASN &amp; Penyuluh Agama</h4>
+            <ul>
+              <li><strong>Dilarang Memonetisasi Akun Resmi Instansi:</strong> Akun media sosial milik kantor (KUA) adalah aset informasi publik negara dan tidak boleh dikomersialkan untuk keuntungan pribadi.</li>
+              <li><strong>Dilarang Merekam Layanan Publik untuk AdSense Pribadi:</strong> Mengambil keuntungan finansial dari wajah atau momen warga yang sedang mengurus layanan negara pada jam dinas menggunakan fasilitas kantor termasuk penyalahgunaan wewenang (PP No. 94 Tahun 2021).</li>
+              <li><strong>Meluruskan Niat Dakwah (<em>Ikhlas</em>):</strong> Waspadai penyakit hati (<em>riya'</em> dan <em>sum'ah</em>) agar aktivitas syiar tidak bergeser menjadi sekadar mengejar jumlah penonton (<em>views</em>) dan pendapatan iklan.</li>
+            </ul>
+          </div>
+
+          <div class="kua-box-netral">
+            <h4>Format Aman &amp; Dianjurkan: Renungan, Nasihat &amp; <em>I'tibar</em></h4>
+            <ul>
+              <li><strong>Fokus pada Hikmah &amp; Edukasi Pranikah:</strong> Menyampaikan nasihat rumah tangga sakinah, persiapan mental calon pengantin, serta pelajaran hidup (<em>i'tibar</em>) jauh lebih aman, elegan, dan bermanfaat dibandingkan menyiarkan prosesi akad secara mentah.</li>
+              <li><strong>Wajib Menyamarkan Identitas Kasus (Anonimitas):</strong> Jika mengangkat pelajaran dari dinamika rumah tangga atau peristiwa lapangan, wajib menyamarkan identitas subjek agar tidak jatuh pada ghibah atau membuka aib sesama muslim.</li>
+              <li><strong>Aman Secara Regulasi Jika Diproduksi Mandiri:</strong> Konten edukasi murni yang dibuat di luar jam pelayanan langsung, tanpa mengeksploitasi data/wajah pemohon layanan, dan tidak melanggar netralitas ASN aman untuk dikembangkan pada kanal edukasi pribadi.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kua-btn-grid">
+          <a href="fikih-profesi-asn.html" class="kua-btn-aksi btn-emas">1. Fikih Profesi ASN</a>
+          <a href="renungan-itibar.html" class="kua-btn-aksi btn-hijau">4. Renungan &amp; I'tibar &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="kua-footer-note">
+      &ldquo;Jadikan jejak digital kita sebagai ladang amal jariyah yang meneduhkan umat, menjaga marwah profesi, dan membawa keberkahan.&rdquo;
+    </div>
+  </div>
+
+  <footer class="kua-bottom-footer">
+    &copy; 2026 Kantor Urusan Agama (KUA) Kecamatan Semparuk - Kabupaten Sambas. Melayani dengan Ikhlas &amp; Profesional.
+  </footer>
+
+</body>
+</html>
