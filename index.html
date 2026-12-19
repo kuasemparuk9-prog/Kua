@@ -1250,18 +1250,75 @@
   .badge-rakor { color: #3730a3 !important; -webkit-text-fill-color: #3730a3 !important; }
   .badge-akad { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
   .badge-bp4 { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+    .badge-rakor { color: #3730a3 !important; -webkit-text-fill-color: #3730a3 !important; }
+.badge-akad { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
+.badge-bp4 { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+
+/* Dropdown Menu Daftar Nikah */
+.dropdown-nikah .submenu-nikah {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  min-width: 245px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 8px 0;
+  list-style: none;
+  z-index: 9999;
+  border: 1px solid #e2e8f0;
+}
+
+.dropdown-nikah:hover .submenu-nikah,
+.dropdown-nikah .submenu-nikah.show {
+  display: block;
+}
+
+.dropdown-nikah .submenu-nikah li a {
+  display: block;
+  padding: 10px 16px;
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.dropdown-nikah .submenu-nikah li a:hover {
+  background: #f0fdf4;
+  color: #047857 !important;
+  -webkit-text-fill-color: #047857 !important;
+}
 </style>
 
 <script>
-  function rapikanPortalKUA() {
-    // A. Arahkan menu "Daftar Nikah" langsung ke SIMKAH Gen 4 (buka di tab baru)
-    document.querySelectorAll('a').forEach(link => {
-      const teks = link.textContent.trim().toLowerCase();
-      if (teks === 'daftar nikah') {
-        link.href = 'https://simkah4.kemenag.go.id/';
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
+    // A. Ubah menu "Daftar Nikah" menjadi Dropdown 2 Sub-Menu
+  document.querySelectorAll('a').forEach(link => {
+    const teks = link.textContent.trim().toLowerCase();
+    if (teks === 'daftar nikah') {
+      const parentLi = link.parentElement;
+      parentLi.style.position = 'relative';
+      parentLi.classList.add('dropdown-nikah');
+
+      link.href = 'javascript:void(0)';
+      link.innerHTML = 'Daftar Nikah ▾';
+
+      const subMenu = document.createElement('ul');
+      subMenu.className = 'submenu-nikah';
+      subMenu.innerHTML = `
+        <li><a href="panduan-daftar-nikah.html">1. Panduan Langkah demi Langkah</a></li>
+        <li><a href="https://simkah4.kemenag.go.id/" target="_blank" rel="noopener noreferrer">2. Daftar Nikah Online ↗</a></li>
+      `;
+      parentLi.appendChild(subMenu);
+
+      // Dukungan klik untuk tampilan HP/Mobile
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        subMenu.classList.toggle('show');
+      });
+    }
 
       // B. Munculkan link "Baca Selengkapnya" di bagian News
       if (teks.includes('selengkapnya')) {
