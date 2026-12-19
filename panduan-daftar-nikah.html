@@ -1,1 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Daftar Nikah - KUA Kecamatan Semparuk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Header / Topbar */
+    header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: #d1fae5;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Konten Utama */
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .badge-regulasi {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 24px;
+      color: #064e3b;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    /* Timeline Langkah demi Langkah */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #059669;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .step-number {
+      background: #059669;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-content h3 {
+      font-size: 17px;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .step-content p, .step-content ul {
+      font-size: 14.5px;
+      color: #475569;
+    }
+
+    .step-content ul {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+
+    .step-content li {
+      margin-bottom: 4px;
+    }
+
+    /* Kotak Info Biaya & Waktu */
+    .info-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+
+    .info-box h4 {
+      color: #92400e;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .info-box ul {
+      padding-left: 20px;
+      color: #78350f;
+      font-size: 14px;
+    }
+
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Tombol CTA SIMKAH */
+    .cta-section {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .cta-section h3 {
+      color: #065f46;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .cta-section p {
+      color: #047857;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn-simkah {
+      display: inline-block;
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-simkah:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .step-card {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hero-card h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <h1>KUA Kecamatan Semparuk</h1>
+        <p>Kementerian Agama Kabupaten Sambas</p>
+      </div>
+      <a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero-card">
+      <span class="badge-regulasi">Sesuai PMA No. 30 Tahun 2024</span>
+      <h2>Panduan Pendaftaran Nikah Langkah demi Langkah</h2>
+      <p>
+        Ikuti tahapan resmi berikut agar proses pendaftaran pencatatan pernikahan Anda di 
+        <strong>KUA Kecamatan Semparuk</strong> berjalan lancar, tertib, dan tepat waktu.
+      </p>
+    </section>
+
+    <section class="steps-container">
+      <!-- Langkah 1 -->
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Mengurus Surat Pengantar Nikah di Kantor Desa</h3>
+          <p>
+            Calon pengantin (catin) mendatangi Kantor Desa setempat dengan membawa fotokopi KTP, Kartu Keluarga (KK), dan Akta Kelahiran untuk mendapatkan surat pengantar nikah dari Kepala Desa:
+          </p>
+          <ul>
+            <li><strong>Model N1:</strong> Surat Pengantar Perkawinan</li>
+            <li><strong>Model N2:</strong> Permohonan Kehendak Perkawinan</li>
+            <li><strong>Model N4:</strong> Persetujuan Calon Pengantin</li>
+            <li><strong>Model N5:</strong> Surat Izin Orang Tua (wajib jika usia catin di bawah 21 tahun)</li>
+            <li><strong>Rekomendasi Nikah:</strong> Jika salah satu catin berasal dari luar Kecamatan Semparuk, urus surat rekomendasi nikah di KUA kecamatan asal terlebih dahulu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Langkah 2 -->
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Pendaftaran Online melalui Portal SIMKAH</h3>
+          <p>
+            Lakukan pendaftaran secara daring melalui aplikasi <strong>SIMKAH (Sistem Informasi Manajemen Nikah)</strong> paling lambat <strong>10 hari kerja</strong> sebelum hari akad nikah dilaksanakan:
+          </p>
+          <ul>
+            <li>Buka situs resmi <strong>simkah4.kemenag.go.id</strong> dan buat akun menggunakan email aktif.</li>
+            <li>Pilih Provinsi (Kalimantan Barat), Kabupaten (Sambas), dan <strong>KUA Kecamatan Semparuk</strong>.</li>
+            <li>Isi data diri kedua calon pengantin, data orang tua/wali nikah, serta jadwal & lokasi akad nikah.</li>
+            <li>Unggah pas foto latar belakang biru dan cetak bukti pendaftaran online.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Langkah 3 -->
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Pemeriksaan Berkas Fisik (Rafak) di KUA Semparuk</h3>
+          <p>
+            Kedua calon pengantin beserta wali nikah hadir ke Kantor KUA Kecamatan Semparuk membawa berkas fisik asli untuk dilakukan verifikasi data, pemeriksaan status, serta pencatatan wali nikah oleh Penghulu/Petugas KUA.
+          </p>
+        </div>
+      </div>
+      <!-- Langkah 4 -->
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Pembayaran Biaya Pencatatan Nikah (Khusus Luar Kantor)</h3>
+          <p>
+            Berdasarkan ketentuan PNBP (Penerimaan Negara Bukan Pajak):
+          </p>
+          <ul>
+            <li><strong>Nikah di Balai Nikah KUA (Hari &amp; Jam Kerja):</strong> <strong>GRATIS (Rp 0,-)</strong>.</li>
+            <li><strong>Nikah di Luar KUA atau di Luar Hari/Jam Kerja:</strong> Biaya resmi sebesar <strong>Rp 600.000,-</strong> dibayarkan langsung ke kas negara melalui Bank/Pos/Mobile Banking menggunakan kode billing resmi dari petugas KUA (tidak melalui transfer pribadi).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Langkah 5 -->
+      <div class="step-card">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Mengikuti Bimbingan Perkawinan (Bimwin)</h3>
+          <p>
+            Sesuai amanat PMA No. 30 Tahun 2024, calon pengantin wajib mengikuti sesi <strong>Bimbingan Perkawinan (Bimwin)</strong> yang dijadwalkan oleh KUA Kecamatan Semparuk sebagai bekal membangun keluarga sakinah sebelum hari pelaksanaan akad nikah.
+          </p>
+        </div>
+      </div>
+
+      <!-- Langkah 6 -->
+      <div class="step-card">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Pelaksanaan Akad Nikah &amp; Penerimaan Buku Nikah</h3>
+          <p>
+            Prosesi akad nikah dipimpin/dicatat oleh Penghulu sesuai jadwal yang telah ditetapkan. Setelah ijab kabul sah, pasangan pengantin menandatangani akta nikah dan langsung menerima <strong>Buku Nikah</strong> (serta Kartu Nikah Digital).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="info-box">
+      <h4>Catatan Penting bagi Calon Pengantin:</h4>
+      <ul>
+        <li>
+          Jika pendaftaran dilakukan kurang dari <strong>10 hari kerja</strong> sebelum akad nikah, catin wajib melampirkan <strong>Surat Dispensasi Nikah</strong> dari Camat Semparuk.
+        </li>
+        <li>
+          Bagi calon pengantin yang berstatus duda atau janda, wajib melampirkan <strong>Akta Cerai asli</strong> (cerai hidup) atau <strong>Akta Kematian / Surat Keterangan Kematian N6</strong> (cerai mati).
+        </li>
+        <li>
+          Bagi anggota TNI/Polri, wajib melampirkan Surat Izin Kawin dari kesatuan/pejabat yang berwenang.
+        </li>
+      </ul>
+    </aside>
+
+    <section class="cta-section">
+      <h3>Berkas &amp; Persyaratan Sudah Lengkap?</h3>
+      <p>
+        Silakan lanjutkan pendaftaran pernikahan Anda secara online melalui portal resmi Kementerian Agama RI.
+      </p>
+      <a href="https://kemenag.go.id" target="_blank" rel="noopener noreferrer" class="btn-simkah">
+        Lanjut Daftar Nikah Online (SIMKAH) ↗
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Kantor Urusan Agama (KUA) Kecamatan Semparuk &bull; Kabupaten Sambas
+  </footer>
+
+</body>
+</html>
 
