@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Renungan &amp; I'tibar Keluarga Sakinah - Wawasan Syariat KUA Kecamatan Semparuk</title>
+  <title>Renungan &amp; I'tibar: Hakikat Saya Terima Nikahnya - KUA Kecamatan Semparuk</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -13,7 +13,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f4f7f5;
       color: #1e293b;
-      line-height: 1.65;
+      line-height: 1.75;
     }
     .kua-navbar {
       background-color: #004d26;
@@ -22,7 +22,7 @@
       border-bottom: 3px solid #eab308;
     }
     .kua-navbar-inner {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -38,63 +38,76 @@
       transition: all 0.25s ease; white-space: nowrap;
     }
     .kua-btn-beranda:hover { background-color: #eab308; color: #003319; }
-    .kua-page-hero { text-align: center; padding: 36px 20px 28px; max-width: 860px; margin: 0 auto; }
+    .kua-page-hero { text-align: center; padding: 36px 20px 24px; max-width: 860px; margin: 0 auto; }
     .kua-hero-tag {
       display: inline-block; background: #e6f2ec; color: #006633;
       padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
       margin-bottom: 10px; border: 1px solid #cce5d8;
     }
-    .kua-page-hero h1 { font-size: 25px; font-weight: 800; color: #004d26; margin-bottom: 8px; line-height: 1.35; }
+    .kua-page-hero h1 { font-size: 26px; font-weight: 800; color: #004d26; margin-bottom: 10px; line-height: 1.35; }
     .kua-page-hero p { font-size: 14.5px; color: #475569; }
-    .kua-container { max-width: 1180px; margin: 0 auto 44px; padding: 0 20px; }
-    .kua-grid-panduan { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-    .kua-card-hijau, .kua-card-emas {
-      background: #ffffff; border-radius: 16px; padding: 28px;
+    .kua-container { max-width: 960px; margin: 0 auto 44px; padding: 0 20px; }
+    .kua-article-card {
+      background: #ffffff; border-radius: 16px; padding: 36px 40px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
-      display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 5px solid #006633; margin-bottom: 28px;
     }
-    .kua-card-hijau { border-top: 4px solid #006633; }
-    .kua-card-emas { border-top: 4px solid #eab308; }
-    .kua-badge-hijau, .kua-badge-emas {
+    .kua-badge-hijau {
       display: inline-block; padding: 4px 12px; border-radius: 6px;
       font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.5px; margin-bottom: 12px;
+      letter-spacing: 0.5px; margin-bottom: 14px; background: #e6f2ec; color: #006633;
     }
-    .kua-badge-hijau { background: #e6f2ec; color: #006633; }
-    .kua-badge-emas { background: #fef9c3; color: #854d0e; }
-    .kua-card-hijau h3 { font-size: 19px; color: #004d26; margin-bottom: 16px; line-height: 1.35; }
-    .kua-card-emas h3 { font-size: 19px; color: #713f12; margin-bottom: 16px; line-height: 1.35; }
-    .kua-alert-box {
+    .kua-quote-pembuka {
       background: #fefce8; border: 1px solid #fef08a; border-left: 4px solid #eab308;
-      padding: 14px 16px; border-radius: 8px; font-size: 13.5px; color: #422006; margin-bottom: 18px;
+      padding: 16px 20px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      color: #422006; margin: 18px 0 22px; font-style: italic;
     }
-    .kua-step-list { list-style: none; margin-bottom: 20px; }
-    .kua-step-list li { position: relative; padding-left: 34px; margin-bottom: 14px; font-size: 13.5px; color: #334155; }
-    .kua-step-num {
-      position: absolute; left: 0; top: 2px; width: 23px; height: 23px;
-      background: #006633; color: #ffffff; border-radius: 50%; font-size: 12px;
-      font-weight: 700; display: flex; align-items: center; justify-content: center;
+    .kua-article-card h2 {
+      font-size: 20px; font-weight: 800; color: #004d26;
+      margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e6f2ec;
     }
-    .kua-box-hijau, .kua-box-netral, .kua-box-emas {
-      padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 13.5px;
+    .kua-article-card p { font-size: 15px; color: #334155; margin-bottom: 14px; text-align: justify; }
+    .kua-dalil-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      padding: 16px 20px; border-radius: 12px; margin: 16px 0 20px;
     }
-    .kua-box-hijau { background: #f0fdf4; border: 1px solid #bbf7d0; }
-    .kua-box-hijau h4 { color: #004d26; font-size: 14.5px; margin-bottom: 8px; }
-    .kua-box-netral { background: #f8fafc; border: 1px solid #cbd5e1; }
-    .kua-box-netral h4 { color: #0f172a; font-size: 14.5px; margin-bottom: 8px; }
-    .kua-box-emas { background: #fffbeb; border: 1px solid #fde68a; }
-    .kua-box-emas h4 { color: #92400e; font-size: 14.5px; margin-bottom: 8px; }
-    .kua-box-hijau ul, .kua-box-netral ul, .kua-box-emas ul { padding-left: 18px; }
-    .kua-box-hijau li, .kua-box-netral li, .kua-box-emas li { margin-bottom: 8px; color: #334155; }
     .dalil-arab {
-      display: block; font-family: 'Amiri', serif; font-size: 21px; line-height: 1.95;
-      text-align: right; direction: rtl; background: #ffffff; padding: 10px 14px;
-      border-radius: 8px; border: 1px solid #e2e8f0; margin: 8px 0; color: #0f172a;
+      display: block; font-family: 'Amiri', serif; font-size: 23px; line-height: 2.0;
+      text-align: right; direction: rtl; color: #0f172a; margin-bottom: 8px;
     }
-    .dalil-arti { display: block; font-size: 13px; color: #475569; font-style: italic; margin-bottom: 4px; }
+    .dalil-arti { display: block; font-size: 14px; color: #1e293b; font-style: italic; }
+    .kua-ikrar-list {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #006633;
+      padding: 18px 22px; border-radius: 10px; margin: 16px 0 20px; list-style: none;
+    }
+    .kua-ikrar-list li {
+      position: relative; padding-left: 24px; margin-bottom: 10px;
+      font-size: 14.5px; color: #1e293b; font-weight: 500;
+    }
+    .kua-ikrar-list li:last-child { margin-bottom: 0; }
+    .kua-ikrar-list li::before {
+      content: "✔"; position: absolute; left: 0; top: 0; color: #006633; font-weight: 800;
+    }
+    .kua-sumber-catatan {
+      margin-top: 24px; padding: 14px 18px; background: #f8fafc;
+      border-radius: 8px; border: 1px dashed #94a3b8; font-size: 13.5px;
+      color: #475569; font-style: italic;
+    }
+    .kua-card-emas {
+      background: #ffffff; border-radius: 16px; padding: 28px 34px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+      border-top: 5px solid #eab308; margin-bottom: 24px;
+    }
+    .kua-badge-emas {
+      display: inline-block; padding: 4px 12px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 12px; background: #fef9c3; color: #854d0e;
+    }
+    .kua-card-emas h3 { font-size: 19px; color: #713f12; margin-bottom: 14px; }
+    .kua-card-emas ul { padding-left: 20px; }
+    .kua-card-emas li { margin-bottom: 10px; font-size: 14.5px; color: #334155; }
     .kua-btn-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
     }
     .kua-btn-aksi {
       display: flex; align-items: center; justify-content: center; text-align: center;
@@ -103,21 +116,15 @@
     }
     .btn-hijau { background: #e6f2ec; color: #006633; border: 1px solid #cce5d8; }
     .btn-hijau:hover { background: #006633; color: #ffffff; }
-    .btn-hijau-tua { background: #004d26; color: #ffffff; border: 1px solid #004d26; }
-    .btn-hijau-tua:hover { background: #003319; color: #fde047; }
     .btn-emas { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .btn-emas:hover { background: #eab308; color: #003319; }
-    .kua-footer-note {
-      margin-top: 28px; background: #ffffff; border: 1px solid #cce5d8;
-      border-left: 5px solid #006633; padding: 16px 20px; border-radius: 12px;
-      text-align: center; font-weight: 600; color: #004d26; font-size: 14px;
-    }
     .kua-bottom-footer {
       background: #003319; color: #a7f3d0; text-align: center;
       padding: 18px 20px; font-size: 13px;
     }
-    @media (max-width: 900px) {
-      .kua-grid-panduan, .kua-btn-grid { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .kua-article-card, .kua-card-emas { padding: 24px 20px; }
+      .kua-btn-grid { grid-template-columns: 1fr; }
       .kua-navbar-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -133,102 +140,116 @@
       <a href="index.html" class="kua-btn-beranda">&larr; Kembali ke Beranda</a>
     </div>
   </header>
-
   <section class="kua-page-hero">
-    <span class="kua-hero-tag">Nasihat Pernikahan &bull; Hikmah Kehidupan Umat</span>
-    <h1>Renungan &amp; I'tibar: Menjaga Perjanjian Agung (<em>Mitsaqan Ghalizha</em>) Sepanjang Hayat</h1>
-    <p>Refleksi mendalam bagi calon pengantin, keluarga, dan masyarakat Kecamatan Semparuk dalam membangun rumah tangga yang penuh ketenangan, kasih sayang, dan keberkahan.</p>
+    <span class="kua-hero-tag">Nasihat Pernikahan &bull; Bekal Menuju Keluarga Sakinah</span>
+    <h1>Hakikat di Balik Kalimat &ldquo;Saya Terima Nikahnya...&rdquo;</h1>
+    <p>Renungan mendalam tentang beratnya perjanjian suci (<em>Mitsaqan Ghalizha</em>) di meja akad dan tanggung jawab besar suami istri setelah pesta usai.</p>
   </section>
 
   <div class="kua-container">
-    <div class="kua-grid-panduan">
-      
-      <!-- KARTU KIRI: RENUNGAN MAKNA AKAD NIKAH -->
-      <div class="kua-card-hijau">
-        <div>
-          <span class="kua-badge-hijau">Renungan Pranikah</span>
-          <h3>4 Hakikat di Balik Kalimat &ldquo;Saya Terima Nikahnya...&rdquo;</h3>
-          
-          <div class="kua-alert-box">
-            <strong>Renungan di Meja Akad:</strong><br>
-            Satu tarikan napas saat ijab kabul mengubah yang haram menjadi halal, sekaligus memindahkan tanggung jawab perlindungan, nafkah, dan bimbingan agama seorang wanita dari pundak ayahnya ke pundak suaminya.
-          </div>
+    <article class="kua-article-card">
+      <span class="kua-badge-hijau">Renungan Pranikah &amp; Rumah Tangga</span>
 
-          <ul class="kua-step-list">
-            <li>
-              <span class="kua-step-num">1</span>
-              <strong>Pernikahan Adalah Ibadah Terpanjang:</strong> Resepsi walimah hanya berlangsung satu atau dua hari, tetapi perjalanan mengarungi bahtera rumah tangga berlangsung seumur hidup. Persiapkan ilmu agama dan kesabaran lebih besar daripada biaya pesta.
-            </li>
-            <li>
-              <span class="kua-step-num">2</span>
-              <strong>Menikahi Manusia Biasa, Bukan Malaikat:</strong> Setiap pasangan pasti memiliki kekurangan dan kebiasaan lama yang berbeda. Kunci kebahagiaan bukan mencari pasangan yang sempurna, melainkan saling melengkapi dan memaafkan.
-            </li>
-            <li>
-              <span class="kua-step-num">3</span>
-              <strong>Keberkahan Nafkah dari Jalan yang Halal:</strong> Rumah tangga yang tenteram dibangun dari suapan rezeki yang halal dan jujur, bukan dari kemewahan yang didapat melalui jalan syubhat atau menyakiti hak orang lain.
-            </li>
-            <li>
-              <span class="kua-step-num">4</span>
-              <strong>Memuliakan Orang Tua &amp; Mertua:</strong> Pernikahan menyatukan dua keluarga besar. Bakti kepada kedua orang tua dan mertua adalah pintu pembuka rezeki serta ketenangan batin suami istri.
-            </li>
-          </ul>
+      <p>Hanya butuh satu tarikan napas. Kurang dari sepuluh detik.</p>
 
-          <div class="kua-box-hijau">
-            <h4>Ayat Penyejuk Jiwa Bagi Pasangan Suami Istri</h4>
-            <ul>
-              <li>
-                <strong>Firman Allah SWT dalam QS. Ar-Rum Ayat 21:</strong>
-                <span class="dalil-arab">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</span>
-                <span class="dalil-arti">&ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo; (QS. Ar-Rum: 21)</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="kua-btn-grid">
-          <a href="etika-digital-monetisasi.html" class="kua-btn-aksi btn-hijau">&larr; 3. Etika Digital</a>
-          <a href="persyaratan.html" class="kua-btn-aksi btn-hijau-tua">Cek Syarat Nikah</a>
-        </div>
-      </div>
-      <!-- KARTU KANAN: I'TIBAR & HIKMAH KEHIDUPAN -->
-      <div class="kua-card-emas">
-        <div>
-          <span class="kua-badge-emas">I'tibar &amp; Pelajaran Hidup</span>
-          <h3>3 Pelajaran Berharga (<em>I'tibar</em>) dari Realitas Kehidupan Rumah Tangga</h3>
-
-          <p style="font-size:13.5px;margin-bottom:14px">Dari berbagai peristiwa pernikahan dan dinamika keluarga yang ditemui di tengah masyarakat, tersimpan pelajaran berharga (<em>i'tibar</em>) agar setiap keluarga mampu menjaga keutuhan rumah tangganya.</p>
-
-          <div class="kua-box-emas">
-            <h4>Pesan Rasulullah SAW Tentang Memuliakan Pasangan</h4>
-            <ul>
-              <li>
-                <strong>Hadis Riwayat Imam Tirmidzi:</strong>
-                <span class="dalil-arab">خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ وَأَنَا خَيْرُكُمْ لِأَهْلِي</span>
-                <span class="dalil-arti">&ldquo;Sebaik-baik kalian adalah yang paling baik sikapnya terhadap keluarganya, dan aku adalah orang yang paling baik terhadap keluargaku.&rdquo; (HR. Tirmidzi)</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="kua-box-netral">
-            <h4>Pelajaran Penting Agar Rumah Tangga Tetap Kokoh</h4>
-            <ul>
-              <li><strong>Jaga Aib Pasangan dari Media Sosial:</strong> Keluh kesah atau perselisihan kecil di rumah tangga tidak layak diumbar ke status media sosial. Selesaikan masalah secara dewasa melalui musyawarah berdua atau berkonsultasi dengan tokoh agama dan konselor BP4 KUA.</li>
-              <li><strong>Kejujuran Sejak Awal Pendaftaran Nikah:</strong> Keterbukaan status, kesiapan mental, dan keabsahan dokumen sejak sebelum akad menjadi fondasi kepercayaan yang menghindarkan keluarga dari konflik di kemudian hari.</li>
-              <li><strong>Perkuat Ibadah Berjamaah di Rumah:</strong> Rumah tangga yang rutin dihiasi salat berjamaah, tilawah Al-Qur'an, dan saling mendoakan akan selalu diliputi ketenangan meski diuji kesulitan ekonomi maupun ujian kehidupan.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="kua-btn-grid">
-          <a href="fikih-profesi-asn.html" class="kua-btn-aksi btn-emas">1. Fikih Profesi ASN</a>
-          <a href="index.html" class="kua-btn-aksi btn-hijau">Kembali ke Beranda</a>
-        </div>
+      <div class="kua-quote-pembuka">
+        &ldquo;Saya terima nikahnya dan kawinnya fulanah binti fulan dengan maskawin tersebut, dibayar tunai.&rdquo;
       </div>
 
-    </div>
+      <p>Kalimat singkat itu begitu dinanti-nanti. Begitu kata &ldquo;Sah!&rdquo; bergema dari para saksi, suasana yang semula tegang seketika pecah menjadi senyum haru, tepuk tangan, dan ucapan selamat. Namun, pernahkah kita berhenti sejenak dan merenungi apa sebenarnya yang baru saja diikrarkan dalam hitungan detik tersebut?</p>
 
-    <div class="kua-footer-note">
-      &ldquo;Semoga Allah SWT menghimpun setiap pasangan pengantin dalam kebaikan, menganugerahkan keluarga yang sakinah, mawaddah, wa rahmah, serta keturunan yang saleh dan salehah.&rdquo;
+      <p>Sebagaimana yang kerap diingatkan oleh <strong>Ustadz Dr. Syafiq Riza Basalamah, M.A.</strong> dalam berbagai khutbah dan nasihat pernikahannya, kalimat kabul bukanlah sekadar mantra formalitas untuk menghalalkan hubungan antara laki-laki dan perempuan. Di balik singkatnya lafaz tersebut, tersimpan sebuah beban amanah yang menggetarkan langit dan bumi.</p>
+
+      <h2>Perjanjian Berat di Hadapan Allah (<em>Mitsaqan Ghalizha</em>)</h2>
+
+      <p>Di dalam Al-Qur'an, Allah Ta'ala menyebut ikatan pernikahan sebagai <strong><em>mitsaqan ghalizha</em></strong>&mdash;sebuah perjanjian yang sangat kokoh lagi berat. Istilah ini begitu istimewa karena di dalam Al-Qur'an, frasa yang sama hanya digunakan untuk tiga hal: perjanjian Allah dengan para Nabi <em>ulul azmi</em>, perjanjian Allah dengan Bani Israil saat mengangkat Gunung Thur di atas kepala mereka, dan perjanjian suci antara seorang suami dengan wali istrinya.</p>
+
+      <p>Allah Ta'ala berfirman dalam Surah An-Nisa ayat 21:</p>
+
+      <div class="kua-dalil-box">
+        <span class="dalil-arab">وَكَيْفَ تَأْخُذُونَهُ وَقَدْ أَفْضَىٰ بَعْضُكُمْ إِلَىٰ بَعْضٍ وَأَخَذْنَ مِنكُم مِّيثَاقًا غَلِيظًا</span>
+        <span class="dalil-arti">&ldquo;Bagaimana kamu akan mengambilnya kembali, padahal sebagian kamu telah bergaul (bercampur) dengan yang lain sebagai suami-istri. Dan mereka (istri-istrimu) telah mengambil dari kamu perjanjian yang kuat (mitsaqan ghalizha).&rdquo; (QS. An-Nisa: 21)</span>
+      </div>
+
+      <p>Artinya, saat seorang pria menjabat tangan wali dan mengucapkan &ldquo;Saya terima nikahnya&rdquo;, pada hakikatnya ia sedang mengikat perjanjian langsung dengan Allah.</p>
+
+      <p>Pernikahan bukanlah sekadar perayaan menjadi &ldquo;raja dan ratu sehari&rdquo;. Kemewahan dekorasi pelaminan, mahalnya gaun pengantin, seragam keluarga yang serasi, hingga ribuan tamu yang hadir tidak akan pernah bisa menjadi pembela di hadapan Allah apabila setelah pesta usai, amanah pernikahan itu disia-siakan.</p>
+
+      <h2>Pindahnya Amanah dari Seorang Ayah</h2>
+
+      <p>Coba bayangkan posisi seorang ayah yang duduk di kursi wali. Selama puluhan tahun, ia membesarkan putrinya dengan penuh kasih sayang. Ia bekerja keras mencari nafkah agar putrinya bisa makan dan bersekolah, menjaganya dari panas dan hujan, serta mendidiknya agar tumbuh menjadi wanita yang terjaga kehormatannya.</p>
+
+      <p>Lalu pada hari pernikahan itu, sang ayah melepas seluruh tanggung jawab tersebut dan menyerahkannya ke pundak seorang laki-laki yang baru dikenalnya beberapa waktu. Dalam khutbah Haji Wada', Rasulullah &#65018; mengingatkan para suami akan besarnya amanah ini:</p>
+
+      <div class="kua-dalil-box">
+        <span class="dalil-arab">فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ</span>
+        <span class="dalil-arti">&ldquo;Bertakwalah kepada Allah dalam urusan wanita (istri-istri kalian), karena sesungguhnya kalian mengambil mereka dengan amanah dari Allah, dan kalian menghalalkan kemaluan mereka dengan kalimat Allah.&rdquo; (HR. Muslim no. 1218)</span>
+      </div>
+
+      <p>Maka, ketika mempelai pria menjawab &ldquo;Saya terima nikahnya&rdquo;, makna sesungguhnya adalah:</p>
+
+      <ul class="kua-ikrar-list">
+        <li>&ldquo;Saya terima amanah untuk menafkahinya dengan rezeki yang halal, menggantikan peran ayahnya.&rdquo;</li>
+        <li>&ldquo;Saya terima amanah untuk melindungi fisik dan kehormatannya.&rdquo;</li>
+        <li>&ldquo;Saya terima amanah untuk bersabar atas segala kekurangan dan sifat alami yang ada pada dirinya.&rdquo;</li>
+        <li>&ldquo;Dan yang paling utama, saya terima amanah untuk membimbingnya agar taat kepada Allah, menyelamatkannya dari api neraka, dan membawanya bersama-sama menuju surga.&rdquo;</li>
+      </ul>
+      <h2>Tanggung Jawab Pemimpin dan Ancaman Bangkrut di Akhirat</h2>
+
+      <p>Sering kali, manusia begitu teliti mempersiapkan acara resepsi hingga berbulan-bulan, tetapi lupa mempersiapkan diri dengan ilmu untuk menjalani kehidupan setelah resepsi berakhir. Padahal, ujian sesungguhnya baru dimulai ketika lampu sorot pelaminan dimatikan.</p>
+
+      <p>Allah Ta'ala memerintahkan kepala keluarga untuk menjaga dirinya dan keluarganya dari siksa api neraka:</p>
+
+      <div class="kua-dalil-box">
+        <span class="dalil-arab">يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ</span>
+        <span class="dalil-arti">&ldquo;Wahai orang-orang yang beriman! Peliharalah dirimu dan keluargamu dari api neraka yang bahan bakarnya adalah manusia dan batu.&rdquo; (QS. At-Tahrim: 6)</span>
+      </div>
+
+      <p>Seorang suami adalah pemimpin di dalam rumah tangganya. Setiap pemimpin akan dimintai pertanggungjawaban atas apa yang dipimpinnya, sebagaimana sabda Nabi &#65018;:</p>
+
+      <div class="kua-dalil-box">
+        <span class="dalil-arab">كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ، الْإِمَامُ رَاعٍ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ، وَالرَّجُلُ رَاعٍ فِي أَهْلِهِ وَهُوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ</span>
+        <span class="dalil-arti">&ldquo;Setiap kalian adalah pemimpin, dan setiap kalian akan dimintai pertanggungjawaban atas yang dipimpinnya. Seorang imam (penguasa) adalah pemimpin dan akan dimintai pertanggungjawaban atas rakyatnya. Seorang laki-laki (suami) adalah pemimpin dalam keluarganya dan akan dimintai pertanggungjawaban atas keluarganya.&rdquo; (HR. Bukhari no. 893 dan Muslim no. 1829)</span>
+      </div>
+
+      <p>Jika seorang suami lalai membimbing istrinya dalam urusan agama, membiarkannya bermaksiat, atau bahkan berbuat zalim dan menyakiti hatinya, maka kelak di hari kiamat ia terancam menjadi orang yang &ldquo;bangkrut&rdquo; di akhirat. Segala amal ibadah dan pahala yang ia kumpulkan di dunia bisa habis terambil untuk menebus kezalimannya terhadap istri dan keluarganya di hadapan pengadilan Allah.</p>
+
+      <h2>Pesan Bagi Istri: Peralihan Ketaatan dan Kunci Surga</h2>
+
+      <p>Di sisi lain, kalimat kabul yang diucapkan oleh suami juga membawa perubahan besar bagi seorang wanita. Setelah akad sah terucap, ketaatan utama seorang istri yang semula berada pada kedua orang tuanya kini berpindah kepada suaminya&mdash;tentu selama perintah tersebut berada dalam koridor ketaatan kepada Allah, bukan kemaksiatan.</p>
+
+      <p>Sebagaimana sabda Rasulullah &#65018; yang menjadi kabar gembira bagi para istri yang berbakti:</p>
+
+      <div class="kua-dalil-box">
+        <span class="dalil-arab">إِذَا صَلَّتِ الْمَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَفِظَتْ فَرْجَهَا، وَأَطَاعَتْ زَوْجَهَا قِيلَ لَهَا: ادْخُلِي الْجَنَّةَ مِنْ أَيِّ أَبْوَابِ الْجَنَّةِ شِئْتِ</span>
+        <span class="dalil-arti">&ldquo;Apabila seorang wanita melaksanakan salat lima waktunya, berpuasa di bulan Ramadan, menjaga kemaluannya, dan menaati suaminya, niscaya akan dikatakan kepadanya: 'Masuklah engkau ke dalam surga dari pintu surga mana saja yang engkau kehendaki.'&rdquo; (HR. Ahmad no. 1661, dinilai hasan/shahih oleh para ulama)</span>
+      </div>
+
+      <h2>Penutup: Menuju Bulan Madu yang Abadi</h2>
+
+      <p>Kalimat &ldquo;Saya terima nikahnya&rdquo; memang hanya terucap sekali seumur hidup di meja akad. Namun, gema dan konsekuensinya harus terus hidup dalam setiap langkah rumah tangga.</p>
+
+      <p>Ketika suami dan istri sama-sama memahami hakikat perjanjian berat ini, lalu menjalankannya dengan ilmu, kesabaran, dan rasa takut kepada Allah, maka rumah tangga tidak akan berhenti pada kebahagiaan sesaat. Ia akan menjadi &ldquo;bulan madu yang abadi&rdquo;, di mana suami dan istri saling menggenggam tangan hingga kelak dipertemukan dan saling menanti di pintu surga-Nya.</p>
+
+      <div class="kua-sumber-catatan">
+        <strong>Catatan:</strong> Tulisan ini disarikan dari untaian nasihat pernikahan dan kajian tematik Ustadz Dr. Syafiq Riza Basalamah, M.A. mengenai hakikat pernikahan dan amanah ijab kabul.
+      </div>
+    </article>
+
+    <!-- KOTAK TAMBAHAN: I'TIBAR & PELAJARAN LAPANGAN -->
+    <div class="kua-card-emas">
+      <span class="kua-badge-emas">I'tibar &amp; Pelajaran Hidup</span>
+      <h3>3 Pelajaran Berharga (<em>I'tibar</em>) Merawat Keutuhan Rumah Tangga</h3>
+      <ul>
+        <li><strong>Jaga Aib Pasangan dari Media Sosial:</strong> Keluh kesah atau perselisihan kecil di rumah tangga tidak layak diumbar ke status media sosial. Selesaikan masalah secara dewasa melalui musyawarah berdua atau berkonsultasi dengan tokoh agama dan konselor BP4 KUA.</li>
+        <li><strong>Kejujuran Sejak Awal Pendaftaran Nikah:</strong> Keterbukaan status, kesiapan mental, dan keabsahan dokumen sejak sebelum akad menjadi fondasi kepercayaan yang menghindarkan keluarga dari konflik di kemudian hari.</li>
+        <li><strong>Perkuat Ibadah Berjamaah di Rumah:</strong> Rumah tangga yang rutin dihiasi salat berjamaah, tilawah Al-Qur'an, dan saling mendoakan akan selalu diliputi ketenangan meski diuji kesulitan ekonomi maupun ujian kehidupan.</li>
+      </ul>
+
+      <div class="kua-btn-grid">
+        <a href="etika-digital-monetisasi.html" class="kua-btn-aksi btn-emas">&larr; 3. Etika Digital &amp; Monetisasi</a>
+        <a href="index.html" class="kua-btn-aksi btn-hijau">Kembali ke Beranda KUA</a>
+      </div>
     </div>
   </div>
 
